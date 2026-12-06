@@ -20,6 +20,11 @@ if 'function mkTasks' not in s or len(s) < 100000:
 if '/*TMM-MOBILE v2*/' not in s:
     sys.exit('В версии нет мобильного патча (маркер /*TMM-MOBILE v2*/) — сначала накатить claude/web/patch_mobile.py')
 s = s.replace('href="icons/', 'href="')
+# 06.12: шрифт Google не должен держать страницу — при медленной сети или недоступном fonts.googleapis.com
+# браузер не рисовал ничего (пустой экран). Грузим шрифт фоном, до загрузки — системный.
+import re as _re
+s = _re.sub(r'<link href="(https://fonts\.googleapis\.com/[^"]+)" rel="stylesheet">',
+            lambda m: '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="' + m.group(1) + '" rel="stylesheet" media="print" onload="this.media=\'all\'">', s, count=1)
 # Правки для сайта, которые ещё не попали в артефакт (старый текст → новый).
 # Если старого текста нет — правка уже в артефакте или код поменялся, сборку это не останавливает.
 FIXES = [
