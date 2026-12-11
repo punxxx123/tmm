@@ -6,7 +6,7 @@ const vfs=h=>JSON.parse(h.R(`JSON.stringify(P().tasks.map(t=>t.vf||''))`));
 let cnt={trl:0,nch:0,strg:0},n=0;for(const g of ['Поп','Рэп','Инди','Эстрада'])for(const rh of ['w','d','x']){const v=vfs(mk(file,{g,rh}));n++;for(const k in cnt)if(v.includes(k))cnt[k]++}
 T('новые форматы встречаются в планах',cnt.trl>0&&cnt.nch>0&&cnt.strg>0,JSON.stringify(cnt)+' из '+n);
 const h=mk(file,{g:'Поп',rh:'x'});const tk=JSON.parse(h.R(`JSON.stringify(P().tasks.filter(t=>['trl','nch','strg'].includes(t.vf)).map(t=>({vf:t.vf,d:t.date,rb:rbBlockOf(t),h:t.hint,ti:t.title})))`)),D=h.R(`P().releases[0].date`);
-const trl=tk.find(t=>t.vf==='trl');if(trl){T('трейлер до релиза, блок «Процесс»',trl.d<D&&trl.rb==='proc',trl.d+' '+trl.rb);T('трейлер без трека',/Трек не включай/.test(trl.h))}
+const trl=tk.find(t=>t.vf==='trl');if(trl){T('тизер до релиза (с v315 — блок «Трек»)',trl.d<D&&(trl.rb==='proc'||trl.rb==='mus'),trl.d+' '+trl.rb);T('трейлер без трека',/Трек не включай/.test(trl.h))}
 const st=tk.find(t=>t.vf==='strg');if(st)T('незнакомец: строка о согласии',/Согласие:/.test(st.h));
 // ограничения
 const z=vfs(mk(file,{g:'Поп',stg:0,rh:'x'}));T('«Старт с нуля»: без трейлера',!z.includes('trl'));
