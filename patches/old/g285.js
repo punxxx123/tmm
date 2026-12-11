@@ -1,0 +1,22 @@
+// v285 (владелец 25.11 «да все делаем»): жанровые фильтры, один совет о площадке, «стесняюсь камеры» — без лица первым, «архива нет». node g285.js tmm.html
+const {boot,newUser,mkRel}=require('./harness');const file=process.argv[2]||'tmm.html';const out=[];const T=(n,ok,i)=>out.push((ok?'OK  ':'BUG ')+n+(i?' — '+String(i).slice(0,300):''));
+const safe=(n,f)=>{try{f()}catch(e){T(n,false,'исключение: '+e.message)}};
+const plan=(g,role)=>{const h=boot(file);newUser(h,'Г');h.R(`P().role='${role||'voc'}';P().genre='${g}';P().stg=2;P().pos=Object.assign(P().pos||{},{arch:['sage','lover'],face:1})`);mkRel(h,'Трек',40,['TikTok','ВК']);return {h,ts:JSON.parse(h.R('JSON.stringify(P().tasks.map(t=>({id:t.id,title:t.title,vf:t.vf,hint:t.hint||""})))'))}};
+safe('жанры',()=>{let r=plan('Фолк');T('фолк: нет «Скетч → трек»',!r.ts.some(t=>t.vf==='skit'));
+ r=plan('Инди-поп');T('инди-поп: «Скетч → трек» остался',r.ts.some(t=>t.vf==='skit'));
+ r=plan('R&B');T('R&B: нет «Сыграй мой трек»',!r.ts.some(t=>/^Сыграй мой трек/.test(t.title)));
+ r=plan('Поп');T('поп: «Сыграй мой трек» остался',r.ts.some(t=>/^Сыграй мой трек/.test(t.title)))});
+safe('совет о площадке',()=>{const h=boot(file);newUser(h,'С');
+ const tips=(sp)=>{h.R(`stPlat=()=>[{k:'TikTok',n:6,a:3000,mx:${sp?'14400':'3500'}},{k:'ВК',n:5,a:1000,mx:1200}]`);return JSON.parse(h.R('JSON.stringify(stTips0(P()).map(x=>x.txt))'))};
+ let a=tips(1);const pl=a.filter(x=>/^📱/.test(x)),sp=a.filter(x=>/^✨/.test(x));T('всплеск на ведущей площадке: один совет 📱 с оговоркой, без отдельного ✨',pl.length===1&&!sp.length&&/одна публикация в TikTok набрала в 4,8 раза/.test(pl[0])&&/дело в площадке или в одном удачном ролике/.test(pl[0]),a.join(' | '));
+ a=tips(0);T('без всплеска: 📱 без оговорки',a.some(x=>/^📱 TikTok даёт/.test(x)&&!/Учти/.test(x)),a.join(' | '));
+ h.R(`stPlat=()=>[{k:'TikTok',n:6,a:3000,mx:3500},{k:'ВК',n:5,a:1000,mx:5000}]`);a=JSON.parse(h.R('JSON.stringify(stTips0(P()).map(x=>x.txt))'));T('всплеск на другой площадке — отдельный ✨',a.some(x=>/^✨ В ВК/.test(x))&&a.some(x=>/^📱/.test(x)&&!/Учти/.test(x)),a.join(' | '))});
+const dec=(wk,face,role)=>{const h=boot(file);newUser(h,'Д');h.R(`P().genre='Инди-поп';P().role='${role||'voc'}';P().stg=1;P().brief={trt:['мечтательный'],wk:${JSON.stringify(wk)},insp:'Мельница'};P().pos={arch:['lover','innocent'],idea:'',plat:['TikTok'],opn:1,face:${face}}`);const D=JSON.parse(h.R('JSON.stringify(decData(P()))'));return (D.find(x=>x[0]==='Что снимать')||[])[1]||[]};
+safe('стесняюсь камеры',()=>{const FR=/^Строчка крупно|^История одной строчки|^Панч дня|^Руки крупно|руки|экран|силуэт|голос за кадром|без лица|текстом на экране|переписк/i;
+ let i=dec('стесняюсь камеры',1);T('лицо есть, стесняется: первая идея без лица и не «Живое исполнение»',i.length&&FR.test(i[0])&&!/^Живое/.test(i[0])&&i.length<=6,i.join(' | '));
+ i=dec('стесняюсь камеры',1,'ins');T('инструменталист стесняется: первая без лица',i.length&&FR.test(i[0]),i.join(' | '));
+ i=dec('нет времени',1);T('другая слабость: порядок не трогаем (ок, если есть идеи)',i.length>0,i.join(' | '))});
+safe('архив',()=>{const s=require('fs').readFileSync(file,'utf8');T('«Как был сделан трек»: «Архива нет — сними то, что есть сейчас»',/Архива нет — сними то, что есть сейчас/.test(s));
+ const h=boot(file);newUser(h,'А');h.R(`P().tasks.push({id:'zz1',rid:null,title:'Рубрика: Как был сделан трек',date:today(),type:'video',hint:'Как сделать:\\nНа каждый — один кадр из архива: заметка, скриншот проекта, фото, переписка.',pl:['TikTok'],done:false})`);h.R("taskOpen('zz1')");const m=String(h.R('mod'));T('старая задача при показе — с «Архива нет»',/Архива нет — сними/.test(m))});
+T('«Что нового» 285',/const WNV=285/.test(require('fs').readFileSync(file,'utf8')));
+console.log(out.join('\n'));console.log(out.some(x=>x.startsWith('BUG'))?'\nЕСТЬ ОШИБКИ':'\nВСЁ ОК: '+out.length);

@@ -1,0 +1,20 @@
+// v286: «🎛 Приём съёмки» в сниппетах/тизерах, подбор под артиста, «Другой приём», банк приёмов. node tk286.js tmm.html
+const {boot,newUser,mkRel}=require('./harness');const file=process.argv[2]||'tmm.html';const out=[];const T=(n,ok,i)=>out.push((ok?'OK  ':'BUG ')+n+(i?' — '+String(i).slice(0,300):''));
+const safe=(n,f)=>{try{f()}catch(e){T(n,false,'исключение: '+e.message)}};
+const plan=o=>{const h=boot(file);newUser(h,'П');h.R(`P().role='${o.role||'voc'}';P().genre='Поп';P().stg=${o.stg==null?2:o.stg};P().brief=Object.assign(P().brief||{},{wk:${JSON.stringify(o.wk||'')}});P().pos=Object.assign(P().pos||{},{arch:['sage','lover'],face:${o.face==null?1:o.face}${o.sing===0?',sing:0':''}})`);mkRel(h,'Трек',40,['TikTok','ВК']);return h};
+const open=(h,id)=>{h.R(`taskOpen('${id}')`);const m=String(h.R('mod'));h.R("mod=''");return m};
+const txt=m=>m.replace(/<[^>]+>/g,' ');
+safe('базовый',()=>{const h=plan({});const ids=JSON.parse(h.R(`JSON.stringify(P().tasks.filter(t=>trkOk(t)).map(t=>t.id))`));T('в плане есть задачи с приёмом (≥4)',ids.length>=4,ids.length);
+ const ms=ids.map(id=>open(h,id));T('у всех блок «🎛 Приём съёмки» и «Другой приём»',ms.every(m=>/🎛 Приём съёмки/.test(m)&&/Другой приём/.test(m)));
+ const ks=JSON.parse(h.R(`JSON.stringify(P().tasks.filter(t=>trkOk(t)).map(t=>t.trk))`));T('приёмы в плане не повторяются',new Set(ks).size===ks.length,ks.join(','));
+ T('без undefined и {act}',ms.every(m=>!/undefined|NaN|\{act/.test(txt(m))));
+ const k0=ks[0];open(h,ids[0]);T('повторное открытие — тот же приём',h.R(`P().tasks.find(t=>t.id==='${ids[0]}').trk`)===k0);
+ h.R(`trkNext('${ids[0]}')`);const k1=h.R(`P().tasks.find(t=>t.id==='${ids[0]}').trk`);h.R("mod=''");T('«Другой приём» меняет приём',k1&&k1!==k0,k0+'→'+k1);
+ const oth=JSON.parse(h.R(`JSON.stringify(P().tasks.filter(t=>t.type==='video'&&!trkOk(t)).slice(0,3).map(t=>t.id))`));T('в других видео (скетч, кавер…) приёма нет',oth.every(id=>!/🎛 Приём съёмки/.test(open(h,id))))});
+safe('без лица',()=>{const h=plan({face:0});const ids=JSON.parse(h.R(`JSON.stringify(P().tasks.filter(t=>trkOk(t)).map(t=>t.id))`));ids.forEach(id=>open(h,id));const ks=JSON.parse(h.R(`JSON.stringify(P().tasks.filter(t=>t.trk).map(t=>t.trk))`));const bad=JSON.parse(h.R(`JSON.stringify(TRK.filter(z=>!z.nf).map(z=>z.k))`));T('без лица: только приёмы с вариантом без лица',ks.length&&ks.every(k=>!bad.includes(k)),ks.join(','))});
+safe('не монтирует',()=>{const h=plan({wk:'не умею монтировать'});const ids=JSON.parse(h.R(`JSON.stringify(P().tasks.filter(t=>trkOk(t)).map(t=>t.id))`));ids.forEach(id=>open(h,id));const e=JSON.parse(h.R(`JSON.stringify(P().tasks.filter(t=>t.trk).map(t=>TRK.find(z=>z.k===t.trk).e))`));T('слабость «монтаж»: только приёмы без монтажа',e.length&&e.every(x=>x===0),e.join(','))});
+safe('с нуля',()=>{const h=plan({stg:0});const n=+h.R(`trkPool(P()).filter(z=>z.e).length`);T('«Старт с нуля»: без монтажа',n===0,n)});
+safe('инструменталист',()=>{const h=plan({role:'ins'});const all=JSON.parse(h.R(`JSON.stringify(TRK.map(z=>trkTxt(P(),z)).join(' '))`));T('ins: «играешь», без «поёшь»',!/поёшь|поют/.test(all)&&/играешь/.test(all))});
+safe('банк',()=>{const h=plan({face:0});h.R('trkBank()');const m=String(h.R('mod'));T('банк: 4 группы и все 23 приёма',/Банк приёмов съёмки/.test(m)&&(m.match(/<b>/g)||[]).length>=23&&/Только телефон/.test(m)&&/Нужен штатив/.test(m));T('банк без лица: часть отмечена «не под твои настройки»',/не под твои настройки/.test(m))});
+const s=require('fs').readFileSync(file,'utf8');T('кнопка банка в Стратегии',/onclick="trkBank\(\)"/.test(s));T('скетч: «Розыгрыш с переходом» и «Столкновение»',/Розыгрыш с переходом/.test(s)&&/Столкновение: «случайно»/.test(s));T('«Что нового» 286',/const WNV=286/.test(s));
+console.log(out.join('\n'));console.log(out.some(x=>x.startsWith('BUG'))?'\nЕСТЬ ОШИБКИ':'\nВСЁ ОК: '+out.length);

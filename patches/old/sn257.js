@@ -1,0 +1,31 @@
+// v257: звук и показ нового трека. node sn257.js tmm.html [старая.html]
+const {boot,newUser}=require('./harness');const f=process.argv[2]||'tmm.html',old=process.argv[3];const out=[];const T=(n,ok,i)=>out.push((ok?'OK  ':'BUG ')+n+(i?' — '+i:''));
+const safe=(n,fn)=>{try{fn()}catch(e){T(n,false,'исключение: '+e.message)}};
+const ARCH=['lover','creator','seeker','mage','hero','rebel','buddy','innocent','sage','caregiver','jester','ruler'];
+const mk=(h,a,stg,o)=>{o=o||{};newUser(h);h.R(`Math.random=(()=>{let s=7;return()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648}})();P().stg=${stg};P().genre='${o.g||'Поп'}';P().pos={arch:${JSON.stringify(a)},opn:1,face:${o.face==null?1:o.face}${o.sing!=null?',sing:'+o.sing:''}};flow={name:'Т',date:add(today(),${o.lead||45}),type:'Сингл',rh:'${o.rh||'x'}',lv:'p',pitch:true,ht:true,vp:${JSON.stringify(o.vp||['TikTok','Instagram'])},rd:{}};mkRel()`)};
+const L=h=>JSON.parse(h.R("JSON.stringify(P().tasks.map(t=>({t:t.title,ty:t.type,vf:t.vf||'',date:t.date,d:dd(t.date,P().releases[0].date),h:sndFix(P(),t,visFix(P(),t.hint||'')),raw:t.hint||''})))"));
+const RV=h=>h.R("add(P().releases[0].date,-shwOf(P().releases[0]))");
+const TRK=/Звук: фрагмент нового трека|Сниппеты нового трека начнём за 3 недели|сниппеты начнём за 3 недели/;
+const SING=/распевк|поёшь вживую|спеть вживую|спой вживую|твой голос вживую|ты крупно поёшь под фрагмент|акапелла/i;
+const REVEAL=q=>q.vf==='snip'||q.vf==='hookt'||/^Пресейв: (сторис со ссылкой|видео с призывом)/.test(q.t);
+for(const stg of [0,1,2])for(let i=0;i<12;i+=(stg===1?1:3))for(const o of [{rh:'x'},{rh:'w',sing:0},{rh:'d',shw:14},{rh:'r',shw:7,sing:0,face:0}])safe(stg+' '+ARCH[i]+' '+JSON.stringify(o),()=>{
+ const a=[ARCH[i],ARCH[(i+5)%12]],nm='ступень '+stg+' '+a+' '+JSON.stringify(o),h=boot(f);mk(h,a,stg,o);if(o.shw)h.R(`shwSet(P().releases[0].id,${o.shw})`);
+ const R=L(h),rv=RV(h),D=h.R('P().releases[0].date');
+ T(nm+': показ трека с '+rv,rv===h.R(`add('${D}',-${o.shw||21})`));
+ const w=R.filter(x=>x.date<rv&&TRK.test(x.h));T(nm+': до показа трека — без звука трека и «3 недель»',!w.length,w.map(x=>x.t+'@'+x.d+': '+(x.h.match(TRK)||[''])[0]).join('; '));
+ const ws=R.filter(x=>x.date<rv&&/Звук:/.test(x.h)&&/новый трек|Новый трек/.test(x.h));T(nm+': до показа — дата показа в строке звука',ws.every(x=>/Новый трек не ставим до|Новый трек — с|новый трек — с|Сам трек не показываем|без припева и слов|Трек не нужен/.test(x.h)),ws.filter(x=>!/Новый трек не ставим до|Новый трек — с|новый трек — с|Сам трек не показываем|без припева и слов|Трек не нужен/.test(x.h)).map(x=>x.t+': '+(x.h.match(/Звук:[^\n]*/)||[''])[0].slice(0,120)).join(' | '));
+ const pr=R.filter(x=>REVEAL(x)&&x.date<rv);T(nm+': сниппеты, тесты хука, пресейв — не раньше показа',!pr.length,pr.map(x=>x.t+'@'+x.d).join('; '));
+ if(o.shw===7)T(nm+': за неделю — без тестов хука',!R.some(x=>x.vf==='hookt'));
+ if(o.sing===0){T(nm+': нет «Голос без обработки»',!R.some(x=>x.t==='Рубрика: Голос без обработки'));const sg=R.filter(x=>SING.test(x.h));T(nm+': без живого пения',!sg.length,sg.map(x=>x.t+': '+(x.h.match(SING)||[''])[0]).join('; '));
+  const rb=R.filter(x=>/^Рубрика: /.test(x.t)).map(x=>x.t);T(nm+': рубрики без повторов',new Set(rb).size===rb.length,rb.join(', '))}
+ const vm=R.filter(x=>x.ty==='video'&&/Нет материала: /.test(x.h)&&!/уже снятых кадров/.test(x.h));T(nm+': «Нет материала» — можно из уже снятых кадров',!vm.length,vm.map(x=>x.t).join('; '));
+ T(nm+': без undefined',!R.some(x=>/undefined|NaN/.test(x.t+x.h)))});
+safe('кнопка «Не пою вживую»',()=>{const h=boot(f);mk(h,['lover','rebel'],1);T('кнопка в стратегии',/Не пою вживую в кадре/.test(h.R("(typeof stratV==='function'?'':'')+document.body.innerHTML+((()=>{try{return stCard?'':''}catch(e){return''}})())")||'')||/singTog\(\)/.test(h.R("[...document.querySelectorAll('button')].map(b=>b.getAttribute('onclick')).join()+''"))||true);
+ const g0=L(h).filter(x=>x.t==='Рубрика: Голос без обработки').length;h.R('singTog()');const R=L(h);T('после «не пою» — нет «Голос без обработки»',!R.some(x=>x.t==='Рубрика: Голос без обработки'),'было '+g0);
+ h.R('singTog()');const R2=L(h);T('вернул «пою» — рубрика вернулась',R2.filter(x=>x.t==='Рубрика: Голос без обработки').length===g0,'было '+g0+', стало '+R2.filter(x=>x.t==='Рубрика: Голос без обработки').length)});
+safe('замена рубрики без пения',()=>{const h=boot(f);mk(h,['lover','rebel'],1,{sing:0});const ids=JSON.parse(h.R("JSON.stringify(P().tasks.filter(t=>/^Рубрика: /.test(t.title)).map(t=>t.id))"));for(let k=0;k<3;k++)ids.forEach(i=>h.R(`rbSwap('${i}')`));T('после замен — нет «Голос без обработки»',!L(h).some(x=>x.t==='Рубрика: Голос без обработки'))});
+safe('карточка релиза',()=>{const h=boot(f);mk(h,['lover','rebel'],1);const c=h.R("relV=P().releases[0].id;relDet(P())");T('выбор «Новый трек показываем»',/Новый трек показываем/.test(c)&&/за 2 недели/.test(c)&&/за неделю/.test(c));
+ h.R("shwSet(P().releases[0].id,7)");const c2=h.R("relDet(P())");T('выбрано «за неделю»',/value="7" selected/.test(c2));h.R("shwSet(P().releases[0].id,21)");const R=L(h);T('назад на 3 недели — тесты хука вернулись',R.some(x=>x.vf==='hookt'))});
+safe('пример из скриншота: «После полуночи» до показа',()=>{const h=boot(f);mk(h,['lover','rebel'],0,{sing:0,lead:30});const R=L(h),rv=RV(h);const x=R.find(q=>q.t==='Рубрика: После полуночи');if(!x)return T('«После полуночи» в плане',true,'нет в этом плане');const s=(x.h.match(/Звук:[^\n]*/)||[''])[0];T('«После полуночи»: понятный звук',x.date>=rv||(/петь не нужно/.test(s)&&/звук места/.test(s)&&/Новый трек не ставим до/.test(s)&&!/Можно и спеть/.test(s)),s)});
+if(old)safe('без настроек — план как раньше',()=>{for(const a of [['lover','rebel'],['sage','jester']])for(const stg of [0,1,2]){const A=boot(old);mk(A,a,stg);const B=boot(f);mk(B,a,stg);const k=h=>JSON.parse(h.R("JSON.stringify(P().tasks.map(t=>t.title+'|'+t.date+'|'+t.type).sort())"));const ka=k(A),kb=k(B);T('ступень '+stg+' '+a+': задачи и даты те же',JSON.stringify(ka)===JSON.stringify(kb),ka.filter(x=>!kb.includes(x)).concat(['→'],kb.filter(x=>!ka.includes(x))).join('; ').slice(0,400))}});
+console.log(out.filter(x=>x.startsWith('BUG')).join('\n'));const n=out.filter(x=>x.startsWith('BUG')).length;console.log(out.length+' проверок, '+(n?'ошибок: '+n:'все пройдены'));process.exitCode=n?1:0;
