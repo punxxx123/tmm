@@ -7,7 +7,7 @@ const {chromium}=require('playwright');const path=require('path'),fs=require('fs
  {const {ctx,pg}=await boot('');await pg.evaluate(()=>{localStorage.removeItem('tmm_dev');localStorage.removeItem('tmm_adm');taskOpen('tl')});ok(!/Сделать в ТММ/.test(await pg.evaluate(()=>mod)),'без режима владельца кнопки в задаче нет');await ctx.close()}
  const {ctx,pg,errs}=await boot('?dev=1');
  await pg.evaluate(()=>taskOpen('tp'));ok(!/Сделать в ТММ/.test(await pg.evaluate(()=>mod)),'в обычной задаче (пост) кнопки нет');
- await pg.evaluate(()=>taskOpen('tl'));ok(/Сделать в ТММ/.test(await pg.evaluate(()=>mod)),'в «Лирик-видео» кнопка «Сделать в ТММ»');
+ await pg.evaluate(()=>taskOpen('tl'));ok(/Сделать в ТММ/.test(await pg.evaluate(()=>mod)),'в «Лирик-видео» кнопка «Сделать в ТММ»');ok(await pg.evaluate(()=>{const h=document.querySelector('.mod h2'),bt=[...document.querySelectorAll('.mod button')].find(x=>/Сделать в ТММ/.test(x.innerText));return h.getBoundingClientRect().height<60&&bt.getBoundingClientRect().top>=h.getBoundingClientRect().bottom}),'кнопка под заголовком, заголовок не сжат');
  await pg.click('text=🎬 Сделать в ТММ');await pg.waitForTimeout(200);let t=await pg.evaluate(()=>document.getElementById('app').innerText);ok(/1\. Трек/.test(t)&&/«Свет»/.test(t),'экран сборки открыт',t.slice(0,200));
  await pg.setInputFiles('input[type=file]',wav);await pg.waitForFunction(()=>VK.buf,null,{timeout:10000});const off=await pg.evaluate(()=>VK.off);ok(off>=29&&off<=32,'автоподбор отрезка — громкий кусок (30–45 с)',off);
  t=await pg.evaluate(()=>document.getElementById('app').innerText);ok(/Я свет в твоём окне/.test(t)&&!/\[Куплет\]/.test(t)&&!/Припев:/.test(t),'строки из «Проверки текста», без пометок [Куплет]/Припев',t.slice(0,600));
