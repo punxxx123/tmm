@@ -1,0 +1,23 @@
+// v332: этап 2 — 3 варианта, стили «Заметки»/«Слово за словом», трек сохраняется, свои кадры. node w332.js tmm.html fixture.json fake.json track.wav cover.png p1.png p2.png own.webm outdir
+const {chromium}=require('playwright');const path=require('path'),fs=require('fs');const [file,fx,fake,wav,cov,p1,p2,own,od]=process.argv.slice(2);let bugs=0;const ok=(c,m,d)=>{if(c)console.log('OK   '+m);else{bugs++;console.log('BUG  '+m+(d?' → '+String(d).slice(0,400):''))}};
+const dump=async(pg,i,fn)=>fs.writeFileSync(fn,Buffer.from(await pg.evaluate(async i=>{const a=new Uint8Array(await VK.res3[i].blob.arrayBuffer());let s='';for(let k=0;k<a.length;k+=32768)s+=String.fromCharCode.apply(null,a.subarray(k,k+32768));return btoa(s)},i),'base64'));
+(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});const pg=await ctx.newPage();const errs=[];pg.on('pageerror',e=>errs.push(e.message));await pg.goto('file://'+path.resolve(file)+'?dev=1');await pg.waitForTimeout(300);
+ await pg.evaluate(([f,fk,cv])=>{const d=JSON.parse(f);AU.cur='t@t.ru';AU.acc['t@t.ru']={pv:['email']};S=d.S;ob=0;mod='';const F=JSON.parse(fk);window.VM_FAKE_AAC={sr:48000,ch:2,desc:new Uint8Array(F.desc),s:F.s.map(x=>new Uint8Array(x))};const p=P();p.pos=Object.assign({},p.pos||{},{arch:['lover','rebel']});p.releases.push({id:'rv',name:'2026',date:add(today(),10),type:'Сингл',vp:['TikTok'],cover:cv});go('tasks');p.tasks.push({id:'tl',rid:'rv',vf:'lyric',title:'Лирик-видео',type:'video',date:today(),ph:'pre',pl:['TikTok'],hint:'x',done:false});vkOpen('tl')},[fs.readFileSync(fx,'utf8'),fs.readFileSync(fake,'utf8'),'data:image/png;base64,'+fs.readFileSync(cov).toString('base64')]);
+ await pg.setInputFiles('input[type=file]',wav);await pg.waitForFunction(()=>VK.buf,null,{timeout:10000});await pg.evaluate(()=>{VK.off=12.5;render()});
+ // сохранение трека
+ await pg.evaluate(()=>{vkBack();VK=null});await pg.waitForTimeout(300);await pg.evaluate(()=>{mod='';vkOpen('tl')});await pg.waitForFunction(()=>VK&&VK.buf,null,{timeout:10000}).catch(()=>{});
+ let r=await pg.evaluate(()=>({buf:!!(VK&&VK.buf),n:VK&&VK.auN,saved:VK&&VK.saved,t:document.getElementById('app').innerText}));ok(r.buf&&r.saved&&/track\.wav/.test(r.n)&&/сохранён на телефоне/.test(r.t),'трек сохранён и подставлен при новом открытии',JSON.stringify({buf:r.buf,n:r.n,saved:r.saved}));
+ let t=r.t;ok(/Заметки/.test(t)&&/Слово за словом/.test(t)&&/Свои кадры/.test(t)&&/Собрать 3 варианта/.test(t),'новые стили, «Свои кадры», «Собрать 3 варианта»');
+ await pg.evaluate(()=>{VK.own='Она такая клёвая и пылкая\nУ нас осталось пять сигарет на двоих\nЯ отдам ей половину себя';VK.times=[0.5,5,10];VK.hook=vkHooks()[0];VK.st=2;render()});
+ await pg.click('text=🎬 Собрать 3 варианта');await pg.waitForFunction(()=>!VK.busy&&(VK.res||VK.err),null,{timeout:300000});r=await pg.evaluate(()=>({e:VK.err,R:(VK.res3||[]).map(x=>[x.label,x.size]),sec:VK.res&&VK.res.sec}));console.log('INFO',JSON.stringify(r));
+ ok(r.R.length===3&&r.R[0][0]==='Как выбрал'&&/Стиль: Слово за словом/.test(r.R[1][0])&&/Фон: цвет/.test(r.R[2][0]),'3 варианта: как выбрал (Заметки, обложка) / другой стиль / другой фон',JSON.stringify(r.R));
+ t=await pg.evaluate(()=>document.getElementById('app').innerText);ok((t.match(/Сохранить видео/g)||[]).length===3,'у каждого варианта «Сохранить видео»');
+ for(let i=0;i<3;i++)await dump(pg,i,path.join(od,'v332_'+i+'.mp4'));
+ // свои фото
+ await pg.evaluate(()=>{VK.bg='own';render()});await pg.setInputFiles('input[accept="image/*,video/*"]',[p1,p2]);await pg.waitForFunction(()=>VK.om,null,{timeout:10000});ok(await pg.evaluate(()=>VK.om.type==='img'&&VK.om.n===2&&VK.bg==='own'),'свои фото: 2 кадра');
+ ok(await pg.evaluate(()=>JSON.stringify(vkVars().map(v=>v.bg)))==='["own","own","cover"]','варианты со своими кадрами: свои/свои/обложка');
+ // своё видео
+ await pg.setInputFiles('input[accept="image/*,video/*"]',[own]);await pg.waitForFunction(()=>VK.om&&VK.om.type==='vid',null,{timeout:15000});await pg.evaluate(()=>{VK.D=15;VK.st=3;render()});
+ await pg.click('text=🎬 Собрать 3 варианта');await pg.waitForFunction(()=>!VK.busy&&(VK.res||VK.err),null,{timeout:400000});r=await pg.evaluate(()=>({e:VK.err,R:(VK.res3||[]).map(x=>x.label),sec:VK.res&&VK.res.sec}));console.log('INFO видео',JSON.stringify(r));ok(r.R.length===3&&!r.e,'со своим видео — 3 варианта',r.e);
+ await dump(pg,0,path.join(od,'v332_own.mp4'));
+ ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'без прокрутки вбок');ok(!errs.length,'без ошибок JS',errs.join(';'));await b.close();console.log(bugs?'Итого ошибок: '+bugs:'Все проверки пройдены');process.exitCode=bugs?1:0})();
