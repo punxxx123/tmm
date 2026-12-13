@@ -1,0 +1,12 @@
+// v335: синхронизация, запущенная во время прослушивания, работает; «Послушать» во время синхронизации отменяет её. node w335.js tmm.html fixture.json track.wav
+const {chromium}=require('playwright');const path=require('path'),fs=require('fs');const [file,fx,wav]=process.argv.slice(2);let bugs=0;const ok=(c,m,d)=>{if(c)console.log('OK   '+m);else{bugs++;console.log('BUG  '+m+(d?' → '+String(d).slice(0,300):''))}};
+(async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});const pg=await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});const errs=[];pg.on('pageerror',e=>errs.push(e.message));await pg.goto('file://'+path.resolve(file)+'?dev=1');await pg.waitForTimeout(300);
+ await pg.evaluate(f=>{const d=JSON.parse(f);AU.cur='t@t.ru';AU.acc['t@t.ru']={pv:['email']};S=d.S;ob=0;mod='';const p=P();p.releases.push({id:'rv',name:'2026',date:add(today(),10),type:'Сингл',vp:['TikTok']});go('tasks');p.tasks.push({id:'tl',rid:'rv',vf:'lyric',title:'Лирик-видео',type:'video',date:today(),ph:'pre',pl:['TikTok'],hint:'x',done:false});vkOpen('tl')},fs.readFileSync(fx,'utf8'));
+ await pg.setInputFiles('input[type=file]',wav);await pg.waitForFunction(()=>VK.buf,null,{timeout:10000});
+ await pg.click('#vkplay');await pg.waitForTimeout(400);ok(await pg.evaluate(()=>!!VKP),'превью играет');
+ await pg.fill('textarea','Строка один\nСтрока два');await pg.click('text=Начать синхронизацию');await pg.waitForTimeout(500);
+ let r=await pg.evaluate(()=>({sync:VK.sync,play:!!VKP,btn:!!document.getElementById('vktap')}));ok(r.sync===1&&r.play&&r.btn,'синхронизация во время превью: отрезок играет заново, режим тапов',JSON.stringify(r));
+ await pg.click('#vktap');await pg.waitForTimeout(1200);await pg.click('#vktap');await pg.waitForTimeout(600);r=await pg.evaluate(()=>({t:VK.times,sync:VK.sync}));ok(r.t&&r.t.length===2&&r.t[0]<r.t[1],'тапы записались',JSON.stringify(r));
+ await pg.click('text=Заново');await pg.waitForTimeout(400);ok(await pg.evaluate(()=>VK.sync===1&&!!VKP),'«Заново» — снова синхронизация');
+ await pg.evaluate(()=>{document.getElementById('vkplay').click()});await pg.waitForTimeout(300);r=await pg.evaluate(()=>({sync:VK.sync,play:!!VKP,btn:!!document.getElementById('vktap')}));ok(r.sync===0&&!r.play&&!r.btn,'«Послушать» во время синхронизации — отмена без зависания',JSON.stringify(r));
+ ok(!errs.length,'без ошибок JS',errs.join(';'));await b.close();console.log(bugs?'Итого ошибок: '+bugs:'Все проверки пройдены');process.exitCode=bugs?1:0})();
