@@ -15,7 +15,7 @@ const {chromium}=require('playwright');const path=require('path'),fs=require('fs
  const fr=async()=>pg.evaluate(()=>{const c=document.getElementById('vkpv');return c.toDataURL().length+':'+c.getContext('2d').getImageData(0,0,270,480).data.reduce((a,x,i)=>i%97?a:a+x,0)});const f1=await fr();await pg.waitForTimeout(1500);const f2=await fr();ok(f1!==f2,'кадры предпросмотра меняются (движение)');
  await pg.click('#vkpvb');await pg.waitForTimeout(200);ok(await pg.evaluate(()=>!VKPP),'«Стоп» останавливает');
  // 3 зоны
- await pg.click('button.chip:has-text("Зоны TikTok")');await pg.waitForTimeout(300);r=await pg.evaluate(()=>{const g=document.getElementById('vkpv').getContext('2d'),R=()=>{const d=g.getImageData(230,300,30,40).data;let s=0;for(let i=0;i<d.length;i+=4)s+=d[i];return s};const a=R();VK.sz=0;vkPv();const b=R();VK.sz=1;vkPv();return {sz:VK.sz,red:a-b,t:document.getElementById('app').innerText}});ok(r.sz===1&&r.red>10000&&/куда лягут кнопки и подпись TikTok/.test(r.t),'зоны TikTok видны в предпросмотре',JSON.stringify({sz:r.sz,red:r.red}));
+ ok(await pg.evaluate(()=>!/Зоны TikTok/.test(document.getElementById('app').innerHTML)),'кнопки «Зоны TikTok» нет (убрана в v352)');
  // 4 ритм
  await pg.evaluate(()=>{VK.bg='own';VK.sz=0;render()});await pg.setInputFiles('input[accept="image/*,video/*"]',[p1,p2,cov]);await pg.waitForFunction(()=>VK.om&&VK.om.n===3,null,{timeout:10000});
  const t=await pg.evaluate(()=>document.getElementById('app').innerText);ok(/Смена фото:/.test(t)&&/в ритм/.test(t),'переключатель «в ритм / равномерно»');
