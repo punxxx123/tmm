@@ -14,7 +14,7 @@ const dump=async(pg,i,fn)=>fs.writeFileSync(fn,Buffer.from(await pg.evaluate(asy
  t=await pg.evaluate(()=>document.getElementById('app').innerText);ok((t.match(/Сохранить видео/g)||[]).length===3,'у каждого варианта «Сохранить видео»');
  for(let i=0;i<3;i++)await dump(pg,i,path.join(od,'v332_'+i+'.mp4'));
  // свои фото
- await pg.evaluate(()=>{VK.bg='own';render()});await pg.setInputFiles('input[accept="image/*,video/*"]',[p1,p2]);await pg.waitForFunction(()=>VK.om,null,{timeout:10000});ok(await pg.evaluate(()=>VK.om.type==='img'&&VK.om.n===2&&VK.bg==='own'),'свои фото: 2 кадра');
+ await pg.evaluate(()=>{VK.st=0;VK.bg='own';render()});await pg.setInputFiles('input[accept="image/*,video/*"]',[p1,p2]);await pg.waitForFunction(()=>VK.om,null,{timeout:10000});ok(await pg.evaluate(()=>VK.om.type==='img'&&VK.om.n===2&&VK.bg==='own'),'свои фото: 2 кадра');
  await pg.evaluate(()=>{VK.st=0});ok(await pg.evaluate(()=>JSON.stringify(vkVars().map(v=>v.bg)))==='["own","own","cover"]','варианты со своими кадрами: свои/свои/обложка');
  // своё видео
  await pg.setInputFiles('input[accept="image/*,video/*"]',[own]);await pg.waitForFunction(()=>VK.om&&VK.om.type==='vid',null,{timeout:15000});await pg.evaluate(()=>{VK.D=15;VK.st=3;render()});
