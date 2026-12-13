@@ -13,7 +13,7 @@ def rep(a,b,n=1):
     c=s.count(a)
     if c!=n: sys.exit('Якорь найден %d раз(а), ждали %d: %r'%(c,n,a[:90]))
     s=s.replace(a,b)
-seg=open('/tmp/claude-0/-home-claude/a7f44763-5e0a-5ea1-bcb2-5d0d0f8ea7ac/scratchpad/seg.txt',encoding='utf-8').read()
+seg='${L.length?`<div style="margin-top:8px"><b>4. Синхронизация</b><div class="mut" style="font-size:13px;margin:4px 0 8px">${VK.times&&VK.times.length?(VK.times.length>=L.length?\'✓ Все строки привязаны к звуку\':\'✓ Привязано \'+VK.times.length+\' из \'+L.length+\'. Остальные в ролик не попадут — если они звучат в отрезке, нажми «Заново».\'):\'Нажми «Начать» и касайся большой кнопки в начале каждой строки — когда её начинают петь. Без этого строки идут равномерно.\'}</div>${VK.sync?`<button id="vktap" class="btn" style="min-height:190px;text-align:left;padding:16px 18px;display:block;width:100%" onclick="vkTap()">${vkTapH(L,VK.times.length)}</button>`:`<button class="ghost" onclick="vkSyncStart()">${VK.times&&VK.times.length?\'↻ Заново\':\'▶ Начать синхронизацию\'}</button>`}</div>`:\'\'}'
 rep(seg,'<div id="vksync">${vkSyncH()}</div>')
 body=seg[2:-1]  # без ${ … }
 rep('oninput="VK.own=this.value;VK.times=null">','oninput="VK.own=this.value;VK.times=null;const e=document.getElementById(\'vksync\');if(e)e.innerHTML=vkSyncH()">')
