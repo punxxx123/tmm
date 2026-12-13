@@ -14,7 +14,7 @@ const {chromium}=require('playwright');const path=require('path'),fs=require('fs
   const out={};
   for(const st of [0,1,3]){out[st]=cnt(draw(st,1,1),draw(st,1,0))}
   const bgOnly=(()=>{const c=mk(),g=c.getContext('2d');vkBlurBg(g,cv,0.55);return g.getImageData(0,0,1080,1920).data})();
-  for(const st of [2,4,5,6,7,8,9,10]){out[st]=cnt(draw(st,1,1),bgOnly)}
+  for(const st of [2,4,5,6,7,8,9,10]){out[st]=cnt(draw(st,1,1),draw(st,1,0))}
   out.off4=cnt(draw(4,0,1),bgOnly);out.off0=cnt(draw(0,0,1),draw(0,0,0));
   // масштаб превью не сбивается
   VK.safe=1;VK.efx='film';const c=document.createElement('canvas');c.width=360;c.height=640;const g=c.getContext('2d');const tr={};
