@@ -3943,7 +3943,7 @@ function vkSearchTT(g,t,D,o){const W=1080,r=vkRel(),p=P(),im=vkCov();g.save();g.
 /*TMM-W349*/
 /*TMM-W351*/
 // номер сборки видеоредактора на экране — чтобы было видно, что телефон уже на новой версии
-const VKVER='356';
+const VKVER='357';
 {const _v351=vkV;vkV=function(){let h=_v351.apply(this,arguments);try{h=h.replace('· видно только тебе</p>','· видно только тебе · <span style="opacity:.6">версия '+VKVER+'</span></p>')}catch(e){}return h}}
 
 /*TMM-W352*/
@@ -3996,16 +3996,19 @@ function vkWaveDraw(){const el=document.getElementById('vkwave');if(!el||!VK||!V
  g.fillStyle='#fff';[x0,x1].forEach(x=>{vkRR(g,x-3,mid-16,6,32,3);g.fill()});
  if(ph>=0){g.save();g.shadowColor='#fff';g.shadowBlur=8;g.fillStyle='#fff';g.fillRect(ph-1,6,2,ch-12);g.restore()}
  const lb=document.getElementById('vkoff');if(lb)lb.textContent=vkMM(off)+'–'+vkMM(off+D)}
-function vkWaveInit(){const el=document.getElementById('vkwave');if(!el||el.__wi)return;el.__wi=1;vkWaveDraw();let grab=null;
- const tAt=e=>{const r=el.getBoundingClientRect(),pad=6;return Math.max(0,Math.min(1,(e.clientX-r.left-pad)/(r.width-pad*2)))*VK.buf.duration};
- el.addEventListener('pointerdown',e=>{if(!VK||!VK.buf)return;e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(x){}const t=tAt(e),D=Math.min(VK.D||15,VK.buf.duration);grab=(t>=VK.off&&t<=VK.off+D)?t-VK.off:D/2;mv(e)});
- const mv=e=>{if(grab==null)return;const dur=VK.buf.duration,D=Math.min(VK.D||15,dur);const o=Math.max(0,Math.min(dur-D,tAt(e)-grab));const n=Math.round(o*10)/10;if(n!==VK.off){VK.off=n;VK.times=null;vkWaveDraw()}};
- el.addEventListener('pointermove',mv);const up=()=>{if(grab==null)return;grab=null;try{if(typeof vkSaveSoon==='function')vkSaveSoon()}catch(x){}try{const sb=document.getElementById('vksync');if(sb&&typeof vkSyncH==='function')sb.innerHTML=vkSyncH()}catch(x){}};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+function vkWaveInit(){const el=document.getElementById('vkwave');if(!el||el.__wi)return;el.__wi=1;vkWaveDraw();/*TMM-W357: окно двигается только горизонтальным жестом — вертикальный свайп листает экран*/
+ let st=null,grab=null;const tAt=x=>{const r=el.getBoundingClientRect(),pad=6;return Math.max(0,Math.min(1,(x-r.left-pad)/(r.width-pad*2)))*VK.buf.duration};
+ const setOff=x=>{const dur=VK.buf.duration,D=Math.min(VK.D||15,dur);const o=Math.max(0,Math.min(dur-D,tAt(x)-grab));const n=Math.round(o*10)/10;if(n!==VK.off){VK.off=n;VK.times=null;vkWaveDraw()}};
+ el.addEventListener('pointerdown',e=>{if(!VK||!VK.buf)return;st={x:e.clientX,y:e.clientY,id:e.pointerId,mouse:e.pointerType==='mouse'};grab=null;if(st.mouse){e.preventDefault();begin(e);setOff(e.clientX)}});
+ const begin=e=>{try{el.setPointerCapture(e.pointerId)}catch(x){}const t=tAt(st.x),D=Math.min(VK.D||15,VK.buf.duration);grab=(t>=VK.off&&t<=VK.off+D)?t-VK.off:D/2;el.style.cursor='grabbing'};
+ el.addEventListener('pointermove',e=>{if(!st||e.pointerId!==st.id)return;if(grab==null){const dx=Math.abs(e.clientX-st.x),dy=Math.abs(e.clientY-st.y);if(dy>10&&dy>dx){st=null;return}if(dx>10&&dx>dy*1.2)begin(e);else return}e.preventDefault();setOff(e.clientX)});
+ const up=()=>{const was=grab!=null;st=null;grab=null;el.style.cursor='grab';if(!was)return;try{if(typeof vkSaveSoon==='function')vkSaveSoon()}catch(x){}try{const sb=document.getElementById('vksync');if(sb&&typeof vkSyncH==='function')sb.innerHTML=vkSyncH()}catch(x){}};
+ el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
  const loop=()=>{if(!document.body.contains(el))return;if(VKP)vkWaveDraw();else if(el.__was){vkWaveDraw()}el.__was=!!VKP;requestAnimationFrame(loop)};requestAnimationFrame(loop);
  try{new ResizeObserver(()=>vkWaveDraw()).observe(el)}catch(x){}}
 {const _v354=vkV;vkV=function(){let h=_v354.apply(this,arguments);try{if(VK&&VK.buf){
- h=h.replace(/<input type="range"[^>]*oninput="VK\.off=\+this\.value;[^"]*">/,'<canvas id="vkwave" style="width:100%;height:110px;display:block;touch-action:none;cursor:grab;margin:6px 0 4px"></canvas>');
- h=h.replace(/<div class="mut" style="font-size:13px">С <b id="vkoff">[^<]*<\/b> · по умолчанию — самый громкий кусок \(обычно припев\)<\/div>/,m=>`<div class="mut" style="font-size:13px;display:flex;justify-content:space-between;gap:8px"><span>Отрезок <b id="vkoff">${vkMM(VK.off||0)}–${vkMM((VK.off||0)+(VK.D||15))}</b> · тяни окно по волне</span><span>${vkMM(VK.buf.duration)}</span></div><div class="mut" style="font-size:12px;margin-top:2px">По умолчанию — самый громкий кусок (обычно припев)</div>`)}}catch(e){}return h}}
+ h=h.replace(/<input type="range"[^>]*oninput="VK\.off=\+this\.value;[^"]*">/,'<canvas id="vkwave" style="width:100%;height:110px;display:block;touch-action:pan-y;cursor:grab;margin:6px 0 4px"></canvas>');
+ h=h.replace(/<div class="mut" style="font-size:13px">С <b id="vkoff">[^<]*<\/b> · по умолчанию — самый громкий кусок \(обычно припев\)<\/div>/,m=>`<div class="mut" style="font-size:13px;display:flex;justify-content:space-between;gap:8px"><span>Отрезок <b id="vkoff">${vkMM(VK.off||0)}–${vkMM((VK.off||0)+(VK.D||15))}</b> · веди окно пальцем вбок</span><span>${vkMM(VK.buf.duration)}</span></div><div class="mut" style="font-size:12px;margin-top:2px">По умолчанию — самый громкий кусок (обычно припев)</div>`)}}catch(e){}return h}}
 {const _r354=render;render=function(){const o=_r354.apply(this,arguments);try{if(typeof pgr!=='undefined'&&pgr==='vmk')requestAnimationFrame(()=>{try{vkWaveInit()}catch(e){}})}catch(e){}return o}}
 
 /*TMM-W356*/
@@ -4036,4 +4039,4 @@ function vkColPick(key,cur){const on=/^#[0-9a-f]{6}$/i.test(cur||''),v=on?cur:'#
  addPick(/Цвет хука:<\/div><div>([\s\S]*?)<\/div>/,'cfc');
 }catch(e){}return h}}
 
-</script><!--QA309b--><script>/*TMM-SITE-UPD*/(function(){var V='356.1';function chk(){try{if(!navigator.onLine)return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V)return;try{if(localStorage.getItem('tmm_upd')===t)return}catch(e){}try{if((typeof mod!=='undefined'&&mod)||(typeof sb!=='undefined'&&sb))return}catch(e){}var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;try{localStorage.setItem('tmm_upd',t)}catch(e){}var go=function(){location.reload()};try{navigator.serviceWorker.getRegistration().then(function(g){return g&&g.update()}).then(go,go)}catch(e){go()}}).catch(function(){})}catch(e){}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',function(){setTimeout(chk,1500)})})();</script></body></html>
+</script><!--QA309b--><script>/*TMM-SITE-UPD*/(function(){var V='357.1';function chk(){try{if(!navigator.onLine)return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V)return;try{if(localStorage.getItem('tmm_upd')===t)return}catch(e){}try{if((typeof mod!=='undefined'&&mod)||(typeof sb!=='undefined'&&sb))return}catch(e){}var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;try{localStorage.setItem('tmm_upd',t)}catch(e){}var go=function(){location.reload()};try{navigator.serviceWorker.getRegistration().then(function(g){return g&&g.update()}).then(go,go)}catch(e){go()}}).catch(function(){})}catch(e){}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',function(){setTimeout(chk,1500)})})();</script></body></html>
