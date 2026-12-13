@@ -5,7 +5,7 @@ const {chromium}=require('playwright');const path=require('path'),fs=require('fs
  await pg.setInputFiles('input[type=file]',wav);await pg.waitForFunction(()=>VK.buf,null,{timeout:10000});
  await pg.evaluate(()=>{VK.own='Она такая клёвая и пылкая\nУ нас осталось пять сигарет на двоих\nЯ отдам ей половину себя';VK.times=[0.5,5,10];VK.hook=vkHooks()[0];render()});
  let t=await pg.evaluate(()=>document.getElementById('app').innerText);ok(/Переписка/.test(t),'стиль «Переписка» в списке');
- await pg.click('button.chip:has-text("Переписка")');t=await pg.evaluate(()=>document.getElementById('app').innerText);ok(/Кому пишешь/.test(t)&&/входящим сообщением/.test(t),'для переписки — «Кому пишешь» и подсказка');ok(await pg.evaluate(()=>document.querySelector('input[oninput^="VK.to"]').value)==='Она','по умолчанию «Она» (поёт он)');
+ await pg.click('button.chip:has-text("Переписка")');t=await pg.evaluate(()=>document.getElementById('app').innerText);ok(/Кому пишешь/.test(t)&&/подпись сверху, строки — твои сообщения/.test(t),'для переписки — «Кому пишешь» и подсказка');ok(await pg.evaluate(()=>document.querySelector('input[oninput^="VK.to"]').value)==='Она','по умолчанию «Она» (поёт он)');
  await pg.fill('input[oninput^="VK.to"]','Лиза');
  ok(await pg.evaluate(()=>JSON.stringify(vkVars().map(v=>v.st)))==='[4,3,0]','варианты для переписки: переписка / слово за словом / крупно',await pg.evaluate(()=>JSON.stringify(vkVars())));
  await pg.evaluate(()=>{VK.st=2;render()});ok(/заголовком заметки/.test(await pg.evaluate(()=>document.getElementById('app').innerText)),'для заметок — подсказка про заголовок');ok(await pg.evaluate(()=>JSON.stringify(vkVars().map(v=>v.st)))==='[2,3,0]','варианты для заметок: заметки / слово за словом / крупно');
