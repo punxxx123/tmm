@@ -1,0 +1,16 @@
+// v354: «Отрезок» — волна с окном. node w354.js tmm.html fixture.json track.wav [shot.png]
+const {chromium}=require('playwright');const path=require('path'),fs=require('fs');const [file,fx,wav,shot]=process.argv.slice(2);let bugs=0;const ok=(c,m,d)=>{if(c)console.log('OK   '+m);else{bugs++;console.log('BUG  '+m+(d?' → '+String(d).slice(0,400):''))}};
+(async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});const pg=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:2,hasTouch:true});const errs=[];pg.on('pageerror',e=>errs.push(e.message));await pg.goto('file://'+path.resolve(file)+'?dev=1');await pg.waitForTimeout(300);
+ await pg.evaluate(f=>{const d=JSON.parse(f);AU.cur='t@t.ru';AU.acc['t@t.ru']={pv:['email']};S=d.S;ob=0;mod='';const p=P();p.releases.push({id:'rv',name:'2026',date:add(today(),10),type:'Сингл',vp:['TikTok']});p.tasks.push({id:'tl',rid:'rv',vf:'lyric',title:'x',type:'video',date:today(),ph:'pre',pl:['TikTok'],hint:'x',done:false});vkOpen('tl')},fs.readFileSync(fx,'utf8'));
+ await pg.setInputFiles('input[accept^="audio"]',wav);await pg.waitForFunction(()=>VK.buf,null,{timeout:10000});await pg.waitForTimeout(400);
+ ok(await pg.evaluate(()=>!!document.getElementById('vkwave')&&!document.querySelector('#app input[type=range]')),'вместо ползунка — волна');
+ const el=await pg.$('#vkwave');await el.scrollIntoViewIfNeeded();const bb=await el.boundingBox();ok(bb&&bb.height>90&&bb.width>300,'размер волны',JSON.stringify(bb));
+ const px=await pg.evaluate(()=>{const c=document.getElementById('vkwave'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i+3]>40)n++;return n/(d.length/4)});ok(px>0.15,'волна нарисована',px);
+ const o0=await pg.evaluate(()=>VK.off),dur=await pg.evaluate(()=>VK.buf.duration);
+ await pg.mouse.move(bb.x+bb.width*((o0+7.5)/dur),bb.y+bb.height/2);await pg.mouse.down();await pg.mouse.move(bb.x+bb.width*0.15,bb.y+bb.height/2,{steps:5});await pg.mouse.up();await pg.waitForTimeout(200);
+ const o1=await pg.evaluate(()=>({off:VK.off,t:document.getElementById('vkoff').textContent,times:VK.times}));ok(o1.off<o0-3&&/–/.test(o1.t)&&!o1.times,'окно тянется, подпись обновляется',JSON.stringify({o0,o1}));
+ await pg.mouse.click(bb.x+bb.width*0.99,bb.y+bb.height/2);await pg.waitForTimeout(150);const o2=await pg.evaluate(()=>VK.off);ok(Math.abs(o2-(dur-Math.min(VK_D=15,dur)))<0.6||o2>dur-16,'тап у края — окно упирается в конец',o2+'/'+dur);
+ if(shot)await el.screenshot({path:shot});
+ await pg.click('#vkplay');await pg.waitForTimeout(700);const a=await pg.evaluate(()=>{const c=document.getElementById('vkwave');return c.toDataURL()});await pg.waitForTimeout(500);const b2=await pg.evaluate(()=>document.getElementById('vkwave').toDataURL());ok(a!==b2,'при прослушивании бежит курсор');await pg.click('#vkplay');
+ await pg.evaluate(()=>{VK.D=30;render()});await pg.waitForTimeout(200);ok(await pg.evaluate(()=>!!document.getElementById('vkwave')&&/–/.test(document.getElementById('vkoff').textContent)),'после смены 15/30 — волна на месте');
+ ok(!errs.length,'без ошибок JS',errs.join(';'));await b.close();console.log(bugs?'Итого ошибок: '+bugs:'Все проверки пройдены');process.exitCode=bugs?1:0})();
