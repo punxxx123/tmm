@@ -47,4 +47,5 @@ function vkTxt(g,t,x,y){t=String(t==null?'':t);const P=CanvasRenderingContext2D.
 }catch(e){}return h}}
 '''
 rep("\n</script><!--QA309b-->",JS+"\n</script><!--QA309b-->")
+s=s.replace("const VKVER='351';","const VKVER='352';",1)
 open(dst,'w').write(s)
