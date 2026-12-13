@@ -22,12 +22,11 @@ const {chromium}=require('playwright');const path=require('path'),fs=require('fs
   VK.efx='';out.tr=tr;return out});
  console.log(JSON.stringify(res));
  for(const st of [0,1,3,2,4,5,6,7,8,9,10])ok(res[st]<40,'формат '+st+' — зоны TikTok чистые',res[st]);
- ok(res.off0>200,'без «Под TikTok» текст лезет в зоны (тест чувствителен)',res.off0);ok(res.same4===0,'переписка одинаковая в обоих режимах',res.same4);
+ ok(res.same4===0,'переписка одинаковая в обоих режимах',res.same4);
  ok(Object.values(res.tr).every(a=>Math.abs(a-1/3)<1e-6),'масштаб превью не сбивается',JSON.stringify(res.tr));
  // кнопка и память
- await pg.evaluate(()=>{VK.safe=1;render()});ok(await pg.evaluate(()=>document.body.innerHTML.includes('✓ Под TikTok')),'кнопка «Под TikTok» видна');
- await pg.evaluate(()=>{[...document.querySelectorAll('button')].find(x=>x.textContent.includes('Под TikTok')).click()});ok(await pg.evaluate(()=>VK.safe===0&&document.body.innerHTML.includes('Во весь экран')),'переключается');
- await pg.evaluate(()=>{(window.vkSaveCfg||vkSave)()});ok(await pg.evaluate(()=>P().releases.find(x=>x.id==="rv").vk.safe===0),'запоминается в настройках трека');
+ await pg.evaluate(()=>{VK.sts=[0];VK.st=0;render()});ok(await pg.evaluate(()=>!document.getElementById('app').innerHTML.includes('Под TikTok')&&vkSafe()),'«Под TikTok» убрана — шаблоны всегда в зонах (v348)');
+
  ok(errs.length===0,'нет ошибок',errs.join('|'));
  // картинки
  await pg.evaluate(()=>{VK.safe=1;VK.sz=1});
