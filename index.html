@@ -3303,31 +3303,95 @@ async function vmRun(){if(VM0.busy)return;VM0.busy=1;VM0.res=null;VM0.err='';con
   const real=(performance.now()-tr0)/1000;rec.stop();await stop;try{src.stop()}catch(e){}ms.getTracks().forEach(x=>x.stop());
   const type=(rec.mimeType||mime||'video/webm').split(';')[0],blob=new Blob(ch,{type:rec.mimeType||type});say('Проверяю файл…');
   const url=URL.createObjectURL(blob);const meta=await new Promise(ok=>{const v=document.createElement('video');v.preload='metadata';v.muted=true;v.playsInline=true;let d=0;const fin=x=>{if(!d){d=1;ok(x)}};v.onloadedmetadata=()=>fin({w:v.videoWidth,h:v.videoHeight,d:v.duration});v.onerror=()=>fin({w:0,h:0,d:0,e:1});setTimeout(()=>fin({w:v.videoWidth||0,h:v.videoHeight||0,d:v.duration||0,to:1}),6000);v.src=url});
-  let aud='не проверить';try{const AC2=new (window.AudioContext||window.webkitAudioContext)();const ab=await blob.arrayBuffer();const b2=await new Promise((ok,no)=>AC2.decodeAudioData(ab,ok,no));let pk=0;const c=b2.getChannelData(0);for(let i=0;i<c.length;i+=64)pk=Math.max(pk,Math.abs(c[i]));aud=pk>0.01?'есть ('+b2.duration.toFixed(1)+' с)':'дорожка тихая';AC2.close()}catch(e){aud='не проверить в браузере'}
+  let aud='не проверить';try{const AC2=new (window.AudioContext||window.webkitAudioContext)();const ab=await blob.arrayBuffer();const b2=await new Promise((ok,no)=>AC2.decodeAudioData(ab,ok,no));let pk=0;const c=b2.getChannelData(0);for(let i=0;i<c.length;i+=64)pk=Math.max(pk,Math.abs(c[i]));const G=vmGaps(b2);aud=pk>0.01?'есть ('+b2.duration.toFixed(1)+' с'+(G&&G.gap>=0.2?', провалы '+G.gap.toFixed(1)+' с':', без провалов')+')':'дорожка тихая';AC2.close()}catch(e){aud='не проверить в браузере'}
   AC.close();if(VM0.url)URL.revokeObjectURL(VM0.url);VM0.url=url;VM0.blob=blob;
-  VM0.res={type:rec.mimeType||type,size:blob.size,w:meta.w,h:meta.h,dur:meta.d,fps:fr/real,real,total:(performance.now()-t0)/1000,aud,src:VM0.au?'свой трек':'тестовый метроном',lag:VM0.lag||0};
+  VM0.res={type:rec.mimeType||type,size:blob.size,w:meta.w,h:meta.h,dur:meta.d,fps:fr/real,real,total:(performance.now()-t0)/1000,aud,src:VM0.au?'свой трек':'тестовый метроном',lag:VM0.lag||0,how:''};
  }catch(e){VM0.err=(e&&e.name?e.name+': ':'')+(e&&e.message||String(e))}
  try{wl&&wl.release()}catch(e){}VM0.busy=0;render()}
 function vmExt(){const t=(VM0.res&&VM0.res.type)||'';return /mp4/.test(t)?'mp4':/webm/.test(t)?'webm':'mp4'}
 async function vmSave(){if(!VM0.blob)return;const n='tmm_test_'+Date.now()+'.'+vmExt();try{const f=new File([VM0.blob],n,{type:VM0.blob.type.split(';')[0]});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}const a=document.createElement('a');a.href=VM0.url;a.download=n;document.body.appendChild(a);a.click();a.remove()}
 function vmRep(){const e=vmEnv(),r=VM0.res;return ['ТММ · Видео за минуту · Этап 0','Версия: '+(typeof WNV!=='undefined'?WNV:'?')+' · '+new Date().toLocaleString('ru-RU'),'Устройство: '+e.dev+' · '+e.br+' · '+(e.st?'с экрана «Домой»':'во вкладке браузера'),'MediaRecorder: '+(e.mr?'есть':'нет')+' · captureStream: '+(e.cs?'есть':'нет'),'Форматы записи: '+(e.mimes.join(', ')||'нет'),'WebCodecs: '+(VM0.wc||'не проверено'),
- r?'Итог: '+r.type+' · '+(r.size/1048576).toFixed(1)+' МБ · '+r.w+'×'+r.h+' · длительность '+(isFinite(r.dur)?r.dur.toFixed(1)+' с':'не видна (Infinity)')+' · кадров/с '+r.fps.toFixed(1)+' · сборка '+r.total.toFixed(1)+' с · звук: '+r.aud+' · источник: '+r.src+' · старт записи '+(r.lag||0).toFixed(2)+' с':'Итог: '+(VM0.err?'ошибка — '+VM0.err:'не собирали'),'UA: '+e.ua].join('\n')}
+ r?'Итог: '+r.type+' · '+(r.size/1048576).toFixed(1)+' МБ · '+r.w+'×'+r.h+' · длительность '+(isFinite(r.dur)?r.dur.toFixed(1)+' с':'не видна (Infinity)')+' · кадров/с '+r.fps.toFixed(1)+' · сборка '+r.total.toFixed(1)+' с · звук: '+r.aud+' · источник: '+r.src+' · способ: '+(r.how||'запись (MediaRecorder)')+(r.how?'':' · старт записи '+(r.lag||0).toFixed(2)+' с'):'Итог: '+(VM0.err?'ошибка — '+VM0.err:'не собирали'),'UA: '+e.ua].join('\n')}
 function vmCopy(){const t=vmRep();try{navigator.clipboard.writeText(t).then(()=>alert('Отчёт скопирован — пришли его в чат разработки'),()=>prompt('Скопируй отчёт',t))}catch(e){prompt('Скопируй отчёт',t)}}
 function vm0V(){const e=vmEnv(),r=VM0.res;if(VM0.wc===null){VM0.wc='проверяю…';vmWC().then(()=>{if(pgr==='vm0'&&!VM0.busy)render()})}
- const cod=r&&/mp4/.test(r.type)&&!/vp8|vp9|av01|opus/i.test(r.type),ok=r&&r.w===1080&&r.h===1920&&/есть/.test(r.aud)&&cod;
+ const cod=r&&/mp4/.test(r.type)&&!/vp8|vp9|av01|opus/i.test(r.type),ok=r&&r.w===1080&&r.h===1920&&/есть/.test(r.aud)&&!/провалы/.test(r.aud)&&cod;
  return `<button class="ghost" style="width:auto;padding:8px 14px" onclick="pgGo('')">← Профиль</button><h1>🎬 Видео за минуту — проверка</h1>
  <div class="c"><b>Этап 0. Видно только тебе.</b><p class="mut" style="margin:6px 0 0">Проверяем, может ли телефон сам собрать вертикальный ролик 15 сек со звуком. Пока идёт сборка — не сворачивай приложение и не выключай экран (15–20 сек).</p></div>
  <div class="c"><div class="mut" style="font-size:14px">${esc(e.dev)} · ${esc(e.br)} · ${e.st?'с экрана «Домой»':'во вкладке браузера'}<br>Запись: ${e.mr&&e.cs?esc(e.mimes[0]||'формат не найден'):'<b style="color:var(--bad)">не поддерживается</b>'}<br>WebCodecs: ${esc(VM0.wc||'')}</div></div>
  <div class="c"><label>Трек (mp3, wav, m4a) — по желанию<input type="file" accept="audio/*,.mp3,.wav,.m4a" onchange="vmPick(this,'au')"></label><div class="mut" style="font-size:13px;margin:-4px 0 10px">${VM0.auN?'✓ '+esc(VM0.auN):'Без трека соберу на тестовом метрономе: по краям кадра мигают полосы в такт щелчкам — так видно, совпадает ли звук.'}</div>
  ${VM0.au?`<label>С какой секунды трека<input type="number" min="0" step="1" value="${+VM0.off||0}" oninput="VM0.off=+this.value||0"></label>`:''}
  <label>Обложка — по желанию<input type="file" accept="image/*" onchange="vmPick(this,'img')"></label><div class="mut" style="font-size:13px;margin:-4px 0 10px">${VM0.imgN?'✓ '+esc(VM0.imgN):'Без обложки — цветной фон.'}</div>
- <button class="btn" ${VM0.busy?'disabled':''} onclick="vmRun()">${VM0.busy?'Собираю…':'🎬 Собрать 15 сек'}</button><div id="vm0p" class="mut" style="margin-top:8px;min-height:20px"></div></div>
+ ${VM0.wcok===undefined?(VM0.wcok=null,vmWCok().then(x=>{VM0.wcok=x;if(pgr==='vm0'&&!VM0.busy)render()}),''):''}<button class="btn" ${VM0.busy||!VM0.wcok?'disabled':''} onclick="vmRunWC()">${VM0.busy?'Собираю…':'🎬 Собрать 15 сек'}</button>${VM0.wcok===false?'<div class="mut" style="font-size:13px">Новый способ здесь не поддерживается — только запись.</div>':''}<button class="ghost" ${VM0.busy?'disabled':''} onclick="vmRun()">Собрать старым способом (запись)</button><div id="vm0p" class="mut" style="margin-top:8px;min-height:20px"></div></div>
  ${VM0.err?`<div class="c" style="border-color:var(--bad)"><b>Не получилось</b><p class="mut" style="margin:6px 0 0">${esc(VM0.err)}</p></div>`:''}
  ${r?`<div class="c"><video src="${VM0.url}" controls playsinline style="width:100%;max-height:60vh;border-radius:14px;background:#000"></video>
- <p style="margin:10px 0 4px"><b>${ok?'✅ Собралось как нужно':'⚠️ Собралось, но есть вопросы'}</b></p><div class="mut" style="font-size:14px">Формат: ${esc(r.type)}${cod?' ✓':' — для TikTok и Reels нужен MP4 с H.264 и AAC'}<br>Размер кадра: ${r.w}×${r.h}${r.w===1080&&r.h===1920?' ✓':' — нужно 1080×1920'}<br>Длительность: ${isFinite(r.dur)?r.dur.toFixed(1)+' с':'не видна'} · ${(r.size/1048576).toFixed(1)} МБ<br>Кадров в секунду: ${r.fps.toFixed(0)} · сборка ${r.total.toFixed(0)} с<br>Звук в файле: ${esc(r.aud)}</div>
+ <p style="margin:10px 0 4px"><b>${ok?'✅ Собралось как нужно':'⚠️ Собралось, но есть вопросы'}</b></p><div class="mut" style="font-size:14px">Формат: ${esc(r.type)}${cod?' ✓':' — для TikTok и Reels нужен MP4 с H.264 и AAC'}<br>Размер кадра: ${r.w}×${r.h}${r.w===1080&&r.h===1920?' ✓':' — нужно 1080×1920'}<br>Длительность: ${isFinite(r.dur)?r.dur.toFixed(1)+' с':'не видна'} · ${(r.size/1048576).toFixed(1)} МБ<br>Кадров в секунду: ${r.fps.toFixed(0)} · сборка ${r.total.toFixed(1)} с<br>Звук в файле: ${esc(r.aud)}<br>Способ: ${esc(r.how||'запись (MediaRecorder)')}</div>
  <p class="mut" style="font-size:13px">Проверь сам: звук слышен? ${VM0.au?'':'Полосы мигают ровно со щелчками? '}Сохрани и попробуй загрузить в TikTok, Reels и VK Клипы (можно не публиковать — дойти до экрана публикации).</p>
  <button class="btn" onclick="vmSave()">💾 Сохранить видео</button></div>`:''}
  <button class="ghost" onclick="vmCopy()">📋 Скопировать отчёт</button>`}
 {const _m322=more;more=function(p){const h=_m322.apply(this,arguments);try{if(sub||pgr)return h;vmAdm();if(!vmDev())return h;return h.replace('<h1>Профиль</h1>','<h1>Профиль</h1><button class="c" style="display:block;width:100%;text-align:left;border-color:#ffd23f" onclick="pgGo(\'vm0\')"><b>🎬 Видео за минуту — проверка</b><div class="mut" style="font-size:13px;margin-top:4px">Этап 0 · видно только тебе</div></button>')}catch(e){return h}}}
 {const _pv322=pgV;pgV=function(p){try{if(pgr==='vm0'){if(!vmDev()){pgr=null;return more(p)}return vm0V()}}catch(e){}return _pv322.apply(this,arguments)}}
-</script><!--QA309b--><script>/*TMM-SITE-UPD*/(function(){var V='322.2';function chk(){try{if(!navigator.onLine)return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V)return;try{if(localStorage.getItem('tmm_upd')===t)return}catch(e){}try{if((typeof mod!=='undefined'&&mod)||(typeof sb!=='undefined'&&sb))return}catch(e){}var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;try{localStorage.setItem('tmm_upd',t)}catch(e){}var go=function(){location.reload()};try{navigator.serviceWorker.getRegistration().then(function(g){return g&&g.update()}).then(go,go)}catch(e){go()}}).catch(function(){})}catch(e){}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',function(){setTimeout(chk,1500)})})();</script></body></html>
+/*TMM-W323 MP4*/
+function vmMux(V,A){
+ // V:{w,h,fps,desc:Uint8Array(avcC),s:[{d:Uint8Array,k:bool}]} A:{sr,ch,desc:Uint8Array(ASC),s:[Uint8Array]}|null
+ const u32=n=>[(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255],u16=n=>[(n>>8)&255,n&255],str=s=>[...s].map(c=>c.charCodeAt(0));
+ const box=(t,...p)=>{const b=[].concat(...p.map(x=>x instanceof Uint8Array?Array.from(x):x));return [...u32(8+b.length),...str(t),...b]};
+ const full=(t,v,f,...p)=>box(t,[v,(f>>16)&255,(f>>8)&255,f&255],...p);
+ const MAT=[0,1,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,1,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 64,0,0,0].slice(0,0);
+ const matrix=[...u32(0x10000),...u32(0),...u32(0),...u32(0),...u32(0x10000),...u32(0),...u32(0),...u32(0),...u32(0x40000000)];
+ const VT=90000,vd=Math.round(VT/V.fps),vdur=V.s.length*vd,vsec=vdur/VT;
+ const asec=A?A.s.length*1024/A.sr:0,MT=1000,mdur=Math.round(Math.max(vsec,asec)*MT);
+ const vsz=V.s.reduce((a,x)=>a+x.d.length,0),asz=A?A.s.reduce((a,x)=>a+x.length,0):0;
+ const dinf=box('dinf',full('dref',0,0,u32(1),full('url ',0,1)));
+ const stsc=full('stsc',0,0,u32(1),u32(1),u32(1),u32(1));
+ const build=(vOff,aOff)=>{
+  let o=vOff;const vco=V.s.map(x=>{const r=o;o+=x.d.length;return r});o=aOff;const aco=A?A.s.map(x=>{const r=o;o+=x.length;return r}):[];
+  const keys=V.s.map((x,i)=>x.k?i+1:0).filter(Boolean);
+  const avc1=box('avc1',[0,0,0,0,0,0],u16(1),new Array(16).fill(0),u16(V.w),u16(V.h),u32(0x00480000),u32(0x00480000),u32(0),u16(1),new Array(32).fill(0),u16(0x18),u16(0xffff),box('avcC',V.desc));
+  const vtrak=box('trak',full('tkhd',0,3,u32(0),u32(0),u32(1),u32(0),u32(Math.round(vsec*MT)),u32(0),u32(0),u16(0),u16(0),u16(0),u16(0),matrix,u32(V.w<<16),u32(V.h<<16)),
+   box('mdia',full('mdhd',0,0,u32(0),u32(0),u32(VT),u32(vdur),u16(0x55c4),u16(0)),full('hdlr',0,0,u32(0),str('vide'),u32(0),u32(0),u32(0),str('VideoHandler'),[0]),
+    box('minf',full('vmhd',0,1,u16(0),u16(0),u16(0),u16(0)),dinf,box('stbl',full('stsd',0,0,u32(1),avc1),full('stts',0,0,u32(1),u32(V.s.length),u32(vd)),full('stss',0,0,u32(keys.length),...keys.map(u32)),stsc,full('stsz',0,0,u32(0),u32(V.s.length),...V.s.map(x=>u32(x.d.length))),full('stco',0,0,u32(vco.length),...vco.map(u32))))));
+  let atrak=[];if(A){const asc=Array.from(A.desc),dsi=[5,asc.length,...asc],dcd=[4,13+dsi.length,0x40,0x15,0,0,0,...u32(192000),...u32(192000),...dsi],esd=[3,3+dcd.length+3,0,1,0,...dcd,6,1,2];
+   const mp4a=box('mp4a',[0,0,0,0,0,0],u16(1),u32(0),u32(0),u16(A.ch),u16(16),u16(0),u16(0),u32(A.sr<<16>>>0),full('esds',0,0,esd));
+   atrak=box('trak',full('tkhd',0,3,u32(0),u32(0),u32(2),u32(0),u32(Math.round(asec*MT)),u32(0),u32(0),u16(0),u16(0),u16(0x0100),u16(0),matrix,u32(0),u32(0)),
+    box('mdia',full('mdhd',0,0,u32(0),u32(0),u32(A.sr),u32(A.s.length*1024),u16(0x55c4),u16(0)),full('hdlr',0,0,u32(0),str('soun'),u32(0),u32(0),u32(0),str('SoundHandler'),[0]),
+     box('minf',full('smhd',0,0,u16(0),u16(0)),dinf,box('stbl',full('stsd',0,0,u32(1),mp4a),full('stts',0,0,u32(1),u32(A.s.length),u32(1024)),stsc,full('stsz',0,0,u32(0),u32(A.s.length),...A.s.map(x=>u32(x.length))),full('stco',0,0,u32(aco.length),...aco.map(u32))))))}
+  return box('moov',full('mvhd',0,0,u32(0),u32(0),u32(MT),u32(mdur),u32(0x10000),u16(0x100),new Array(10).fill(0),matrix,new Array(24).fill(0),u32(A?3:2)),vtrak,atrak)};
+ const ftyp=box('ftyp',str('isom'),u32(512),str('isom'),str('iso2'),str('avc1'),str('mp41'));
+ const msz=build(0,0).length,base=ftyp.length+msz+8,moov=build(base,base+vsz);
+ const out=new Uint8Array(ftyp.length+moov.length+8+vsz+asz);let p=0;out.set(ftyp,p);p+=ftyp.length;out.set(moov,p);p+=moov.length;out.set([...u32(8+vsz+asz),...str('mdat')],p);p+=8;
+ V.s.forEach(x=>{out.set(x.d,p);p+=x.d.length});if(A)A.s.forEach(x=>{out.set(x,p);p+=x.length});return out}
+
+/*TMM-W323*/
+async function vmWCok(){try{if(!window.VideoEncoder||!window.AudioEncoder||!window.VideoFrame||!window.AudioData)return false;const v=await VideoEncoder.isConfigSupported({codec:'avc1.640028',width:1080,height:1920,bitrate:8e6,framerate:30});if(!v.supported)return false;if(window.VM_FAKE_AAC)return true;const a=await AudioEncoder.isConfigSupported({codec:'mp4a.40.2',sampleRate:48000,numberOfChannels:2,bitrate:192000});return !!a.supported}catch(e){return false}}
+function vmGaps(b){try{const c=b.getChannelData(0),sr=b.sampleRate,w=Math.round(sr*0.05),R=[];for(let i=0;i+w<=c.length;i+=w){let s=0;for(let j=i;j<i+w;j+=4)s+=c[j]*c[j];R.push(Math.sqrt(s/(w/4)))}const mx=Math.max(...R,1e-9);let g=0,run=0;for(let i=1;i<R.length-1;i++){if(R[i]<mx*0.01){run++}else{if(run>=4)g+=run;run=0}}return {gap:g*0.05,mx}}catch(e){return null}}
+async function vmRunWC(){if(VM0.busy)return;VM0.busy=1;VM0.res=null;VM0.err='';const say=x=>{const e=document.getElementById('vm0p');if(e)e.textContent=x};
+ try{const D=15,FPS=30,N=D*FPS,t0=performance.now(),AC=new (window.AudioContext||window.webkitAudioContext)();say('Готовлю звук…');
+  let buf;if(VM0.au){const ab=await VM0.au.arrayBuffer();buf=await new Promise((ok,no)=>AC.decodeAudioData(ab,ok,no))}else buf=vmMetro(AC,D);
+  const sr=buf.sampleRate,off=VM0.au?Math.max(0,Math.min(+VM0.off||0,buf.duration-D)):0,s0=Math.round(off*sr),L=Math.round(D*sr);
+  const ch=[0,1].map(k=>{const src=buf.getChannelData(Math.min(k,buf.numberOfChannels-1)),o=new Float32Array(L);for(let i=0;i<L;i++){const v=src[s0+i]||0,t=i/sr,f=Math.min(1,t/0.3,(D-t)/0.6);o[i]=v*Math.max(0,f)}return o});
+  const lvA=new Float32Array(N);for(let f=0;f<N;f++){const a=Math.round(f/FPS*sr),b=Math.min(L,a+Math.round(sr/FPS));let s=0;for(let i=a;i<b;i+=8)s+=ch[0][i]*ch[0][i];lvA[f]=Math.min(1,Math.sqrt(s/Math.max(1,(b-a)/8))*3)}
+  // видео
+  const vs=[];let vdesc=null,verr=null;const ve=new VideoEncoder({output:(c,m)=>{if(m&&m.decoderConfig&&m.decoderConfig.description&&!vdesc)vdesc=new Uint8Array(m.decoderConfig.description);const d=new Uint8Array(c.byteLength);c.copyTo(d);vs.push({d,k:c.type==='key',ts:c.timestamp})},error:e=>{verr=e}});
+  ve.configure({codec:'avc1.640028',width:1080,height:1920,bitrate:8e6,framerate:FPS,avc:{format:'avc'}});
+  const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;const g=cv.getContext('2d');
+  for(let f=0;f<N;f++){if(verr)throw verr;const t=f/FPS,bk=Math.floor(t/0.5),beat=!VM0.au&&t-bk*0.5<0.08;vmDraw(g,t,D,lvA[f],beat);const fr=new VideoFrame(cv,{timestamp:Math.round(f*1e6/FPS),duration:Math.round(1e6/FPS)});ve.encode(fr,{keyFrame:f%(FPS*2)===0});fr.close();
+   while(ve.encodeQueueSize>3)await new Promise(r=>setTimeout(r,5));if(f%15===0){say('Собираю: кадр '+f+' из '+N);await new Promise(r=>setTimeout(r,0))}}
+  await ve.flush();ve.close();if(verr)throw verr;vs.sort((a,b)=>a.ts-b.ts);
+  // звук
+  say('Кодирую звук…');let A=null;
+  if(window.VM_FAKE_AAC){A=window.VM_FAKE_AAC}else{const as=[];let adesc=null,aerr=null;const ae=new AudioEncoder({output:(c,m)=>{if(m&&m.decoderConfig&&m.decoderConfig.description&&!adesc)adesc=new Uint8Array(m.decoderConfig.description);const d=new Uint8Array(c.byteLength);c.copyTo(d);as.push({d,ts:c.timestamp})},error:e=>{aerr=e}});
+   ae.configure({codec:'mp4a.40.2',sampleRate:sr,numberOfChannels:2,bitrate:192000});
+   for(let i=0;i<L;i+=1024){const n=Math.min(1024,L-i),pl=new Float32Array(n*2);pl.set(ch[0].subarray(i,i+n),0);pl.set(ch[1].subarray(i,i+n),n);ae.encode(new AudioData({format:'f32-planar',sampleRate:sr,numberOfFrames:n,numberOfChannels:2,timestamp:Math.round(i/sr*1e6),data:pl}))}
+   await ae.flush();ae.close();if(aerr)throw aerr;as.sort((a,b)=>a.ts-b.ts);if(!adesc){const fi=[96000,88200,64000,48000,44100,32000,24000,22050,16000,12000,11025,8000].indexOf(sr);adesc=new Uint8Array([(2<<3)|(fi>>1),((fi&1)<<7)|(2<<3)])}
+   A={sr,ch:2,desc:adesc,s:as.map(x=>x.d)}}
+  if(!vdesc)throw new Error('кодировщик не отдал описание видео (avcC)');
+  say('Упаковываю MP4…');const mp4=vmMux({w:1080,h:1920,fps:FPS,desc:vdesc,s:vs},A);AC.close();
+  const blob=new Blob([mp4],{type:'video/mp4'}),url=URL.createObjectURL(blob);
+  const meta=await new Promise(ok=>{const v=document.createElement('video');v.preload='metadata';v.muted=true;v.playsInline=true;let d=0;const fin=x=>{if(!d){d=1;ok(x)}};v.onloadedmetadata=()=>fin({w:v.videoWidth,h:v.videoHeight,d:v.duration});v.onerror=()=>fin({w:0,h:0,d:0});setTimeout(()=>fin({w:v.videoWidth||0,h:v.videoHeight||0,d:v.duration||0}),6000);v.src=url});
+  let aud='не проверить';try{const AC2=new (window.AudioContext||window.webkitAudioContext)();const b2=await new Promise((ok,no)=>AC2.decodeAudioData(mp4.buffer.slice(0),ok,no));const G=vmGaps(b2);aud=G&&G.mx>0.01?'есть ('+b2.duration.toFixed(1)+' с'+(G.gap>=0.2?', провалы '+G.gap.toFixed(1)+' с':', без провалов')+')':'дорожка тихая';AC2.close()}catch(e){aud='не проверить в браузере'}
+  if(VM0.url)URL.revokeObjectURL(VM0.url);VM0.url=url;VM0.blob=blob;
+  VM0.res={type:'video/mp4; codecs=avc1.640028,mp4a.40.2',size:blob.size,w:meta.w,h:meta.h,dur:meta.d,fps:FPS,real:0,total:(performance.now()-t0)/1000,aud,src:VM0.au?'свой трек':'тестовый метроном',lag:0,how:'кодирование (WebCodecs)'}
+ }catch(e){VM0.err=(e&&e.name?e.name+': ':'')+(e&&e.message||String(e))+' · способ: кодирование'}
+ VM0.busy=0;render()}
+
+</script><!--QA309b--><script>/*TMM-SITE-UPD*/(function(){var V='323.1';function chk(){try{if(!navigator.onLine)return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V)return;try{if(localStorage.getItem('tmm_upd')===t)return}catch(e){}try{if((typeof mod!=='undefined'&&mod)||(typeof sb!=='undefined'&&sb))return}catch(e){}var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;try{localStorage.setItem('tmm_upd',t)}catch(e){}var go=function(){location.reload()};try{navigator.serviceWorker.getRegistration().then(function(g){return g&&g.update()}).then(go,go)}catch(e){go()}}).catch(function(){})}catch(e){}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',function(){setTimeout(chk,1500)})})();</script></body></html>
