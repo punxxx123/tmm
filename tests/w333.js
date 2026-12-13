@@ -5,8 +5,8 @@ const {chromium}=require('playwright');const path=require('path'),fs=require('fs
  await pg.setInputFiles('input[type=file]',wav);await pg.waitForFunction(()=>VK.buf,null,{timeout:10000});
  await pg.evaluate(()=>{VK.own='Она такая клёвая и пылкая\nУ нас осталось пять сигарет на двоих\nЯ отдам ей половину себя';VK.times=[0.5,5,10];VK.hook=vkHooks()[0];render()});
  let t=await pg.evaluate(()=>document.getElementById('app').innerText);ok(/Переписка/.test(t),'стиль «Переписка» в списке');
- await pg.evaluate(()=>{VK.sts=[4];VK.st=4;render()});t=await pg.evaluate(()=>document.getElementById('app').innerText);ok(/Имя в чате/.test(t)&&/Входящее перед песней/.test(t),'для переписки — имя в чате и входящее (v339)');ok(await pg.evaluate(()=>document.querySelector('input[oninput^="VK.to"]').value)==='Она','по умолчанию «Она» (поёт он)');
- await pg.fill('input[oninput^="VK.to"]','Лиза');
+ await pg.evaluate(()=>{VK.sts=[4];VK.st=4;render()});t=await pg.evaluate(()=>document.getElementById('app').innerText);ok(!/Имя в чате/.test(t)&&/Входящее перед песней/.test(t),'для переписки — входящее, без имени в чате (v356)');
+ await pg.evaluate(()=>{VK.to='Лиза'});
  ok(await pg.evaluate(()=>JSON.stringify(vkVars().map(v=>v.st)))==='[4]','один формат — один ролик (v340)',await pg.evaluate(()=>JSON.stringify(vkVars())));
  await pg.evaluate(()=>{VK.sts=[2];VK.st=2;render()});ok(/заголовком заметки/.test(await pg.evaluate(()=>document.getElementById('app').innerText)),'для заметок — подсказка про заголовок');ok(await pg.evaluate(()=>JSON.stringify(vkVars().map(v=>v.st)))==='[2]','заметки — один ролик (v340)');
  await pg.evaluate(()=>{VK.sts=[4,3,0];VK.st=4;render()});await pg.click('text=🎬 Собрать 3 ролика');await pg.waitForFunction(()=>!VK.busy&&(VK.res||VK.err),null,{timeout:300000});const r=await pg.evaluate(()=>({e:VK.err,R:(VK.res3||[]).map(x=>x.label)}));ok(r.R.length===3&&r.R[0]==='Переписка'&&!r.e,'собраны 3 ролика, первый — переписка',JSON.stringify(r));
