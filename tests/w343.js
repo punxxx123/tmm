@@ -15,14 +15,14 @@ const {chromium}=require('playwright');const path=require('path'),fs=require('fs
   for(const st of [0,1,3]){out[st]=cnt(draw(st,1,1),draw(st,1,0))}
   const bgOnly=(()=>{const c=mk(),g=c.getContext('2d');vkBlurBg(g,cv,0.55);return g.getImageData(0,0,1080,1920).data})();
   for(const st of [2,4,5,6,7,8,9,10]){out[st]=cnt(draw(st,1,1),draw(st,1,0))}
-  out.off4=cnt(draw(4,0,1),bgOnly);out.off0=cnt(draw(0,0,1),draw(0,0,0));
+  out.off4=cnt(draw(4,0,1),bgOnly);{const A=draw(4,1,1),B=draw(4,0,1);let n=0;for(let i=0;i<A.length;i+=4)if(A[i]!==B[i])n++;out.same4=n}out.off0=cnt(draw(0,0,1),draw(0,0,0));
   // масштаб превью не сбивается
   VK.safe=1;VK.efx='film';const c=document.createElement('canvas');c.width=360;c.height=640;const g=c.getContext('2d');const tr={};
   for(const st of [0,4,5]){g.setTransform(1/3,0,0,1/3,0,0);vkDraw2(g,4.5,15,0.4,{im:cv,ims:[],pal:{acc:'#7a5cff',dark:'#141428'},L:ln,T,st,hook:'x',hall:true});tr[st]=g.getTransform().a}
   VK.efx='';out.tr=tr;return out});
  console.log(JSON.stringify(res));
  for(const st of [0,1,3,2,4,5,6,7,8,9,10])ok(res[st]<40,'формат '+st+' — зоны TikTok чистые',res[st]);
- ok(res.off4>200,'без «Под TikTok» переписка лезет в зоны (тест чувствителен)',res.off4);
+ ok(res.off0>200,'без «Под TikTok» текст лезет в зоны (тест чувствителен)',res.off0);ok(res.same4===0,'переписка одинаковая в обоих режимах',res.same4);
  ok(Object.values(res.tr).every(a=>Math.abs(a-1/3)<1e-6),'масштаб превью не сбивается',JSON.stringify(res.tr));
  // кнопка и память
  await pg.evaluate(()=>{VK.safe=1;render()});ok(await pg.evaluate(()=>document.body.innerHTML.includes('✓ Под TikTok')),'кнопка «Под TikTok» видна');
