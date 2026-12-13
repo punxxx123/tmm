@@ -3558,12 +3558,12 @@ function vkRes3H(){const R=VK.res3;if(!R||!R.length)return '';const r=VK.res;ret
 const VKF='system-ui,-apple-system,"SF Pro Text",sans-serif';
 function vkClock(){const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 function vkNotes2(g,t,D,o){const W=1080,H=1920,r=vkRel();g.save();g.fillStyle='#1c1c1e';g.fillRect(0,0,W,H);
- g.fillStyle='#ffd60a';g.font='500 46px '+VKF;g.textAlign='left';g.fillText('‹ Заметки',48,170);g.textAlign='right';g.fillText('Готово',W-48,170);
- g.strokeStyle='#ffd60a';g.lineWidth=5;g.beginPath();g.arc(W-250,156,20,0,7);g.stroke();
- g.textAlign='center';g.fillStyle='#8e8e93';g.font='400 34px '+VKF;const dt=new Date();g.fillText(dt.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})+' в '+vkClock(),W/2,270);
- g.textAlign='left';const title=String(o.hook||(r?r.name:'')||'').trim();let y=380;if(title){g.fillStyle='#fff';g.font='700 72px '+VKF;vmWrap(g,title,W-110).slice(0,3).forEach(l=>{g.fillText(l,52,y);y+=86});y+=30}
- g.font='400 60px '+VKF;const rows=[];o.T.forEach(([a,b],i)=>{if(t<a)return;let tx=o.L[i];const cur=t<b;if(cur){const k=Math.min(1,(t-a)/Math.min(0.9,(b-a)*0.6));tx=tx.slice(0,Math.ceil(tx.length*k))}vmWrap(g,tx||' ',W-110).forEach((l,j,A)=>rows.push([l,cur&&j===A.length-1]));rows.push(['',false])});
- const lh=78,max=Math.floor((H-160-y)/lh),R=rows.slice(-max);g.fillStyle='#fff';R.forEach(([l,c],i)=>{const yy=y+i*lh;g.fillText(l,52,yy);if(c&&Math.floor(t*2.2)%2===0){const ww=g.measureText(l).width;g.fillStyle='#ffd60a';g.fillRect(58+ww,yy-52,5,64);g.fillStyle='#fff'}});
+ g.fillStyle='#ffd60a';g.font='500 46px '+VKF;g.textAlign='left';g.fillText('‹ Заметки',48,250);g.textAlign='right';g.fillText('Готово',W-48,250);
+ g.strokeStyle='#ffd60a';g.lineWidth=5;g.beginPath();g.arc(W-250,236,20,0,7);g.stroke();
+ g.textAlign='center';g.fillStyle='#8e8e93';g.font='400 34px '+VKF;const dt=new Date();g.fillText(dt.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})+' в '+vkClock(),W/2,340);
+ g.textAlign='left';const title=String(o.hook||(r?r.name:'')||'').trim();let y=450;if(title){g.fillStyle='#fff';g.font='700 72px '+VKF;vmWrap(g,title,800).slice(0,3).forEach(l=>{g.fillText(l,52,y);y+=86});y+=30}
+ g.font='400 60px '+VKF;const rows=[];o.T.forEach(([a,b],i)=>{if(t<a)return;let tx=o.L[i];const cur=t<b;if(cur){const k=Math.min(1,(t-a)/Math.min(0.9,(b-a)*0.6));tx=tx.slice(0,Math.ceil(tx.length*k))}vmWrap(g,tx||' ',800).forEach((l,j,A)=>rows.push([l,cur&&j===A.length-1]));rows.push(['',false])});
+ const lh=78,max=Math.max(1,Math.floor((1570-y)/lh)+1),R=rows.slice(-max);g.fillStyle='#fff';R.forEach(([l,c],i)=>{const yy=y+i*lh;g.fillText(l,52,yy);if(c&&Math.floor(t*2.2)%2===0){const ww=g.measureText(l).width;g.fillStyle='#ffd60a';g.fillRect(58+ww,yy-52,5,64);g.fillStyle='#fff'}});
  g.restore()}
 function vkBub(g,x,y,w,h,r,out){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,out?8:r);g.arcTo(x,y+h,x,y,out?r:8);g.arcTo(x,y,x+w,y,r);g.closePath();g.fill()}
 function vkChat(g,t,D,o){const W=1080,H=1920,p=P(),to=String(VK&&VK.to||(p&&p.vg==='f'?'Он':'Она')).slice(0,24);g.save();
@@ -3910,20 +3910,20 @@ function vkNotifTT(g,t,D,o){const W=1080,p=P(),im=vkCov(),who=String(p&&p.name||
 // 8 Поиск — как Safari
 function vkSearchTT(g,t,D,o){const W=1080,r=vkRel(),p=P(),im=vkCov();g.save();g.fillStyle='#fff';g.fillRect(-20,-20,W+40,1960);
  const hk=vkHk(o,t),hb=o.hook?250+vkHkH(g,o.hook,1080):200;g.fillStyle='#f2f2f7';g.fillRect(-20,-20,W+40,hb+200);g.fillStyle='#d1d1d6';g.fillRect(0,hb+178,W,2);
- const q=String(VK.q||('песня где '+String((o.L[0]||'').toLowerCase()).slice(0,40))).trim(),k=Math.min(1,Math.max(0,(t-0.3)/2.6)),qq=q.slice(0,Math.ceil(q.length*k)),sy=hb+40;
+ const q=String(VK.q||('песня где '+String((o.L[0]||'').toLowerCase()).slice(0,40))).trim(),k=Math.min(1,Math.max(0,(t-0.2)/1.5)),qq=q.slice(0,Math.ceil(q.length*k)),sy=hb+40;
  g.fillStyle='#e3e3e8';vkRR(g,40,sy,1000,112,30);g.fill();g.strokeStyle='#8e8e93';g.lineWidth=5;g.beginPath();g.arc(100,sy+52,18,0,7);g.stroke();g.beginPath();g.moveTo(113,sy+65);g.lineTo(130,sy+82);g.stroke();
  g.textAlign='left';g.fillStyle=qq?'#000':'#8e8e93';g.font='400 44px '+VKF2;let ql=qq||'Поиск или имя сайта';if(qq&&g.measureText(ql).width>760){while(ql.length>1&&g.measureText('…'+ql).width>760)ql=ql.slice(1);ql='…'+ql}g.fillText(ql,152,sy+72);if(k<1&&Math.floor(t*2.2)%2===0){g.fillStyle='#007aff';g.fillRect(156+g.measureText(ql).width,sy+30,4,54)}
  if(k>=1){g.strokeStyle='#8e8e93';g.lineWidth=5;g.beginPath();g.arc(990,sy+56,20,-1.2,4.2);g.stroke()}
- const t1=3.2;let y=hb+250;
- if(t<t1&&qq){g.font='400 42px '+VKF2;[q,q+' текст',q+' слушать'].forEach((s1,i)=>{g.fillStyle='#8e8e93';g.beginPath();g.arc(70,y+i*100-14,14,0,7);g.lineWidth=4;g.strokeStyle='#8e8e93';g.stroke();g.fillStyle='#000';let x=s1;while(x.length>1&&g.measureText(x).width>720)x=x.slice(0,-1);g.fillText(x,110,y+i*100);g.fillStyle='#e5e5ea';g.fillRect(110,y+i*100+38,750,2)})}
+ const t1=1.9;let y=hb+250;
+ if(t<t1&&qq){g.font='400 42px '+VKF2;['',' текст',' слушать'].forEach((sf,i)=>{g.fillStyle='#8e8e93';g.beginPath();g.arc(70,y+i*100-14,14,0,7);g.lineWidth=4;g.strokeStyle='#8e8e93';g.stroke();g.fillStyle='#000';let b0=qq;while(b0.length>1&&g.measureText('…'+b0+sf).width>720)b0=b0.slice(1);let x=(b0!==qq?'…':'')+b0+sf;g.fillText(x,110,y+i*100);g.fillStyle='#e5e5ea';g.fillRect(110,y+i*100+38,750,2)})}
  if(t>=t1){const a=Math.min(1,(t-t1)/0.3);g.globalAlpha=a;const nm=String(r?r.name:'Трек'),ar=String(p&&p.name||'');
   g.fillStyle='#6b6b70';g.font='400 30px '+VKF2;g.fillText('music · '+nm.toLowerCase().slice(0,20),50,y);y+=58;g.fillStyle='#1a0dab';g.font='500 44px '+VKF2;vmWrap(g,'«'+nm+'» — '+ar+' — слушать онлайн',600).slice(0,2).forEach(l=>{g.fillText(l,50,y);y+=54});
   if(im&&im.width){g.save();vkRR(g,690,y-150,170,170,16);g.clip();g.drawImage(im,690,y-150,170,170);g.restore()}g.fillStyle='#4d5156';g.font='400 36px '+VKF2;g.fillText('Трек · '+ar.slice(0,24),50,y+6);y+=70;g.fillStyle='#e5e5ea';g.fillRect(40,y,820,2);y+=70;
   g.fillStyle='#6b6b70';g.font='400 30px '+VKF2;g.fillText('lyrics · текст песни',50,y);y+=58;g.fillStyle='#1a0dab';g.font='500 44px '+VKF2;g.fillText(('Текст песни «'+nm+'»').slice(0,34),50,y);y+=74;
-  const cur=vkCur(o,t);g.font='600 50px '+VKF2;for(let i=0;i<o.T.length;i++){const [a1]=o.T[i];if(t<a1&&i!==cur)break;const L=vmWrap(g,o.L[i],800);g.fillStyle=i===cur?'#000':'#9a9aa0';for(const l of L){if(y>1560)break;g.fillText(l,50,y);y+=64}y+=18}
+  let cur=-1;o.T.forEach(([a1],i)=>{if(t>=a1)cur=i});g.font='600 50px '+VKF2;const RW=[];for(let i=0;i<=cur;i++){vmWrap(g,o.L[i],800).forEach(l=>RW.push([l,i===cur,0]));RW.push(['',0,1])}let h0=0;const hh=x=>x[2]?18:64;let tot=RW.reduce((a,x)=>a+hh(x),0);while(RW.length&&tot>1590-y){tot-=hh(RW.shift())}for(const [l,c,sp] of RW){if(sp){y+=18;continue}g.fillStyle=c?'#000':'#9a9aa0';g.fillText(l,50,y);y+=64}
   g.globalAlpha=1}
  g.restore();if(hk){const hc=VK.hc;if(!hc||hc==='w'||hc==='n')VK.hc='k';try{g.save();g.globalAlpha=vkHkA(o,t);vkHookDraw(g,o.hook,1080);g.restore()}finally{VK.hc=hc}}}
-{const _d348=vkDraw2;vkDraw2=function(g,t,D,lv,o){if(o&&!g.__in343){const F={4:vkChatTT,5:vkPlayerTT,6:vkNotifTT,7:vkVoiceTT,8:vkSearchTT,9:vkPola,10:vkDiary}[o.st];if(F){F(g,t,D,o);if(VK&&VK.efx==='cam')vkFinish(g,t,D);return}}return _d348.apply(this,arguments)}}
+{const _d348=vkDraw2;vkDraw2=function(g,t,D,lv,o){if(o&&!g.__in343){const F={2:vkNotes2,4:vkChatTT,5:vkPlayerTT,6:vkNotifTT,7:vkVoiceTT,8:vkSearchTT,9:vkPola,10:vkDiary}[o.st];if(F){F(g,t,D,o);if(VK&&VK.efx==='cam')vkFinish(g,t,D);return}}return _d348.apply(this,arguments)}}
 // экран: без «Под TikTok»; «Зоны TikTok» — только для текста поверх своего фона; для «Переписки»/«Голосового» — фон и цвет хука вместо плашки
 {const _v348=vkV;vkV=function(){let h=_v348.apply(this,arguments);try{const S=vkSts();
  h=h.replace(/<button class="chip"[^>]*onclick="VK\.safe=vkSafe\(\)\?0:1;render\(\)">[^<]*<\/button>/,'');
@@ -3936,4 +3936,5 @@ function vkSearchTT(g,t,D,o){const W=1080,r=vkRel(),p=P(),im=vkCov();g.save();g.
   h=h.replace(/<div class="mut" style="font-size:13px;margin:4px 0">Плашка хука:<\/div><div>[\s\S]*?<\/div>(?=<div class="mut" style="font-size:13px">Хук на экране:)/,m=>(plate?m:'')+blk)}
 }catch(e){}return h}}
 
-</script><!--QA309b--><script>/*TMM-SITE-UPD*/(function(){var V='348.1';function chk(){try{if(!navigator.onLine)return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V)return;try{if(localStorage.getItem('tmm_upd')===t)return}catch(e){}try{if((typeof mod!=='undefined'&&mod)||(typeof sb!=='undefined'&&sb))return}catch(e){}var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;try{localStorage.setItem('tmm_upd',t)}catch(e){}var go=function(){location.reload()};try{navigator.serviceWorker.getRegistration().then(function(g){return g&&g.update()}).then(go,go)}catch(e){go()}}).catch(function(){})}catch(e){}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',function(){setTimeout(chk,1500)})})();</script></body></html>
+/*TMM-W349*/
+</script><!--QA309b--><script>/*TMM-SITE-UPD*/(function(){var V='349.1';function chk(){try{if(!navigator.onLine)return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V)return;try{if(localStorage.getItem('tmm_upd')===t)return}catch(e){}try{if((typeof mod!=='undefined'&&mod)||(typeof sb!=='undefined'&&sb))return}catch(e){}var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;try{localStorage.setItem('tmm_upd',t)}catch(e){}var go=function(){location.reload()};try{navigator.serviceWorker.getRegistration().then(function(g){return g&&g.update()}).then(go,go)}catch(e){go()}}).catch(function(){})}catch(e){}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',function(){setTimeout(chk,1500)})})();</script></body></html>
