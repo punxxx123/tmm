@@ -3943,7 +3943,7 @@ function vkSearchTT(g,t,D,o){const W=1080,r=vkRel(),p=P(),im=vkCov();g.save();g.
 /*TMM-W349*/
 /*TMM-W351*/
 // номер сборки видеоредактора на экране — чтобы было видно, что телефон уже на новой версии
-const VKVER='352';
+const VKVER='353';
 {const _v351=vkV;vkV=function(){let h=_v351.apply(this,arguments);try{h=h.replace('· видно только тебе</p>','· видно только тебе · <span style="opacity:.6">версия '+VKVER+'</span></p>')}catch(e){}return h}}
 
 /*TMM-W352*/
@@ -3955,10 +3955,10 @@ function vkColPal(){const k=VK&&VK.bgc;const c=VKBGC.find(x=>x[0]===k&&x[1]);if(
 function vkTCol(fs){const tc=VK&&VK.tc;if(!tc||tc==='w')return fs;const f=String(fs).toLowerCase();if(f==='#ffffff'||f==='#fff'||f==='white')return (VKTC.find(x=>x[0]===tc)||VKTC[0])[1];return fs}
 function vkTxt(g,t,x,y){t=String(t==null?'':t);const P=CanvasRenderingContext2D.prototype;if(!t.trim())return;const e=(VK&&VK.tfx)||'sh',fs=parseFloat((String(g.font).match(/(\d+(?:\.\d+)?)px/)||[0,80])[1])||80;g.save();const col=vkTCol(g.fillStyle),dark=vkLum(String(col))<0.45;
  if(e==='bx'){g.shadowBlur=0;g.shadowColor='transparent';const w=g.measureText(t).width,al=g.textAlign,x0=al==='center'?x-w/2:al==='right'?x-w:x,p=fs*0.24;g.fillStyle=dark?'rgba(255,255,255,.9)':'rgba(0,0,0,.8)';vkRR(g,x0-p,y-fs*0.9,w+p*2,fs*1.22,fs*0.24);g.fill()}
- else if(e==='ol'){g.shadowBlur=0;g.shadowColor='transparent';g.lineJoin='round';g.miterLimit=2;g.lineWidth=Math.max(6,fs*0.17);g.strokeStyle=dark?'rgba(255,255,255,.95)':'rgba(0,0,0,.92)';P.strokeText.call(g,t,x,y)}
- else if(e==='sh'){g.shadowColor=dark?'rgba(255,255,255,.75)':'rgba(0,0,0,.9)';g.shadowBlur=Math.max(14,fs*0.32);g.shadowOffsetX=0;g.shadowOffsetY=Math.max(3,fs*0.06)}
+ else if(e==='ol'){g.shadowBlur=0;g.shadowColor='transparent';g.lineJoin='round';g.miterLimit=2;g.lineWidth=Math.max(8,fs*0.22);g.strokeStyle=dark?'rgba(255,255,255,.95)':'rgba(0,0,0,.92)';P.strokeText.call(g,t,x,y)}
+ else if(e==='sh'){/*TMM-W353 тень — сдвинутая вниз-вправо, не похожа на обводку*/g.save();g.shadowColor=dark?'rgba(255,255,255,.55)':'rgba(0,0,0,.6)';g.shadowBlur=fs*0.45;g.shadowOffsetY=fs*0.1;g.fillStyle=col;P.fillText.call(g,t,x,y);g.restore();g.shadowColor=dark?'rgba(255,255,255,.95)':'rgba(0,0,0,.95)';g.shadowBlur=fs*0.03;g.shadowOffsetX=fs*0.07;g.shadowOffsetY=fs*0.08}
  else{g.shadowBlur=0;g.shadowColor='transparent'}
- g.fillStyle=col;P.fillText.call(g,t,x,y);if(e==='sh')P.fillText.call(g,t,x,y);g.restore()}
+ g.fillStyle=col;P.fillText.call(g,t,x,y);g.restore()}
 // экран: без «Зон TikTok»; «Текст»: Нет/Тень/Обводка/Плашка; цвет текста; цвет фона; «Оформление» (с плашкой хука) — перед предпросмотром
 {const _v352=vkV;vkV=function(){if(VK&&VK.dsg===undefined)VK.dsg=1;if(VK)VK.sz=0;let h=_v352.apply(this,arguments);try{
  h=h.replace(/<button class="chip"[^>]*onclick="VK\.sz=VK\.sz\?0:1;render\(\)">Зоны TikTok<\/button>/,'');h=h.replace(/<div class="mut" style="font-size:12px;margin-top:6px">Красное — [^<]*<\/div>/,'');
@@ -3978,4 +3978,4 @@ function vkTxt(g,t,x,y){t=String(t==null?'':t);const P=CanvasRenderingContext2D.
  const pi=h.indexOf('<div class="c" style="text-align:center"><b>Предпросмотр</b>');if(det){if(pi>=0)h=h.slice(0,pi)+`<div class="c">${det}</div>`+h.slice(pi);else h=h.replace('<div class="c"><button class="btn"',`<div class="c">${det}</div><div class="c"><button class="btn"`)}
 }catch(e){}return h}}
 
-</script><!--QA309b--><script>/*TMM-SITE-UPD*/(function(){var V='352.1';function chk(){try{if(!navigator.onLine)return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V)return;try{if(localStorage.getItem('tmm_upd')===t)return}catch(e){}try{if((typeof mod!=='undefined'&&mod)||(typeof sb!=='undefined'&&sb))return}catch(e){}var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;try{localStorage.setItem('tmm_upd',t)}catch(e){}var go=function(){location.reload()};try{navigator.serviceWorker.getRegistration().then(function(g){return g&&g.update()}).then(go,go)}catch(e){go()}}).catch(function(){})}catch(e){}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',function(){setTimeout(chk,1500)})})();</script></body></html>
+</script><!--QA309b--><script>/*TMM-SITE-UPD*/(function(){var V='353.1';function chk(){try{if(!navigator.onLine)return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V)return;try{if(localStorage.getItem('tmm_upd')===t)return}catch(e){}try{if((typeof mod!=='undefined'&&mod)||(typeof sb!=='undefined'&&sb))return}catch(e){}var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;try{localStorage.setItem('tmm_upd',t)}catch(e){}var go=function(){location.reload()};try{navigator.serviceWorker.getRegistration().then(function(g){return g&&g.update()}).then(go,go)}catch(e){go()}}).catch(function(){})}catch(e){}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',function(){setTimeout(chk,1500)})})();</script></body></html>
