@@ -7,17 +7,17 @@ const dump=async(pg,i,fn)=>fs.writeFileSync(fn,Buffer.from(await pg.evaluate(asy
  // сохранение трека
  await pg.evaluate(()=>{vkBack();VK=null});await pg.waitForTimeout(300);await pg.evaluate(()=>{mod='';vkOpen('tl')});await pg.waitForFunction(()=>VK&&VK.buf,null,{timeout:10000}).catch(()=>{});
  let r=await pg.evaluate(()=>({buf:!!(VK&&VK.buf),n:VK&&VK.auN,saved:VK&&VK.saved,t:document.getElementById('app').innerText}));ok(r.buf&&r.saved&&/track\.wav/.test(r.n)&&/сохранён на телефоне/.test(r.t),'трек сохранён и подставлен при новом открытии',JSON.stringify({buf:r.buf,n:r.n,saved:r.saved}));
- let t=r.t;ok(/Заметки/.test(t)&&/Слово за словом/.test(t)&&/Свои кадры/.test(t)&&/Собрать 3 варианта/.test(t),'новые стили, «Свои кадры», «Собрать 3 варианта»');
- await pg.evaluate(()=>{VK.own='Она такая клёвая и пылкая\nУ нас осталось пять сигарет на двоих\nЯ отдам ей половину себя';VK.times=[0.5,5,10];VK.hook=vkHooks()[0];VK.st=2;render()});
- await pg.click('text=🎬 Собрать 3 варианта');await pg.waitForFunction(()=>!VK.busy&&(VK.res||VK.err),null,{timeout:300000});r=await pg.evaluate(()=>({e:VK.err,R:(VK.res3||[]).map(x=>[x.label,x.size]),sec:VK.res&&VK.res.sec}));console.log('INFO',JSON.stringify(r));
- ok(r.R.length===3&&r.R[0][0]==='Как выбрал'&&/Стиль: Слово за словом/.test(r.R[1][0])&&/Стиль: Крупно по центру/.test(r.R[2][0]),'3 варианта: заметки во весь экран / слово за словом / крупно (v333)',JSON.stringify(r.R));
+ let t=r.t;ok(/Заметки/.test(t)&&/Слово за словом/.test(t)&&/Свои кадры/.test(t)&&/🎬 Собрать/.test(t),'новые стили, «Свои кадры», «Собрать 3 варианта»');
+ await pg.evaluate(()=>{VK.own='Она такая клёвая и пылкая\nУ нас осталось пять сигарет на двоих\nЯ отдам ей половину себя';VK.times=[0.5,5,10];VK.hook=vkHooks()[0];VK.st=2;VK.sts=[2,3,0];render()});
+ await pg.click('text=🎬 Собрать 3 ролика');await pg.waitForFunction(()=>!VK.busy&&(VK.res||VK.err),null,{timeout:300000});r=await pg.evaluate(()=>({e:VK.err,R:(VK.res3||[]).map(x=>[x.label,x.size]),sec:VK.res&&VK.res.sec}));console.log('INFO',JSON.stringify(r));
+ ok(r.R.length===3&&r.R[0][0]==='Заметки'&&r.R[1][0]==='Слово за словом'&&r.R[2][0]==='Крупно по центру','3 выбранных формата — 3 ролика (v340)',JSON.stringify(r.R));
  t=await pg.evaluate(()=>document.getElementById('app').innerText);ok((t.match(/Сохранить видео/g)||[]).length===3,'у каждого варианта «Сохранить видео»');
  for(let i=0;i<3;i++)await dump(pg,i,path.join(od,'v332_'+i+'.mp4'));
  // свои фото
  await pg.evaluate(()=>{VK.st=0;VK.bg='own';render()});await pg.setInputFiles('input[accept="image/*,video/*"]',[p1,p2]);await pg.waitForFunction(()=>VK.om,null,{timeout:10000});ok(await pg.evaluate(()=>VK.om.type==='img'&&VK.om.n===2&&VK.bg==='own'),'свои фото: 2 кадра');
- await pg.evaluate(()=>{VK.st=0});ok(await pg.evaluate(()=>JSON.stringify(vkVars().map(v=>v.bg)))==='["own","own","cover"]','варианты со своими кадрами: свои/свои/обложка');
+ await pg.evaluate(()=>{VK.st=0;VK.sts=[0]});ok(await pg.evaluate(()=>JSON.stringify(vkVars().map(v=>v.bg)))==='["own"]','один формат со своими кадрами — один ролик (v340)');
  // своё видео
- await pg.setInputFiles('input[accept="image/*,video/*"]',[own]);await pg.waitForFunction(()=>VK.om&&VK.om.type==='vid',null,{timeout:15000});await pg.evaluate(()=>{VK.D=15;VK.st=3;render()});
- await pg.click('text=🎬 Собрать 3 варианта');await pg.waitForFunction(()=>!VK.busy&&(VK.res||VK.err),null,{timeout:400000});r=await pg.evaluate(()=>({e:VK.err,R:(VK.res3||[]).map(x=>x.label),sec:VK.res&&VK.res.sec}));console.log('INFO видео',JSON.stringify(r));ok(r.R.length===3&&!r.e,'со своим видео — 3 варианта',r.e);
+ await pg.setInputFiles('input[accept="image/*,video/*"]',[own]);await pg.waitForFunction(()=>VK.om&&VK.om.type==='vid',null,{timeout:15000});await pg.evaluate(()=>{VK.D=15;VK.st=3;VK.sts=[3,0];render()});
+ await pg.click('text=🎬 Собрать 2 ролика');await pg.waitForFunction(()=>!VK.busy&&(VK.res||VK.err),null,{timeout:400000});r=await pg.evaluate(()=>({e:VK.err,R:(VK.res3||[]).map(x=>x.label),sec:VK.res&&VK.res.sec}));console.log('INFO видео',JSON.stringify(r));ok(r.R.length===2&&!r.e,'со своим видео — 2 ролика',r.e);
  await dump(pg,0,path.join(od,'v332_own.mp4'));
  ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'без прокрутки вбок');ok(!errs.length,'без ошибок JS',errs.join(';'));await b.close();console.log(bugs?'Итого ошибок: '+bugs:'Все проверки пройдены');process.exitCode=bugs?1:0})();
