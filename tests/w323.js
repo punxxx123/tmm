@@ -1,0 +1,11 @@
+// v323: «Видео за минуту» — сборка кодированием (WebCodecs + свой MP4). В Chromium без AAC звук подставляется (VM_FAKE_AAC). node w323.js tmm.html fixture.json fake.json out.mp4
+const {chromium}=require('playwright');const path=require('path'),fs=require('fs');const [file,fx,fake,out]=process.argv.slice(2);let bugs=0;const ok=(c,m,d)=>{if(c)console.log('OK   '+m);else{bugs++;console.log('BUG  '+m+(d?' → '+d:''))}};
+(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});const pg=await ctx.newPage();const errs=[];pg.on('pageerror',e=>errs.push(e.message));pg.on('dialog',d=>d.dismiss());
+ await pg.goto('file://'+path.resolve(file)+'?dev=1');await pg.waitForTimeout(300);
+ await pg.evaluate(([f,fk])=>{const d=JSON.parse(f);AU.cur='t@t.ru';AU.acc['t@t.ru']={pv:['email']};S=d.S;S.hn={rel:1,grid:1,tasks:1,prof:1,stat:1};ob=0;mod='';const F=JSON.parse(fk);window.VM_FAKE_AAC={sr:48000,ch:2,desc:new Uint8Array(F.desc),s:F.s.map(x=>new Uint8Array(x))};go('more');pgGo('vm0')},[fs.readFileSync(fx,'utf8'),fs.readFileSync(fake,'utf8')]);
+ await pg.waitForFunction(()=>VM0.wcok!==null&&VM0.wcok!==undefined,null,{timeout:10000});ok(await pg.evaluate(()=>VM0.wcok===true),'новый способ доступен');
+ const t0=Date.now();await pg.click('text=Собрать 15 сек');await pg.waitForFunction(()=>!VM0.busy&&(VM0.res||VM0.err),null,{timeout:120000});const r=await pg.evaluate(()=>({r:VM0.res,e:VM0.err}));console.log('INFO',JSON.stringify(r),((Date.now()-t0)/1000).toFixed(1)+' с');
+ ok(r.r&&r.r.w===1080&&r.r.h===1920,'1080×1920 по метаданным',JSON.stringify(r));ok(r.r&&Math.abs(r.r.dur-15)<0.2,'длительность 15 с',r.r&&r.r.dur);
+ const t=await pg.evaluate(()=>document.getElementById('app').innerText);ok(/Способ: кодирование/.test(t)&&/Собрать старым способом/.test(t),'на странице способ и кнопка старого способа');
+ fs.writeFileSync(out,Buffer.from(await pg.evaluate(async()=>{const a=new Uint8Array(await VM0.blob.arrayBuffer());let s='';for(let i=0;i<a.length;i+=32768)s+=String.fromCharCode.apply(null,a.subarray(i,i+32768));return btoa(s)}),'base64'));
+ ok(!errs.length,'без ошибок JS',errs.join(';'));await b.close();console.log(bugs?'Итого ошибок: '+bugs:'Все проверки пройдены');process.exitCode=bugs?1:0})();
