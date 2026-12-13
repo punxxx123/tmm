@@ -3603,7 +3603,7 @@ function vkChat(g,t,D,o){const W=1080,H=1920,p=P(),to=String(VK&&VK.to||(p&&p.vg
 const VKFONTS=[['sys','Системный','system-ui,-apple-system,sans-serif','',1],['unb','Unbounded','"Unbounded",system-ui,sans-serif','',0.8],['pf','Playfair','"Playfair Display",Georgia,serif','italic',1.05],['cav','Caveat','"Caveat",system-ui,sans-serif','',1.22],['russo','Russo One','"Russo One",system-ui,sans-serif','',0.95],['px','Pixel','"Press Start 2P",ui-monospace,monospace','',0.56]];
 const VKHCS=[['w','#ffffff'],['k','#111111'],['y','#ffd23f'],['r','#ff3b30'],['c',null],['n','']];
 function vkLum(c){try{const m=c.match(/\d+/g);let r,g,b;if(c[0]==='#'){const h=c.slice(1);r=parseInt(h.slice(0,2),16);g=parseInt(h.slice(2,4),16);b=parseInt(h.slice(4,6),16)}else{[r,g,b]=m.map(Number)}return (0.299*r+0.587*g+0.114*b)/255}catch(e){return 1}}
-function vkHC(){const k=(VK&&VK.hc)||'w';if(k==='n')return {bg:'',tx:'#fff'};let c=(VKHCS.find(x=>x[0]===k)||VKHCS[0])[1];if(k==='c')c=(VK&&VK.pal&&VK.pal.acc)||'#7a5cff';return {bg:c,tx:vkLum(c)>0.6?'#111':'#fff'}}
+function vkHC(){const k=(VK&&VK.hc)||'w';if(k==='n')return {bg:'',tx:'#fff'};let c=/^#[0-9a-f]{6}$/i.test(k)?k:(VKHCS.find(x=>x[0]===k)||VKHCS[0])[1];if(k==='c')c=(VK&&VK.pal&&VK.pal.acc)||'#7a5cff';return {bg:c,tx:vkLum(c)>0.6?'#111':'#fff'}}
 function vkFontsLoad(){try{if(document.getElementById('vkfonts'))return;const l=document.createElement('link');l.id='vkfonts';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Playfair+Display:ital,wght@1,700&family=Caveat:wght@700&family=Russo+One&family=Press+Start+2P&display=swap';document.head.appendChild(l)}catch(e){}}
 async function vkFontReady(id){const F=VKFONTS.find(x=>x[0]===id);if(!F||id==='sys')return true;try{vkFontsLoad();const spec=(F[3]?F[3]+' ':'')+'700 40px '+F[2];await Promise.race([document.fonts.load(spec,'АБВабвёЁ'),new Promise(r=>setTimeout(r,4000))]);return document.fonts.check(spec,'АБВабв')}catch(e){return false}}
 function vkFam(v){const F=VKFONTS.find(x=>x[0]===(VK&&VK.fnt))||VKFONTS[0];if(F[0]==='sys'||VK.fntOk===false)return v;const m=v.match(/^\s*(\d+)\s+(\d+(?:\.\d+)?)px\s+(.*)$/);if(!m)return v;const sz=Math.round(+m[2]*F[4]);return (F[3]?F[3]+' ':'')+(F[0]==='russo'||F[0]==='px'?'400':m[1])+' '+sz+'px '+F[2]}
@@ -3860,8 +3860,8 @@ function vkUnmute(on){try{if(navigator.audioSession)navigator.audioSession.type=
 const VKTTB=[['k','#000','Чёрный'],['w','#ffffff','Белый'],['p','#1a1030','Фиолетовый'],['n','#0d1b2a','Тёмно-синий'],['c','','Из обложки']];
 const VKTTF=[['w','#ffffff'],['y','#ffd23f'],['k','#111111'],['r','#ff4d4d']];
 try{VKKEEP.push('cbg','cfc')}catch(e){}
-function vkTTBg(){const k=(VK&&VK.cbg)||'k';if(k==='c'){const a=(VK&&VK.pal&&VK.pal.dark)||'#141428';return a}return (VKTTB.find(x=>x[0]===k)||VKTTB[0])[1]}
-function vkTTFc(){const b=(VK&&VK.cbg)||'k',k=(VK&&VK.cfc)||(b==='w'?'k':'w');return (VKTTF.find(x=>x[0]===k)||VKTTF[0])[1]}
+function vkTTBg(){const k=(VK&&VK.cbg)||'k';if(/^#[0-9a-f]{6}$/i.test(k))return k;if(k==='c'){const a=(VK&&VK.pal&&VK.pal.dark)||'#141428';return a}return (VKTTB.find(x=>x[0]===k)||VKTTB[0])[1]}
+function vkTTFc(){const b=(VK&&VK.cbg)||'k',k=(VK&&VK.cfc)||(b==='w'||(/^#/.test(b)&&vkLum(b)>0.6)?'k':'w');if(/^#[0-9a-f]{6}$/i.test(k))return k;return (VKTTF.find(x=>x[0]===k)||VKTTF[0])[1]}
 vkSafe=function(){return true};
 function vkHk(o,t){return !!(o.hook&&(o.hall||t<3))}
 function vkHkA(o,t){return o.hall?1:Math.min(1,(3-t)/0.4)}
@@ -3926,8 +3926,8 @@ function vkSearchTT(g,t,D,o){const W=1080,r=vkRel(),p=P(),im=vkCov();g.save();g.
   g.fillStyle='#6b6b70';g.font='400 30px '+VKF2;g.fillText('lyrics · текст песни',50,y);y+=58;g.fillStyle='#1a0dab';g.font='500 44px '+VKF2;g.fillText(('Текст песни «'+nm+'»').slice(0,34),50,y);y+=74;
   let cur=-1;o.T.forEach(([a1],i)=>{if(t>=a1)cur=i});g.font='600 50px '+VKF2;const RW=[];for(let i=0;i<=cur;i++){vmWrap(g,o.L[i],800).forEach(l=>RW.push([l,i===cur,0]));RW.push(['',0,1])}let h0=0;const hh=x=>x[2]?18:64;let tot=RW.reduce((a,x)=>a+hh(x),0);while(RW.length&&tot>1590-y){tot-=hh(RW.shift())}for(const [l,c,sp] of RW){if(sp){y+=18;continue}g.fillStyle=c?'#000':'#9a9aa0';g.fillText(l,50,y);y+=64}
   g.globalAlpha=1}
- g.restore();if(hk){const hc=VK.hc;if(!hc||hc==='w'||hc==='n')VK.hc='k';try{g.save();g.globalAlpha=vkHkA(o,t);vkHookDraw(g,o.hook,1080);g.restore()}finally{VK.hc=hc}}}
-{const _d348=vkDraw2;vkDraw2=function(g,t,D,lv,o){if(o&&!g.__in343){const F={2:vkNotes2,4:vkChatTT,5:vkPlayerTT,6:vkNotifTT,7:vkVoiceTT,8:vkSearchTT,9:vkPola,10:vkDiary}[o.st];if(F){F(g,t,D,o);if(VK&&VK.efx==='cam')vkFinish(g,t,D);return}}return _d348.apply(this,arguments)}}
+ g.restore();if(hk){const hc=VK.hc;if(!hc)VK.hc='k';try{g.save();g.globalAlpha=vkHkA(o,t);vkHookDraw(g,o.hook,1080);g.restore()}finally{VK.hc=hc}}}
+{const _d348=vkDraw2;vkDraw2=function(g,t,D,lv,o){if(o&&!g.__in343){const F={2:vkNotes2,4:vkChatTT,5:vkPlayerTT,6:vkNotifTT,7:vkVoiceTT,8:vkSearchTT,9:vkPola,10:vkDiary}[o.st];if(F){F(g,t,D,o);if(VK&&VK.efx&&VK.efx!=='no')vkFinish(g,t,D);return}}return _d348.apply(this,arguments)}}
 // экран: без «Под TikTok»; «Зоны TikTok» — только для текста поверх своего фона; для «Переписки»/«Голосового» — фон и цвет хука вместо плашки
 {const _v348=vkV;vkV=function(){let h=_v348.apply(this,arguments);try{const S=vkSts();
  h=h.replace(/<button class="chip"[^>]*onclick="VK\.safe=vkSafe\(\)\?0:1;render\(\)">[^<]*<\/button>/,'');
@@ -3943,16 +3943,16 @@ function vkSearchTT(g,t,D,o){const W=1080,r=vkRel(),p=P(),im=vkCov();g.save();g.
 /*TMM-W349*/
 /*TMM-W351*/
 // номер сборки видеоредактора на экране — чтобы было видно, что телефон уже на новой версии
-const VKVER='355';
+const VKVER='356';
 {const _v351=vkV;vkV=function(){let h=_v351.apply(this,arguments);try{h=h.replace('· видно только тебе</p>','· видно только тебе · <span style="opacity:.6">версия '+VKVER+'</span></p>')}catch(e){}return h}}
 
 /*TMM-W352*/
 const VKTC=[['w','#ffffff'],['y','#ffd23f'],['k','#111111'],['p','#ff7ab6'],['c','#7fe7ff'],['r','#ff4d4d']];
 const VKBGC=[['auto','','','из обложки'],['v','#7a5cff','#141428'],['r','#e0394d','#1a0508'],['b','#2f7bff','#06122a'],['g','#22c58b','#04190f'],['p','#ff5fa2','#22061a'],['o','#ff8a2a','#1d0c02'],['k','#3a3a3a','#000000'],['w','#ffffff','#d9d9de']];
 try{VKKEEP.push('tc','bgc')}catch(e){}
-function vkColPal(){const k=VK&&VK.bgc;const c=VKBGC.find(x=>x[0]===k&&x[1]);if(c)return {acc:c[1],dark:c[2]};try{const im=vkCov();if(im&&im.width)return vkPal(im)}catch(e){}return {acc:'#7a5cff',dark:'#141428'}}
-{const _bf352=vkBgFor;vkBgFor=async function(bg){const r=await _bf352.apply(this,arguments);try{if(bg==='color'&&r&&!r.im&&!r.ims&&!r.vfr){const c=VKBGC.find(x=>x[0]===VK.bgc&&x[1]);if(c){r.pal={acc:c[1],dark:c[2]};VK.pal=r.pal}}}catch(e){}return r}}
-function vkTCol(fs){const tc=VK&&VK.tc;if(!tc||tc==='w')return fs;const f=String(fs).toLowerCase();if(f==='#ffffff'||f==='#fff'||f==='white')return (VKTC.find(x=>x[0]===tc)||VKTC[0])[1];return fs}
+function vkColPal(){const k=VK&&VK.bgc;if(/^#[0-9a-f]{6}$/i.test(k||''))return vkHexPal(k);const c=VKBGC.find(x=>x[0]===k&&x[1]);if(c)return {acc:c[1],dark:c[2]};try{const im=vkCov();if(im&&im.width)return vkPal(im)}catch(e){}return {acc:'#7a5cff',dark:'#141428'}}
+{const _bf352=vkBgFor;vkBgFor=async function(bg){const r=await _bf352.apply(this,arguments);try{if(bg==='color'&&r&&!r.im&&!r.ims&&!r.vfr){if(/^#[0-9a-f]{6}$/i.test(VK.bgc||'')){r.pal=vkHexPal(VK.bgc);VK.pal=r.pal;return r}const c=VKBGC.find(x=>x[0]===VK.bgc&&x[1]);if(c){r.pal={acc:c[1],dark:c[2]};VK.pal=r.pal}}}catch(e){}return r}}
+function vkTCol(fs){const tc=VK&&VK.tc;if(!tc||tc==='w')return fs;if(/^#[0-9a-f]{6}$/i.test(tc)){const f0=String(fs).toLowerCase();return (f0==='#ffffff'||f0==='#fff'||f0==='white')?tc:fs}const f=String(fs).toLowerCase();if(f==='#ffffff'||f==='#fff'||f==='white')return (VKTC.find(x=>x[0]===tc)||VKTC[0])[1];return fs}
 function vkTxt(g,t,x,y){t=String(t==null?'':t);const P=CanvasRenderingContext2D.prototype;if(!t.trim())return;const e=(VK&&VK.tfx)||'sh',fs=parseFloat((String(g.font).match(/(\d+(?:\.\d+)?)px/)||[0,80])[1])||80;g.save();const col=vkTCol(g.fillStyle),dark=vkLum(String(col))<0.45;
  if(e==='bx'){g.shadowBlur=0;g.shadowColor='transparent';const w=g.measureText(t).width,al=g.textAlign,x0=al==='center'?x-w/2:al==='right'?x-w:x,p=fs*0.24;g.fillStyle=dark?'rgba(255,255,255,.9)':'rgba(0,0,0,.8)';vkRR(g,x0-p,y-fs*0.9,w+p*2,fs*1.22,fs*0.24);g.fill()}
  else if(e==='ol'){g.shadowBlur=0;g.shadowColor='transparent';g.lineJoin='round';g.miterLimit=2;g.lineWidth=Math.max(8,fs*0.22);g.strokeStyle=dark?'rgba(255,255,255,.95)':'rgba(0,0,0,.92)';P.strokeText.call(g,t,x,y)}
@@ -4008,4 +4008,32 @@ function vkWaveInit(){const el=document.getElementById('vkwave');if(!el||el.__wi
  h=h.replace(/<div class="mut" style="font-size:13px">С <b id="vkoff">[^<]*<\/b> · по умолчанию — самый громкий кусок \(обычно припев\)<\/div>/,m=>`<div class="mut" style="font-size:13px;display:flex;justify-content:space-between;gap:8px"><span>Отрезок <b id="vkoff">${vkMM(VK.off||0)}–${vkMM((VK.off||0)+(VK.D||15))}</b> · тяни окно по волне</span><span>${vkMM(VK.buf.duration)}</span></div><div class="mut" style="font-size:12px;margin-top:2px">По умолчанию — самый громкий кусок (обычно припев)</div>`)}}catch(e){}return h}}
 {const _r354=render;render=function(){const o=_r354.apply(this,arguments);try{if(typeof pgr!=='undefined'&&pgr==='vmk')requestAnimationFrame(()=>{try{vkWaveInit()}catch(e){}})}catch(e){}return o}}
 
-</script><!--QA309b--><script>/*TMM-SITE-UPD*/(function(){var V='355.1';function chk(){try{if(!navigator.onLine)return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V)return;try{if(localStorage.getItem('tmm_upd')===t)return}catch(e){}try{if((typeof mod!=='undefined'&&mod)||(typeof sb!=='undefined'&&sb))return}catch(e){}var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;try{localStorage.setItem('tmm_upd',t)}catch(e){}var go=function(){location.reload()};try{navigator.serviceWorker.getRegistration().then(function(g){return g&&g.update()}).then(go,go)}catch(e){go()}}).catch(function(){})}catch(e){}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',function(){setTimeout(chk,1500)})})();</script></body></html>
+/*TMM-W356*/
+function vkHexPal(h){const n=parseInt(h.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255,d=x=>Math.round(x*0.18).toString(16).padStart(2,'0');return {acc:h,dark:'#'+d(r)+d(g)+d(b)}}
+// кружок «свой цвет»: системная палитра; во время выбора обновляется только предпросмотр
+function vkColPick(key,cur){const on=/^#[0-9a-f]{6}$/i.test(cur||''),v=on?cur:'#ff5fa2';return `<label title="свой цвет" style="position:relative;display:inline-block;vertical-align:top;width:34px;height:34px;border-radius:50%;margin:0 8px 6px 0;background:${on?cur:'conic-gradient(#ff4d4d,#ffd23f,#22c58b,#2f7bff,#a24cf2,#ff4d4d)'};border:${on?'3px solid #ffd23f':'2px solid #555'};box-sizing:border-box;cursor:pointer"><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff;text-shadow:0 0 3px #000">${on?'':'+'}</span><input type="color" value="${v}" oninput="VK.${key}=this.value;try{vkPv()}catch(e){}" onchange="VK.${key}=this.value;render()" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;cursor:pointer"></label>`}
+{const _v356=vkV;vkV=function(){let h=_v356.apply(this,arguments);try{const S=vkSts();
+ // «Эффект» есть во всех шаблонах (в «Заметках» и «Переписке» его не было)
+ if(!/>Эффект<\/b>/.test(h)){const ef=VK.efx||'no',ch=(k,n)=>`<button class="chip" style="${ef===k?'background:#ffd23f;color:#111;':''}width:auto;padding:7px 12px;margin:0 6px 6px 0;" onclick="VK.efx='${k}';render()">${n}</button>`,blk=`<div style="margin-top:10px"><b style="font-size:15px;display:block;margin-top:0">Эффект</b><div style="margin-top:6px">${ch('no','Нет')}${ch('film','Плёнка')}${ch('vhs','VHS')}${ch('cam','Камкордер')}</div></div>`;
+  if(/<details[^>]*>\s*<summary[\s\S]*?<\/summary>/.test(h))h=h.replace(/(<details[^>]*>\s*<summary[\s\S]*?<\/summary>)/,'$1'+blk);
+  else{const pi=h.indexOf('<div class="c" style="text-align:center"><b>Предпросмотр</b>');if(pi>=0)h=h.slice(0,pi)+`<div class="c"><details ${VK.dsg?'open':''} ontoggle="VK.dsg=this.open?1:0"><summary style="cursor:pointer;font-weight:700;font-size:15px;padding:6px 0">🎨 Оформление</summary>${blk}</details></div>`+h.slice(pi)}}
+ h=h.split('font-size:12px;color:#aaa"').join('font-size:12px;color:#aaa;vertical-align:top"');
+ // имя в чате больше нигде не показывается
+ h=h.replace(/<label style="margin-top:6px;display:block">Имя в чате<input[^>]*><\/label>/,'');
+ // «от неё / от него» не подсвечены, когда входящего нет
+ if(!VK.inc)h=h.replace(/(<button class="chip" style=")background:#ffd23f;color:#111;(width:auto;padding:6px 12px;margin:0 6px 6px 0;font-size:14px" onclick="VK\.incg='[fm]')/g,'$1$2');
+ // плашка хука — только там, где хук на плашке
+ const plate=S.some(x=>[0,1,3,5,6,8,9].includes(x));
+ const pr=/<div class="mut" style="font-size:15px;font-weight:700;color:inherit;margin:8px 0 6px">Плашка хука<\/div><div>([\s\S]*?)<\/div>/;
+ if(!plate)h=h.replace(pr,'');else h=h.replace(pr,(m,inner)=>m.replace(inner,inner.replace(/(border:)3px solid #ffd23f/,/^#/.test(VK.hc||'')?'$12px solid #555':'$13px solid #ffd23f')+vkColPick('hc',VK.hc)));
+ // хук-заголовок в «Заметках»/«Дневнике» — всегда на экране
+ if(S.every(x=>x===2||x===10))h=h.replace(/<div class="mut" style="font-size:13px">Хук на экране:[\s\S]*?<\/div>/,'<div class="mut" style="font-size:13px">Хук — заголовок записи, виден весь ролик.</div>');
+ // свой цвет: текст, фон, чат
+ const addPick=(re,key)=>{h=h.replace(re,(m,inner)=>m.replace(inner,(/^#/.test(VK[key]||'')?inner.replace(/3px solid #ffd23f/,'2px solid #555'):inner)+vkColPick(key,VK[key])))};
+ addPick(/<b style="font-size:15px;display:block;margin-top:6px">Цвет текста<\/b><div style="margin-top:6px">([\s\S]*?)<\/div>/,'tc');
+ addPick(/<div style="margin:6px 0 4px">((?:<button[^>]*onclick="VK\.bgc=[^>]*><\/button>)+)<\/div>/,'bgc');
+ addPick(/(?:Фон вокруг чата:)<\/div><div>([\s\S]*?)<\/div>/,'cbg');
+ addPick(/Цвет хука:<\/div><div>([\s\S]*?)<\/div>/,'cfc');
+}catch(e){}return h}}
+
+</script><!--QA309b--><script>/*TMM-SITE-UPD*/(function(){var V='356.1';function chk(){try{if(!navigator.onLine)return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V)return;try{if(localStorage.getItem('tmm_upd')===t)return}catch(e){}try{if((typeof mod!=='undefined'&&mod)||(typeof sb!=='undefined'&&sb))return}catch(e){}var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;try{localStorage.setItem('tmm_upd',t)}catch(e){}var go=function(){location.reload()};try{navigator.serviceWorker.getRegistration().then(function(g){return g&&g.update()}).then(go,go)}catch(e){go()}}).catch(function(){})}catch(e){}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',function(){setTimeout(chk,1500)})})();</script></body></html>
