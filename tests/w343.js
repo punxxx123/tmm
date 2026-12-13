@@ -27,7 +27,7 @@ const {chromium}=require('playwright');const path=require('path'),fs=require('fs
  // кнопка и память
  await pg.evaluate(()=>{VK.safe=1;render()});ok(await pg.evaluate(()=>document.body.innerHTML.includes('✓ Под TikTok')),'кнопка «Под TikTok» видна');
  await pg.evaluate(()=>{[...document.querySelectorAll('button')].find(x=>x.textContent.includes('Под TikTok')).click()});ok(await pg.evaluate(()=>VK.safe===0&&document.body.innerHTML.includes('Во весь экран')),'переключается');
- await pg.evaluate(()=>{vkSave()});ok(await pg.evaluate(()=>P().releases.find(x=>x.id==='rv').vk.safe===0),'запоминается в настройках трека');
+ await pg.evaluate(()=>{(window.vkSaveCfg||vkSave)()});ok(await pg.evaluate(()=>P().releases.find(x=>x.id==="rv").vk.safe===0),'запоминается в настройках трека');
  ok(errs.length===0,'нет ошибок',errs.join('|'));
  // картинки
  await pg.evaluate(()=>{VK.safe=1;VK.sz=1});
