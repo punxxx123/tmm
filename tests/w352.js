@@ -7,7 +7,7 @@ const {chromium}=require('playwright');const path=require('path'),fs=require('fs
  ok(!/Зоны TikTok/.test(h),'«Зоны TikTok» убраны');
  ok(/>Нет<\/button><button[^>]*>Тень<\/button><button[^>]*>Обводка<\/button><button[^>]*>Плашка<\/button>/.test(h),'«Текст»: Нет · Тень · Обводка · Плашка');
  ok(/Цвет текста/.test(h),'есть «Цвет текста»');ok((h.match(/VK\.bgc=/g)||[]).length>=8,'в «Фон → Цвет» есть цвета');
- const iO=h.indexOf('🎨 Оформление'),iP=h.indexOf('<b>Предпросмотр</b>'),iPl=h.indexOf('Плашка хука'),iH=h.indexOf('6. Хук');ok(iO>iH&&iO<iP&&iPl>iO&&iPl<iP,'«Оформление» (с плашкой хука) сразу перед предпросмотром',[iH,iO,iPl,iP].join(','));
+ const iO=h.search(/🎨(<\/span>)*\s*Оформление/),iP=h.indexOf('<b>Предпросмотр</b>'),iPl=h.indexOf('Плашка хука'),iH=h.indexOf('6. Хук');ok(iO>iH&&iO<iP&&iPl>iO&&iPl<iP,'«Оформление» (с плашкой хука) сразу перед предпросмотром',[iH,iO,iPl,iP].join(','));
  const px=await pg.evaluate(()=>{const R={};const at=(c,x,y)=>Array.from(c.getContext('2d').getImageData(x,y,1,1).data.slice(0,3));const draw=()=>{const c=document.createElement('canvas');c.width=1080;c.height=1920;const g=c.getContext('2d');vkDraw2(g,1,15,0.4,{im:null,ims:[],pal:vkColPal(),L:['Она такая клёвая и пылкая'],T:[[0.2,5]],st:0,hook:'',hall:true});return c};
   const cnt=(c,f)=>{const d=c.getContext('2d').getImageData(80,800,840,450).data;let n=0;for(let i=0;i<d.length;i+=16)if(f(d[i],d[i+1],d[i+2]))n++;return n};
   VK.tc='w';VK.tfx='no';R.no=cnt(draw(),(r,g,b)=>r<25&&g<25&&b<25);VK.tfx='bx';R.bx=cnt(draw(),(r,g,b)=>r<30&&g<30&&b<35);VK.tfx='ol';R.ol=cnt(draw(),(r,g,b)=>r<25&&g<25&&b<25);VK.tfx='sh';R.sh=cnt(draw(),(r,g,b)=>r<40&&g<40&&b<50);
@@ -16,5 +16,5 @@ const {chromium}=require('playwright');const path=require('path'),fs=require('fs
  ok(px.bx>px.no*3+500,'«Плашка» даёт тёмные плашки',JSON.stringify(px));ok(px.ol>px.no+300,'«Обводка» видна',JSON.stringify(px));ok(px.sh>px.no+100,'«Тень» видна',JSON.stringify(px));
  ok(px.y>300&&px.w>300,'цвет текста меняется',JSON.stringify(px));ok(px.bg[0]>px.bg[2]&&px.bg2[2]>px.bg2[0],'цвет фона меняется',JSON.stringify([px.bg,px.bg2]));
  await pg.evaluate(()=>{VK.sts=[5];VK.st=5;render()});h=await pg.evaluate(()=>document.getElementById('app').innerHTML);ok(!/>Шрифт</.test(h)&&/Плашка хука/.test(h),'«Плеер»: без шрифта/текста, плашка хука в «Оформлении»');
- await pg.evaluate(()=>{VK.sts=[4];VK.st=4;render()});h=await pg.evaluate(()=>document.getElementById('app').innerHTML);ok(/Фон вокруг чата/.test(h)&&h.indexOf('Фон вокруг чата')<h.indexOf('<b>Предпросмотр</b>')&&h.indexOf('🎨 Оформление')<h.indexOf('Фон вокруг чата'),'«Переписка»: фон и цвет хука в «Оформлении»');
+ await pg.evaluate(()=>{VK.sts=[4];VK.st=4;render()});h=await pg.evaluate(()=>document.getElementById('app').innerHTML);ok(/Фон вокруг чата/.test(h)&&h.indexOf('Фон вокруг чата')<h.indexOf('<b>Предпросмотр</b>')&&h.search(/🎨(<\/span>)*\s*Оформление/)<h.indexOf('Фон вокруг чата'),'«Переписка»: фон и цвет хука в «Оформлении»');
  ok(!errs.length,'без ошибок JS',errs.join(';'));await b.close();console.log(bugs?'Итого ошибок: '+bugs:'Все проверки пройдены');process.exitCode=bugs?1:0})();
