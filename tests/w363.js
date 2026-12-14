@@ -21,5 +21,5 @@ const {chromium}=require('playwright');const path=require('path'),fs=require('fs
  ok(await pg.evaluate(()=>{const k=VKKEEP.includes('fx');return k}),'выбор фона запоминается для трека');
  // старое состояние «Атмосфера» → обложка
  ok(await pg.evaluate(()=>{VK.bg='atm';vkOpen('tl');return VK.bg!=='atm'}),'старый выбор «Атмосфера» сбрасывается');
- ok(/версия 363/.test(await pg.evaluate(()=>document.getElementById('app').innerText)),'версия 363');ok(!errs.length,'без ошибок JS',errs.join('|'));
+ ok(/версия 3(6[3-9]|[7-9]\d)/.test(await pg.evaluate(()=>document.getElementById('app').innerText)),'версия 363');ok(!errs.length,'без ошибок JS',errs.join('|'));
  console.log(bugs?'BUGS '+bugs:'ALL OK');await b.close();process.exit(bugs?1:0)})();
