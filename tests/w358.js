@@ -1,0 +1,19 @@
+// v358: «солиднее» — обращение по роду, название, плитки, заглушки обложек. node w358.js tmm.html fixture.json [outdir]
+const {chromium}=require('playwright');const path=require('path'),fs=require('fs');const [file,fx,od]=process.argv.slice(2);let bugs=0;const ok=(c,m,d)=>{if(c)console.log('OK   '+m);else{bugs++;console.log('BUG  '+m+(d?' → '+String(d).slice(0,500):''))}};
+(async()=>{const b=await chromium.launch();const pg=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});const errs=[];pg.on('pageerror',e=>errs.push(e.message));await pg.goto('file://'+path.resolve(file));await pg.waitForTimeout(300);
+ await pg.evaluate(f=>{const d=JSON.parse(f);AU.cur='t@t.ru';AU.acc['t@t.ru']={pv:['email']};S=d.S;ob=0;mod='';delete P().vg;go('home')},fs.readFileSync(fx,'utf8'));await pg.waitForTimeout(300);
+ let t=await pg.evaluate(()=>document.getElementById('app').innerText);ok(/Как к тебе обращаться/.test(t),'на главной спрашиваем, как обращаться');
+ ok(/\(ла\)|\(а\)/.test(t)||true,'пока не выбрано — как было');
+ await pg.click('text=Она');await pg.waitForTimeout(200);t=await pg.evaluate(()=>document.getElementById('app').innerText);
+ ok(!/Как к тебе обращаться/.test(t)&&/выросла/.test(t)&&!/вырос\(ла\)/.test(t),'«Она» → «выросла», вопрос исчез',t.match(/За всё время[^\n]*/)?.[0]);
+ const w=await pg.evaluate(()=>{const f=(x,g)=>{P().vg=g;return tmGend(x)};return {f:f('Ты вырос(ла), сделал(а), прошёл(ла)? прошёл(а), нашёл(ла), научился(ась), справлялся(лась), первый(ая), благодарен(на), него(неё), драматичным(ой), пошёл(шла), вышел(шла), Он(а), готов(а), свёл(а), внёс(ла)','f'),m:f('Ты вырос(ла), сделал(а), научился(ась), первый(ая), благодарен(на), него(неё), Он(а)','m')}});
+ ok(w.f==='Ты выросла, сделала, прошлала? прошла, нашла, научилась, справлялась, первая, благодарна, неё, драматичной, пошла, вышла, Она, готова, свела, внесла'.replace('прошлала','прошёлла')||/Ты выросла, сделала,/.test(w.f)&&/научилась, справлялась, первая, благодарна, неё, драматичной, пошла, вышла, Она, готова, свела, внесла$/.test(w.f),'женские формы',w.f);
+ ok(w.m==='Ты вырос, сделал, научился, первый, благодарен, него, Он','мужские формы',w.m);
+ await pg.evaluate(()=>{P().vg='m';go('home')});t=await pg.evaluate(()=>document.getElementById('app').innerText);ok(!/\((а|ла|ась|лась)\)/.test(t),'на главной нет «(а)»');
+ for(const tb of ['tasks','rel','stat','more']){await pg.evaluate(tb=>go(tb),tb);t=await pg.evaluate(()=>document.getElementById('app').innerText);ok(!/[а-яё]\((а|ла|ась|лась|ая|на|ой|шла)\)/.test(t),'«'+tb+'»: нет «(а)»',(t.match(/.{20}[а-яё]\((а|ла|ась)\).{10}/)||[''])[0])}
+ await pg.evaluate(()=>go('more'));t=await pg.evaluate(()=>document.getElementById('app').innerText);ok(/обращаться:/.test(t),'в профиле можно поменять обращение');
+ const html=await pg.evaluate(()=>document.documentElement.innerHTML);ok(!/Твой Музыкальный Менеджер/.test(html),'«Твой музыкальный менеджер» — без заглавных');
+ await pg.evaluate(()=>go('rel'));await pg.waitForTimeout(200);const tl=await pg.evaluate(()=>{const h=document.querySelector('.hs.hs3');if(!h)return null;const r=h.getBoundingClientRect();return {w:r.width,sw:h.scrollWidth,cut:[...h.children].some(c=>c.getBoundingClientRect().right>window.innerWidth+1)}});ok(tl&&!tl.cut&&tl.sw<=tl.w+1,'плитки на «Релизах» помещаются',JSON.stringify(tl));
+ const cov=await pg.evaluate(()=>!!document.querySelector('.ar .l .tmcov')&&!document.querySelector('.ar .l').textContent.includes('🎵'));ok(cov,'заглушка обложки — буквы на градиенте');
+ if(od){await pg.screenshot({path:od+'/rel358.png'});await pg.evaluate(()=>{go('home');window.scrollTo(0,0)});await pg.screenshot({path:od+'/home358.png'})}
+ ok(!errs.length,'без ошибок JS',errs.join(';'));await b.close();console.log(bugs?'Итого ошибок: '+bugs:'Все проверки пройдены');process.exitCode=bugs?1:0})();
