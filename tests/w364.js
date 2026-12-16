@@ -8,7 +8,7 @@ const {chromium}=require('playwright');const path=require('path'),fs=require('fs
  let h=await pg.evaluate(()=>document.getElementById('app').innerText);ok(/1\. Трек/.test(h)&&!/только тебе/.test(h),'экран видео открывается, без «видно только тебе»',h.slice(0,200));
  ok(/версия 3(6[4-9]|[7-9]\d)/.test(h),'версия в шапке');
  await pg.evaluate(()=>{pgr=null;tab='more';sub=null;render()});h=await pg.evaluate(()=>document.getElementById('app').innerText);ok(!/Этап 0|проверка/.test(h),'в профиле нет прототипа «Этап 0» даже у админа');
- ok(await pg.evaluate(()=>WNV===364&&WN[0][1]==='Видео за минуту'),'«Что нового»: Видео за минуту');
+ ok(await pg.evaluate(()=>WNV>=364&&WN.some(x=>x[1]==='Видео за минуту')),'«Что нового»: Видео за минуту');
  // браузер без WebCodecs
  await pg.evaluate(()=>{pgr='vmk';render()});await pg.setInputFiles('input[accept^="audio"]',wav);await pg.waitForFunction(()=>VK.buf,null,{timeout:20000});
  await pg.evaluate(async()=>{window.VideoEncoder=undefined;await vkBuild(0)});h=await pg.evaluate(()=>document.getElementById('app').innerText);ok(/браузер не умеет собирать видео/.test(h)&&await pg.evaluate(()=>!VK.busy),'без WebCodecs — понятная ошибка, не зависает');
