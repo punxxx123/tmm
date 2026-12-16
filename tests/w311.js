@@ -2,8 +2,8 @@
 const {boot,newUser}=require('./harness');const file=process.argv[2]||'tmm311.html';const out=[];const T=(n,ok,i)=>out.push((ok?'OK  ':'BUG ')+n+(i?' — '+String(i).slice(0,300):''));
 const mk=(f,o)=>{const h=boot(f);newUser(h,'Т');h.R(`S.goal=${o.goal||2};P().genre='${o.g||'Поп'}';P().role='${o.role||'voc'}';P().stg=${o.stg==null?2:o.stg};P().pos={arch:${JSON.stringify(o.arch||['lover','creator'])},face:${o.face==null?1:o.face},opn:${o.opn==null?1:o.opn}};flow={name:'А',date:${o.date?`'${o.date}'`:`add(today(),${o.lead||40})`},type:'Сингл',rh:'${o.rh||'w'}',lv:'p',pitch:true,ht:true,vp:${JSON.stringify(o.vp||['TikTok','Instagram'])},rd:{trk:1}};mkRel()`);return h};
 const vfs=h=>h.R(`P().tasks.map(t=>t.vf||'')`);
-let c={vsel:0,vsel2:0,ovm:0,slip:0},n=0;for(const g of ['Поп','Хип-хоп','Инди','Эстрада','Клубная'])for(const rh of ['w','d','x']){const v=vfs(mk(file,{g,rh}));n++;for(const k in c)if(v.includes(k))c[k]++}
-T('новые форматы в планах',c.vsel>0&&c.vsel2>0&&c.slip>0,JSON.stringify(c)+' из '+n);
+let c={vsel:0,vsel2:0,ovm:0,slip:0,lipf:0},n=0;for(const g of ['Поп','Хип-хоп','Инди','Эстрада','Клубная'])for(const rh of ['w','d','x']){const v=vfs(mk(file,{g,rh}));n++;for(const k in c)if(v.includes(k))c[k]++}
+T('новые форматы в планах',c.vsel>0&&c.vsel2>0&&(c.slip>0||c.lipf>0)/*v372: в первом релизе вместо slip — lipf*/,JSON.stringify(c)+' из '+n);
 {const o=boot(file);newUser(o,'О');o.R(`S.goal=3;P().genre='Лирический рэп';P().role='voc';P().stg=2;P().brief={wk:'',st:'лирические тексты'};P().pos={arch:['lover','creator'],face:1,opn:1};flow={name:'А',date:add(today(),40),type:'Сингл',rh:'x',lv:'p',pitch:true,ht:true,vp:['TikTok'],rd:{trk:1}};mkRel()`);const v=o.R(`P().tasks.filter(t=>t.vf==='openv'||t.vf==='ovm').map(t=>t.vf+'@'+t.date)`);T('сборка куплета после открытого куплета',v.length===2&&v[0].startsWith('openv')&&v[1].split('@')[1]>v[0].split('@')[1],v.join(' '))}
 const h=mk(file,{g:'Поп',rh:'x'});const D=h.R(`P().releases[0].date`);const tk=h.R(`P().tasks.filter(t=>/^vsel/.test(t.vf)).map(t=>({vf:t.vf,d:t.date,h:t.hint}))`);
 const a=tk.find(t=>t.vf==='vsel'),b=tk.find(t=>t.vf==='vsel2');

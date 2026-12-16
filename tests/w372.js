@@ -1,0 +1,12 @@
+// v372: «Липсинк с фразой (основной аккаунт)» в плане вокалиста с лицом; нет у инструменталистов и «без лица». node w372.js tmm.html
+const {boot,newUser}=require('./harness');const h=boot(process.argv[2]||'tmm.html');newUser(h,'Л');h.R('render()');let bugs=0;const ok=(c,m,d)=>{if(c)console.log('OK   '+m);else{bugs++;console.log('BUG  '+m+(d?' → '+d:''))}};
+const plan=(role,face,genre)=>JSON.parse(h.R(`(()=>{const p=P();p.role='${role}';p.genre='${genre}';p.pos=Object.assign({},p.pos||{},{face:${face},opn:1,arch:['lover'],plat:['TikTok']});p.stg=1;const T=mkTasks({name:'Ночь',date:add(today(),30),pitch:true,ht:true,rid:'r1',vp:['TikTok','Instagram'],rh:'w',lv:'p',rd:{}});return JSON.stringify(T.filter(t=>t.vf==='lipf').map(t=>({d:t.date,ph:t.ph,ti:t.title,h:t.hint})))})()`));
+const v=plan('voc',1,'поп'),r=plan('voc',1,'рэп');ok(v.length===1&&r.length===1,'вокалист с лицом (поп, рэп): одна задача «Липсинк с фразой»',JSON.stringify([v.length,r.length]));
+const D=h.R("add(today(),35)");ok(v[0]&&v[0].ph==='post'&&v[0].d===D,'после выхода (D+5)',v[0]&&v[0].d+' '+D);
+ok(v[0]&&/основной аккаунт/.test(v[0].h)&&/верхней трети/.test(v[0].h)&&/Текст сверху/.test(v[0].h)&&!/\(а\)/.test(v[0].h),'инструкция: текст сверху, основной аккаунт, без «(а)»');
+ok(plan('voc',0,'поп').length===0,'«не показываю лицо» — нет');ok(plan('ins',1,'рок').length===0&&plan('el',1,'хаус').length===0,'инструменталист и электроника — нет');
+{const k=JSON.parse(h.R(`(()=>{const p=P();p.role='voc';p.genre='поп';p.pos=Object.assign({},p.pos||{},{face:1});const o=p.releases;p.releases=[{id:'x0',name:'Раньше',date:add(today(),10)}];const T=mkTasks({name:'Ночь',date:add(today(),30),pitch:true,ht:true,rid:'r1',vp:['TikTok'],rh:'w',lv:'p',rd:{}});p.releases=o;return JSON.stringify(T.map(t=>t.vf).filter(x=>x==='lipf'||x==='slip'))})()`));
+ const k0=JSON.parse(h.R(`(()=>{const p=P();const o=p.releases;p.releases=[];const T=mkTasks({name:'Ночь',date:add(today(),30),pitch:true,ht:true,rid:'r1',vp:['TikTok'],rh:'w',lv:'p',rd:{}});p.releases=o;return JSON.stringify(T.map(t=>t.vf).filter(x=>x==='lipf'||x==='slip'))})()`));
+ ok(JSON.stringify(k0)==='["lipf"]'&&JSON.stringify(k)==='["slip"]','поп: один липсинк на релиз, «с фразой» и «медленный» чередуются',JSON.stringify([k0,k]))}
+ok(h.R("VFT.lipf")==='Липсинк с фразой (основной аккаунт)','название формата в VFT');
+console.log(bugs?'BUGS '+bugs:'ALL OK');process.exit(bugs?1:0)
