@@ -8,5 +8,5 @@ ok(plan('voc',0,'поп').length===0,'«не показываю лицо» — �
 {const k=JSON.parse(h.R(`(()=>{const p=P();p.role='voc';p.genre='поп';p.pos=Object.assign({},p.pos||{},{face:1});const o=p.releases;p.releases=[{id:'x0',name:'Раньше',date:add(today(),10)}];const T=mkTasks({name:'Ночь',date:add(today(),30),pitch:true,ht:true,rid:'r1',vp:['TikTok'],rh:'w',lv:'p',rd:{}});p.releases=o;return JSON.stringify(T.map(t=>t.vf).filter(x=>x==='lipf'||x==='slip'))})()`));
  const k0=JSON.parse(h.R(`(()=>{const p=P();const o=p.releases;p.releases=[];const T=mkTasks({name:'Ночь',date:add(today(),30),pitch:true,ht:true,rid:'r1',vp:['TikTok'],rh:'w',lv:'p',rd:{}});p.releases=o;return JSON.stringify(T.map(t=>t.vf).filter(x=>x==='lipf'||x==='slip'))})()`));
  ok(JSON.stringify(k0)==='["lipf"]'&&JSON.stringify(k)==='["slip"]','поп: один липсинк на релиз, «с фразой» и «медленный» чередуются',JSON.stringify([k0,k]))}
-ok(h.R("VFT.lipf")==='Липсинк с фразой (основной аккаунт)','название формата в VFT');
+ok(h.R("VFT.lipf")==='Пою под трек + фраза на экране','название формата в VFT');
 console.log(bugs?'BUGS '+bugs:'ALL OK');process.exit(bugs?1:0)

@@ -1,0 +1,14 @@
+// v387: понятные названия; «Шутка «у меня кто-то новый» — а это трек» только у Шута; миграция старых планов. node w387.js tmm.html
+const {boot,newUser}=require('./harness');const file=process.argv[2];let bugs=0;const T=(m,c,d)=>{if(c)console.log('OK  '+m);else{bugs++;console.log('BUG '+m+' — '+String(d).slice(0,400))}};
+const OLD=/^(Весёлый звук|Мягкий запуск|Делаю вид, что мне всё равно|Сериал с крючком|Скетч → трек|Саундтрек к…|Mood-ролик|Сорвалось → получилось|Не буду (петь|играть) на камеру|Медленный липсинк|Липсинк с фразой|Реакция незнакомца|Днём я…|Переход на слове|Карусель с развязкой)/;
+const plan=(arch,g)=>{const h=boot(file,{offsetMs:new Date('2026-12-16T12:00:00+03:00')-Date.now()});newUser(h,'А');h.R(`S.goal=2;P().genre='${g||'Поп'}';P().role='voc';P().stg=2;P().brief={hum:'да'};P().pos={arch:${JSON.stringify(arch)},face:1,opn:1};flow={name:'Свет',date:add(today(),45),type:'Сингл',rh:'w',lv:'p',pitch:true,ht:true,vp:['TikTok','ВК'],rd:{trk:1}};mkRel();render()`);return {h,L:JSON.parse(h.R(`JSON.stringify(P().tasks.map(t=>({vf:t.vf||'',ti:t.title})))`))}};
+let all=[];for(const a of [['jester','buddy'],['lover','creator'],['rebel','hero'],['buddy','jester']])for(const g of ['Поп','Инди','Эстрада','Рэп','Рок']){const {L}=plan(a,g);all=all.concat(L.map(x=>Object.assign({a:a.join('+'),g},x)))}
+T('в новых планах нет старых названий',!all.some(x=>OLD.test(x.ti)),all.filter(x=>OLD.test(x.ti)).map(x=>x.ti).slice(0,5).join(' | '));
+const soft=all.filter(x=>x.vf==='soft');T('«Шутка … а это трек» есть у Шута (поп/инди/эстрада)',soft.some(x=>/jester/.test(x.a)),'');
+T('«Шутка … а это трек» нет у остальных',!soft.some(x=>!/jester/.test(x.a)),soft.map(x=>x.a+' '+x.g).join(','));
+T('название шутки новое',soft.every(x=>/^Шутка «у меня кто-то новый» — а это трек/.test(x.ti)),soft.map(x=>x.ti).join(' | '));
+{const h=boot(file);newUser(h,'Б');const r=JSON.parse(h.R(`(()=>{const p=P();p.pos={arch:['lover','creator'],face:1};p.releases=[{id:'r1',name:'X',date:add(today(),20)}];p.tasks=[{id:'a',rid:'r1',title:'Мягкий запуск: «кое-кто появился в моей жизни»',vf:'soft',date:add(today(),3)},{id:'b',rid:'r1',title:'Не буду петь на камеру… ладно, только припев',vf:'shy',date:add(today(),4)},{id:'c',rid:'r1',title:'Днём я…, но ещё я…',vf:'day',date:add(today(),5),done:true},{id:'d',rid:'r1',title:'Сорвалось → получилось',vf:'fail',date:add(today(),6),cu:1},{id:'e',rid:'r1',title:'Mood-ролик: настроение без сюжета',vf:'mood',date:add(today(),7)}];delete p.m387;mig387(p);return JSON.stringify(p.tasks.map(t=>t.id+':'+t.title))})()`));
+ T('миграция: «Мягкий запуск» у не-Шута убран',!r.some(x=>x.startsWith('a:')),r);
+ T('миграция: невыполненные переименованы',r.includes('b:Отказываюсь петь — и пою на припеве')&&r.includes('e:Атмосферные кадры под трек, без сюжета'),r);
+ T('миграция: выполненные и свои не трогаем',r.includes('c:Днём я…, но ещё я…')&&r.includes('d:Сорвалось → получилось'),r)}
+console.log(bugs?'BUGS '+bugs:'ALL OK')
