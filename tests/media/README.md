@@ -6,3 +6,5 @@
 Примеры: node w363.js tmm.html fixtures/profile_v132.json media/fake.json media/song.wav
 node w365.js tmm.html fixtures/profile_v132.json media/scr.mp4 media/scr.mov media/vid.webm media/silent.mp4
 node w342.js tmm.html fixtures/profile_v132.json media/fake.json media/beat.wav media/cover.png media/p1.png media/p2.png
+- ec1–ec4.webm — короткие клипы 3 с для эдита (w369).
+node w369.js tmm.html fixtures/profile_v132.json media/fake.json media/song.wav media/ec1.webm media/ec2.webm media/ec3.webm media/ec4.webm media/p1.png
