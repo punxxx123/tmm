@@ -3,9 +3,9 @@ const {chromium}=require('playwright');const path=require('path'),fs=require('fs
 (async()=>{const b=await chromium.launch();const pg=await b.newPage({viewport:{width:390,height:844}});const errs=[];pg.on('pageerror',e=>errs.push(e.message));
  await pg.goto('file://'+path.resolve(file));await pg.waitForTimeout(300);
  await pg.evaluate(f=>{const d=JSON.parse(f);AU.cur='t@t.ru';AU.acc['t@t.ru']={pv:['tg'],tok:'T'};S=d.S;ob=0;mod='';const p=P();const rv=p.releases.find(r=>r.date>today());p.tasks.push({id:'tl',rid:rv.id,vf:'lyric',title:'Лирик-видео',type:'video',date:today(),ph:'pre',pl:['TikTok'],hint:'x',done:false});vkOpen('tl')},fs.readFileSync(fx,'utf8'));
- let h=await pg.evaluate(()=>document.getElementById('app').innerText);ok(/Звук из видео или записи экрана/.test(h),'есть кнопка «Звук из видео или записи экрана»');
- ok(await pg.evaluate(()=>/video\//.test(document.querySelector('input[accept^="video"]').accept)),'кнопка открывает видео (на iPhone — галерея)');
- const load=async(f)=>{await pg.evaluate(()=>{VK.buf=null;VK.err=''});await pg.setInputFiles('input[accept^="video"]',f);await pg.waitForFunction(()=>VK.buf||VK.err,null,{timeout:30000});return pg.evaluate(()=>({d:VK.buf&&VK.buf.duration,e:VK.err,n:VK.auN}))};
+ let h=await pg.evaluate(()=>document.getElementById('app').innerText);ok(/или видео — например, запись экрана/.test(h)&&!/Звук из видео или записи экрана/.test(h),'одна кнопка загрузки: трек или видео (v385)');
+ ok(await pg.evaluate(()=>/video\//.test(document.querySelector('input[accept^="audio"]').accept)),'кнопка открывает видео (на iPhone — галерея)');
+ const load=async(f)=>{await pg.evaluate(()=>{VK.buf=null;VK.err=''});await pg.setInputFiles('input[accept^="audio"]',f);await pg.waitForFunction(()=>VK.buf||VK.err,null,{timeout:30000});return pg.evaluate(()=>({d:VK.buf&&VK.buf.duration,e:VK.err,n:VK.auN}))};
  let r=await load(webm);ok(r.d>19&&r.d<21&&/звук из видео/.test(r.n),'WebM: звук достан',JSON.stringify(r));
  // путь с разбором MP4 (как когда браузер не может decodeAudioData для видео)
  const aacDec=await pg.evaluate(async()=>{try{return !!(window.AudioDecoder&&(await AudioDecoder.isConfigSupported({codec:'mp4a.40.2',sampleRate:22050,numberOfChannels:1})).supported)}catch(e){return false}});
