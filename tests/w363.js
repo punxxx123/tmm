@@ -7,7 +7,7 @@ const {chromium}=require('playwright');const path=require('path'),fs=require('fs
  await pg.setInputFiles('input[accept^="audio"]',wav);await pg.waitForFunction(()=>VK.buf,null,{timeout:20000});await pg.evaluate(()=>{VK.own='Она такая клёвая\nУ нас осталось пять сигарет';VK.sts=[0];VK.st=0;render()});
  let h=await pg.evaluate(()=>document.getElementById('app').innerText);ok(!/Атмосфера/.test(h)&&/Живой фон/.test(h),'«Атмосферы» нет, есть «Живой фон»');
  await pg.click('text=Живой фон');h=await pg.evaluate(()=>document.getElementById('app').innerText);
- ok(['VHS','Плёнка','Дождь','Снег','Ночной город','Тачки','Клуб','Неон','Аниме'].every(x=>h.includes(x)),'9 категорий');
+ ok(['Лоу-фай','Ночной город','Тачки','Неон','Клуб','Дождь','Снег'].every(x=>h.includes(x))&&await pg.evaluate(()=>FXCAT.length===7),'7 категорий (v375: VHS и «Плёнка» — эффекты, «Аниме» → «Лоу-фай»)');
  ok(await pg.evaluate(()=>FXCAT.every(c=>c[2].length===10)),'по 10 вариантов в каждой');
  await pg.waitForFunction(()=>[...document.querySelectorAll('img[data-fx]')].every(i=>i.src&&i.src.startsWith('data:')),null,{timeout:15000});ok(true,'превью вариантов нарисованы');
  // все 90 рисуются без ошибок и не чёрные
