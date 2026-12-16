@@ -1,7 +1,7 @@
 // v382: гайд Горячих — «без лица»: эдиты/лирик через день; тест хука — другая подача; аномалия; ER; договор и концерты; «спрашивали трек». node w382.js tmm.html
 const {boot,newUser}=require('./harness');const file=process.argv[2];let bugs=0;const T=(m,c,d)=>{if(c)console.log('OK  '+m);else{bugs++;console.log('BUG '+m+' — '+String(d).slice(0,400))}};
 const OFF=new Date('2026-12-16T12:00:00+03:00')-Date.now();
-function mk(o){const h=boot(file,{offsetMs:OFF});newUser(h,'А');h.R(`S.goal=2;P().genre='${o.g||'Поп'}';P().role='${o.role||'voc'}';P().stg=2;P().pos={arch:['lover','creator'],face:${o.nf?0:1},opn:1};flow={name:'Свет',date:add(today(),${o.d||45}),type:'Сингл',rh:'x',lv:'p',pitch:true,ht:true,vp:['TikTok','Instagram','ВК'],rd:{trk:1}};mkRel()`);return h}
+function mk(o){const h=boot(file,{offsetMs:OFF});newUser(h,'А');h.R(`S.goal=2;P().genre='${o.g||'Поп'}';P().role='${o.role||'voc'}';P().stg=2;P().pos={arch:['lover','creator'],face:${o.nf?0:1},opn:1};flow={name:'Свет',date:add(today(),${o.d||45}),type:'Сингл',rh:'x',lv:'p',pitch:true,ht:true,vp:['TikTok','Instagram','ВК'],rd:{trk:1}};mkRel();render()`);return h}
 function plan(h){return JSON.parse(h.R(`JSON.stringify((()=>{const r=P().releases.find(x=>x.name==='Свет'),D=r.date;return {D,t0:today(),cap:CAPN(),L:P().tasks.filter(t=>t.rid===r.id).map(t=>({vf:t.vf||'',ti:t.title,date:t.date,h:t.hint||'',ty:t.type,rb:t.rbb||'',nf:!!t.nf382}))}})())`))}
 const add=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
 for(const g of ['Поп','Рэп','Рок']){const h=mk({nf:1,g}),P=plan(h),L=P.L,s1=L.filter(t=>t.vf==='snip').map(t=>t.date).sort()[0];
