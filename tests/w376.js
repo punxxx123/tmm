@@ -1,6 +1,6 @@
-// v376: 9 форматов из разбора IMBA в контент-плане. node w376.js tmm.html
+// v376: 9 форматов из разбора IMBA в контент-плане. node w376.js tmm.html (дата зафиксирована 16.12.2026: праздничные ролики сдвигают форматы)
 const {boot,newUser}=require('./harness');const file=process.argv[2];let bugs=0;const T=(m,c,d)=>{if(c)console.log('OK  '+m);else{bugs++;console.log('BUG '+m+' — '+String(d).slice(0,300))}};
-function plan(o){const h=boot(file);newUser(h,'А');h.R(`S.goal=2;P().genre='${o.g||'Поп'}';P().role='${o.role||'voc'}';P().stg=2;P().pos={arch:['lover','creator'],face:${o.nf?0:1},opn:1};`+(o.prev?`P().releases.push({id:'p0',name:'Раньше',date:add(today(),5),type:'Сингл'});`:'')+`flow={name:'Свет',date:add(today(),${o.d||45}),type:'Сингл',rh:'x',lv:'p',pitch:true,ht:true,vp:['TikTok','Instagram','ВК'],rd:{trk:1}};mkRel()`);
+function plan(o){const h=boot(file,{offsetMs:new Date('2026-12-16T12:00:00+03:00')-Date.now()});newUser(h,'А');h.R(`S.goal=2;P().genre='${o.g||'Поп'}';P().role='${o.role||'voc'}';P().stg=2;P().pos={arch:['lover','creator'],face:${o.nf?0:1},opn:1};`+(o.prev?`P().releases.push({id:'p0',name:'Раньше',date:add(today(),5),type:'Сингл'});`:'')+`flow={name:'Свет',date:add(today(),${o.d||45}),type:'Сингл',rh:'x',lv:'p',pitch:true,ht:true,vp:['TikTok','Instagram','ВК'],rd:{trk:1}};mkRel()`);
  return JSON.parse(h.R(`JSON.stringify((()=>{const r=P().releases.find(x=>x.name==='Свет'),D=r.date;return P().tasks.filter(t=>t.rid===r.id).map(t=>({vf:t.vf||'',ti:t.title,h:t.hint||'',dd:Math.round((new Date(t.date)-new Date(D))/864e5)}))})())`))}
 const has=(L,v)=>L.some(t=>t.vf===v);
 const a=plan({}),b=plan({prev:1});
