@@ -4002,7 +4002,7 @@ function vkSearchTT(g,t,D,o){const W=1080,r=vkRel(),p=P(),im=vkCov();g.save();g.
 /*TMM-W349*/
 /*TMM-W351*/
 // номер сборки видеоредактора на экране — чтобы было видно, что телефон уже на новой версии
-const VKVER='387';
+const VKVER='388';
 {const _v351=vkV;vkV=function(){let h=_v351.apply(this,arguments);try{h=h.replace(/(сниппет|лирик-видео)<\/p>/,'$1 · <span style="opacity:.6">версия '+VKVER+'</span></p>')}catch(e){}return h}}
 
 /*TMM-W352*/
@@ -5132,4 +5132,23 @@ function mig387(p){if(!p||p.m387)return;p.m387=1;try{const js=jst387(p),t0=today
  if(t.ed)continue;for(const [re,nt] of TT387){if(re.test(t.title||'')){t.title=String(t.title).replace(re,nt);break}}}}catch(e){}}
 {const _rn387=render;render=function(){try{const p=P();if(p)mig387(p)}catch(e){}return _rn387.apply(this,arguments)}}
 
-</script><!--QA309b--><script>/*TMM-SITE-UPD*/(function(){var V='387';function chk(){try{if(!navigator.onLine)return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V)return;try{if(localStorage.getItem('tmm_upd')===t)return}catch(e){}try{if((typeof mod!=='undefined'&&mod)||(typeof sb!=='undefined'&&sb))return}catch(e){}var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;try{localStorage.setItem('tmm_upd',t)}catch(e){}var go=function(){location.reload()};try{navigator.serviceWorker.getRegistration().then(function(g){return g&&g.update()}).then(go,go)}catch(e){go()}}).catch(function(){})}catch(e){}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',function(){setTimeout(chk,1500)})})();</script></body></html>
+/*TMM-W388 — короткие задания, этап 2: ещё ~20 видов. Три строки собираются из полей самой подсказки (В кадре / Текст на экране / Звук / Подпись), с ручными правками где нужно.*/
+var SH388=['reply','fail','edits','duet','ser','why','cover','react','shy','nch','lipf','trans','strg','vote','vsel','vsel2','split','tname','mood','lip','dance','reveal','sndt','slip','skit','busk','never','plist','spd','live','vert','soft','back'];
+function cut388(t,n){t=String(t||'').trim();if(!t)return '';let o='';const P=t.split(/(?<=[.!?])\s+/);for(const s of P){if(!o){o=s;continue}if((o+' '+s).length>(n||170))break;o+=' '+s}if(o.length>(n||170)+40){const i=o.lastIndexOf(' ',(n||170));o=o.slice(0,i>0?i:(n||170))+'…'}return o}
+function auto388(p,x){const g=l=>hl386(x,l);const k=g('В кадре')||g('Как сделать')||g('Как снять')||g('Что снять')||g('Что сделать')||g('Фото'),t=g('Текст на экране')||g('Надпись')||g('Текст'),s=g('Звук'),c=g('Подпись'),L=[];
+ if(k)L.push(['🎬',cut388(k,170)]);if(t)L.push(['📝',cut388(t,140)]);if(s)L.push(['🎵',cut388(s,120)]);if(c&&L.length<3)L.push(['✍️','Подпись: '+cut388(c,120)]);return L.length>=2?L:null}
+{const _sh388=sh386;sh386=function(p,x,r){const a=_sh388.apply(this,arguments);if(a)return a;try{if(x&&(x.type==='video'||x.type==='story')&&SH388.includes(x.vf))return auto388(p,x)}catch(e){}return null}}
+function cap388(L){return L&&L.map(([i,t])=>[i,String(t).charAt(0).toUpperCase()+String(t).slice(1)])}
+{const _sh388b=sh386;sh386=function(p,x,r){try{const v=x&&x.vf,nf=!fc386(p);
+ if(v==='duet')return [['🎬','Есть видео слушателя с твоим звуком — сделай с ним дуэт («Дуэт» в TikTok, «Ремикс» в Reels) и отметь автора.'],['🙌','Таких видео пока нет — позови подписчиков снять свою версию под твой звук.'],['🎵','Тот же кусок трека.']];
+ if(v==='fail')return [['🎬',kd386(p,x,'2–3 секунды настоящего срыва: упал штатив, сорвался голос, не попал в бит. Надпись «Третий час, ничего не выходит».')],['✂️','Резкая склейка: тот же кадр — всё получилось.'],['🎵','На склейке — припев трека.']];
+ if(v==='soft')return [['🎬','3–4 кадра-намёка, будто новые отношения: две кружки, переписка, улыбка в телефон.'],['📝','«Кое-кто появился в моей жизни…» — в конце обложка: это мой новый трек.'],['🎵','Тихо — вступление трека, на раскрытии — припев.']];
+ if(v==='split')return [['🎬','Два ролика одного момента: сверху — красивый готовый кадр, снизу — как снимали на самом деле.'],['📝','«Ожидание» / «Как снимали на самом деле».'],['⚡','Склеить можно кнопкой «Сделать в ТММ» выше.']];
+ if(v==='reveal')return [['🖼','4–5 слайдов: первый — фраза обрывается на «но…», дальше 2–3 фото, последний — обложка и строчка из припева.'],['🎵','Припев из библиотеки площадки.'],['✍️','Подпись: одна фраза, развязку не пересказывай.']];
+ if(v==='nch'&&!nf)return [['🎬','Ты с каменным лицом, надпись «Я, когда вышел мой трек: ну вышел и вышел».'],['✂️','Склейка — старое видео, где ты поёшь на полную.'],['🎵','До склейки тишина, на склейке — припев.']];
+ if(v==='edits'){const a=auto388(p,x);if(a){a.push(['⚡','Быстрее всего — кнопка «Сделать в ТММ» выше.']);return cap388(a)}}
+}catch(e){}const a=_sh388b.apply(this,arguments);return a&&x&&SH388.includes(x.vf)?cap388(a):a}}
+// короткие ярлыки формата под новые названия (v387)
+try{Object.assign(VFN,{fail:'🎬 неудачный дубль → удачный',bok:'🎬 3 признания текстом',soft:'🎬 шутка «кто-то новый»',nch:'🎬 каменное лицо → старое видео',ser:'🎬 история в 3 частях',skit:'🎬 сценка → трек',sndt:'🎬 саундтрек к сцене',mood:'🎬 атмосферные кадры',shy:'🎬 отказываюсь петь → пою',slip:'🎬 строчка в замедлении',lipf:'🎬 пою + фраза на экране',strg:'🎬 реакция незнакомца',day:'🎬 днём работа, ночью музыка',trans:'🎬 смена кадра на слове',reveal:'🖼 карусель с развязкой'})}catch(e){}
+
+</script><!--QA309b--><script>/*TMM-SITE-UPD*/(function(){var V='388';function chk(){try{if(!navigator.onLine)return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V)return;try{if(localStorage.getItem('tmm_upd')===t)return}catch(e){}try{if((typeof mod!=='undefined'&&mod)||(typeof sb!=='undefined'&&sb))return}catch(e){}var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;try{localStorage.setItem('tmm_upd',t)}catch(e){}var go=function(){location.reload()};try{navigator.serviceWorker.getRegistration().then(function(g){return g&&g.update()}).then(go,go)}catch(e){go()}}).catch(function(){})}catch(e){}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',function(){setTimeout(chk,1500)})})();</script></body></html>
