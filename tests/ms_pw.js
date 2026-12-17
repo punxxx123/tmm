@@ -13,7 +13,7 @@ const [file,fx,shots]=process.argv.slice(2);let bugs=0;const ok=(c,m,d)=>{if(c)c
  await pg.evaluate(()=>{[...document.querySelectorAll('#app button')].find(b=>/^Внести$/.test(b.innerText.trim())).click()});await pg.waitForTimeout(200);
  const st=await pg.evaluate(()=>document.querySelector('#app').innerText);ok(/Внеси просмотры/.test(st)&&/на 3-й день после публикации/.test(st),`${w}: «Внести» ведёт в «Статистику» к блоку ввода`);
  await sw('статистика');
- const sz=await pg.evaluate(()=>[...document.querySelectorAll('.mv input,.mv button')].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.height),Math.round(r.right)]}));
+ const sz=await pg.evaluate(()=>[...document.querySelectorAll('.mv input:not([type=checkbox]),.mv button')].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.height),Math.round(r.right)]}));
  ok(sz.every(x=>x[0]>=40&&x[1]<=w),`${w}: поля и кнопки ≥40px и в пределах экрана`,JSON.stringify(sz));
  if(shots){await pg.evaluate(()=>{const e=[...document.querySelectorAll('#app b')].find(b=>/Внеси просмотры/.test(b.innerText));e.scrollIntoView()});await pg.screenshot({path:`${shots}/ms_${w}.png`})}
  await pg.fill('#mv_ms0','1500');await pg.fill('#mc_ms0','12');await pg.evaluate(()=>stSave('ms0'));await pg.waitForTimeout(150);

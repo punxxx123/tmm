@@ -4,7 +4,7 @@ const {chromium}=require('playwright');const path=require('path'),fs=require('fs
  await pg.goto('file://'+path.resolve(file));await pg.waitForTimeout(300);
  await pg.evaluate(f=>{const d=JSON.parse(f);AU.cur='t@t.ru';AU.acc['t@t.ru']={pv:['tg'],tok:'T'};S=d.S;ob=0;mod='';render()},fs.readFileSync(fx,'utf8'));
  // 1. шаг 4
- const r1=await pg.evaluate(()=>{flow=null;const h=obRelV(P());return {vp:flow.vp.length,h}});ok(r1.vp===0,'шаг 4: площадки не отмечены заранее',r1.vp);ok(/Отметь все площадки/.test(r1.h),'шаг 4: подсказка «Отметь все площадки»');
+ const r1=await pg.evaluate(()=>{flow=null;OBM381='classic';const h=obRelV(P());return {vp:flow.vp.length,h}});ok(r1.vp===0,'шаг 4: площадки не отмечены заранее',r1.vp);ok(/Отметь все площадки/.test(r1.h),'шаг 4: подсказка «Отметь все площадки»');
  ok(!/class="chip on"/.test(r1.h),'шаг 4: ни один чип не горит');
  const r1b=await pg.evaluate(()=>{flow.name='Трек';flow.date=add(today(),30);let m='';const a=window.alert;window.alert=x=>{m=x};try{const sf=syncF;syncF=()=>{};obRelNext();syncF=sf}finally{window.alert=a}return m});ok(/площадку/.test(r1b),'без площадки план не создаётся — просит выбрать',r1b);
  // 2. электроника: флип

@@ -1,7 +1,7 @@
-// v316: «Процесс» в прогреве, советы на малых цифрах, перенос просроченных до срока, финал без «вопрос по желанию:». node w316.js tmm.html
+// v316: «Процесс» в прогреве, советы на малых цифрах, перенос просроченных до срока, финал без «вопрос по желанию:». node w316.js tmm.html (дата планов зафиксирована 13.12.2026: праздники сдвигают доли)
 const {boot,newUser,mkRel}=require('./harness');const file=process.argv[2]||'tmm.html';let bad=0;const T=(n,ok,i)=>{if(!ok)bad++;console.log((ok?'OK  ':'BUG ')+n+(i!==undefined&&!ok?' — '+String(i).slice(0,400):''))};
 // 1. доля «Процесса»
-let sh=[],low=0;for(const g of ['Поп','Инди','Рэп','Рок'])for(const d of [36,60])for(const rh of ['w','x','r'])for(const arch of [['lover','creator'],['rebel','sage'],['jester','everyman']]){const h=boot(file);newUser(h,'А');
+let sh=[],low=0;for(const g of ['Поп','Инди','Рэп','Рок'])for(const d of [36,60])for(const rh of ['w','x','r'])for(const arch of [['lover','creator'],['rebel','sage'],['jester','everyman']]){const h=boot(file,{offsetMs:new Date('2026-12-13T12:00:00+03:00')-Date.now()});newUser(h,'А');
  h.R(`S.goal=2;P().genre='${g}';P().role='voc';P().stg=2;P().pos={arch:${JSON.stringify(arch)},face:1,opn:1};flow={name:'Свет',date:add(today(),${d}),type:'Сингл',rh:'${rh}',lv:'p',pitch:true,ht:true,vp:['TikTok','Instagram','ВК'],rd:{trk:1}};mkRel()`);
  const v=+h.R(`(()=>{const L=P().tasks.filter(t=>!t.done&&rbBlockOf(t));return L.filter(t=>rbBlockOf(t)==='proc').length/L.length})()`);sh.push(v);if(v<0.15)low++}
 const avg=sh.reduce((a,b)=>a+b,0)/sh.length;T('«Процесс» в среднем ≥ 18% и планов ниже 15% нет ('+(avg*100).toFixed(1)+'%, ниже 15%: '+low+' из '+sh.length+')',avg>=0.18&&low===0,low);
