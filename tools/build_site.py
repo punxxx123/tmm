@@ -44,8 +44,8 @@ OG = (
     '<meta name="description" content="%s">\n'
     '<link rel="canonical" href="%s">\n'
     '<meta property="og:type" content="website">\n'
-    '<meta property="og:site_name" content="ТММ — Твой Музыкальный Менеджер">\n'
-    '<meta property="og:title" content="Твой Музыкальный Менеджер">\n'
+    '<meta property="og:site_name" content="ТММ — Твой музыкальный менеджер">\n'
+    '<meta property="og:title" content="Твой музыкальный менеджер">\n'
     '<meta property="og:description" content="%s">\n'
     '<meta property="og:url" content="%s">\n'
     '<meta property="og:image" content="%sog.jpg?v=2">\n'
@@ -54,10 +54,10 @@ OG = (
     '<meta property="og:image:alt" content="ТММ — маскот в наушниках и название приложения">\n'
     '<meta property="og:locale" content="ru_RU">\n'
     '<meta name="twitter:card" content="summary_large_image">\n'
-    '<meta name="twitter:title" content="Твой Музыкальный Менеджер">\n'
+    '<meta name="twitter:title" content="Твой музыкальный менеджер">\n'
     '<meta name="twitter:description" content="%s">\n'
     '<meta name="twitter:image" content="%sog.jpg?v=2">\n'
-    '<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Твой Музыкальный Менеджер","alternateName":"ТММ","url":"%s","applicationCategory":"BusinessApplication","operatingSystem":"Web, iOS, Android","inLanguage":"ru","description":"%s","offers":{"@type":"Offer","price":"0","priceCurrency":"RUB","description":"Бесплатно во время бета-теста"}}</script>\n'
+    '<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Твой музыкальный менеджер","alternateName":"ТММ","url":"%s","applicationCategory":"BusinessApplication","operatingSystem":"Web, iOS, Android","inLanguage":"ru","description":"%s","offers":{"@type":"Offer","price":"0","priceCurrency":"RUB","description":"Бесплатно во время бета-теста"}}</script>\n'
 ) % (OG_DESC, SITE, OG_DESC, SITE, SITE, OG_DESC, SITE, SITE, OG_DESC)
 if 'og:title' not in s and '</title>' in s:
     s = s.replace('</title>', '</title>\n' + OG.rstrip('\n'), 1)
