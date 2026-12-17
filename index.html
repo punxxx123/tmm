@@ -982,7 +982,7 @@ function relFormNew(p){const f=flow===1?(flow={name:'',date:add(today(),30),type
 let OVLN='',OVLC=0;function ovlRun(){if(!OVLN)return;const n=OVLN;OVLN='';try{const p=P();if(!p||(p.releases||[]).length<=OVLC)return;const r=(p.releases||[]).filter(x=>x.name===n).pop();if(r)ovlChk(p,r)}catch(e){}}
 function ovlChk(p,r){if(!p||!r||!r.date)return;const near=(p.releases||[]).filter(q=>q.id!==r.id&&q.date&&Math.abs((new Date(q.date)-new Date(r.date))/864e5)<=14);if(!near.length)return;const g=Math.max(1,Math.min(3,S.goal||2)),c={},t0=today();(p.tasks||[]).forEach(t=>{if(!t.done&&!t.fx&&t.date>=t0)c[t.date]=(c[t.date]||0)+1});const over=Object.keys(c).filter(d=>c[d]>g).sort();if(over.length<2)return;const q=near[0],dd=Math.round(Math.abs(new Date(q.date)-new Date(r.date))/864e5);setTimeout(()=>alert('⚠️ «'+r.name+'» стоит близко к «'+q.name+'» ('+dd+' '+(dd%10===1&&dd%100!==11?'день':dd%10>=2&&dd%10<=4&&(dd%100<10||dd%100>=20)?'дня':'дней')+'). В '+over.length+' '+(over.length%10===1&&over.length%100!==11?'день':over.length%10>=2&&over.length%10<=4&&(over.length%100<10||over.length%100>=20)?'дня':'дней')+' задач будет больше цели дня ('+g+'): '+over.slice(0,4).map(nice).join(', ')+(over.length>4?'…':'.')+'\nМожно сдвинуть дату релиза в «Релизах» — или просто сделать в эти дни побольше.'),400)}
 /*TMM-OD265 ovl*//*TMM-W294*/const CSK=/^(Отгрузка|Питчинг редакторам|Создай пресейв|Финальная проверка|Объяви дату|Выбери кусок|Съёмочный день|Монтаж|Сниппет|Тест хука|Видеошот|Собери стратегию)/;
-function csRank(t){const x=t.title||'';/*TMM-W308*/if(/^Рубрика: /.test(x)&&t.rbb==='proc'&&!t.rbZ)return 2;if(/^Рубрика: /.test(x)||t.rbZ||t.rbS)return 0;if(t.vf==='trans')return 3;if(['react','sms','pov','cover','carou','day','soft','shy','skit','ser','vote','bok','trl','nch','strg','vsel','vsel2','ovm','slip','lipf','spd','split','plist','guess','req','why','never','reply','duet','sndt','chords','back','fail','lyric','reveal','vert'].includes(t.vf))return 1;if(/^(Угадай строчку|Фотодамп|Комьюнити|Освети инфоповод|История одной строчки|Репосты|Спасибо)/.test(x))return 1;if(/^Пресейв: (пост|обратный)|^Анимированная обложка/.test(x))return 2;return 3}
+function csRank(t){const x=t.title||'';/*TMM-W308*/if(/^Рубрика: /.test(x)&&t.rbb==='proc'&&!t.rbZ)return 2;if(/^Рубрика: /.test(x)||t.rbZ||t.rbS)return 0;if(t.vf==='trans')return 3;if(['react','sms','pov','cover','carou','day','soft','shy','skit','ser','vote','bok','trl','nch','strg','vsel','vsel2','ovm','slip','lipf','spd','split','plist','guess','req','why','never','nost','frz','ride','reply','duet','sndt','chords','back','fail','lyric','reveal','vert'].includes(t.vf))return 1;if(/^(Угадай строчку|Фотодамп|Комьюнити|Освети инфоповод|История одной строчки|Репосты|Спасибо)/.test(x))return 1;if(/^Пресейв: (пост|обратный)|^Анимированная обложка/.test(x))return 2;return 3}
 function capStrict(p){try{if(!p||!Array.isArray(p.tasks))return 0;const CAP=CAPN(),t0=today(),RS=p.releases||[],RD=new Set(RS.map(r=>r.date)),RM={};RS.forEach(r=>RM[r.id]=r);
  const cnt={};p.tasks.forEach(x=>{if(!x.done&&x.date)cnt[x.date]=(cnt[x.date]||0)+1});let mv=0,dr=0;
  const days=Object.keys(cnt).filter(d=>d>=t0&&!RD.has(d)&&cnt[d]>CAP).sort();
@@ -1323,7 +1323,31 @@ function mkTasks(f){const L=mkTasks0(f);let p=null;try{p=(typeof S!=='undefined'
      'Где можно: улица, парк, набережная. В метро, на вокзалах и в торговых центрах без разрешения нельзя.\n'+
      'Согласие: лица прохожих крупно — только если они не против. Кто попросил не снимать — убери из ролика.\n'+
      'Звук: живой звук с места, без подмены студийной записью.\n'+
-     'Подпись: «'+(ins?'Сыграл(а)':'Спел(а)')+' свой трек незнакомцам. Ну как?»','busk','mus')}}}}
+     'Подпись: «'+(ins?'Сыграл(а)':'Спел(а)')+' свой трек незнакомцам. Ну как?»','busk','mus')};/*TMM-W397*/{const nR=(()=>{try{return (P().releases||[]).filter(r=>r&&vd(r.date)&&r.date<D).length}catch(e){return 0}})(),a2=nR%2,hd=hol397(D);
+   if(['pop','indie','rock','estr'].includes(fam)&&a2)V('Минус для чужих воспоминаний',add(D,12),'post',
+     'Цель: второй звук для чужих роликов — на замедленный минус люди снимают свои воспоминания, и трек расходится без твоего лица в кадре.\n'+
+     'Как сделать: 10–15 секунд — старые фото с телефона по 1,5 секунды: двор, выпускной, первая '+(ins?'репетиция':'гитара')+'.\n'+
+     'Текст на экране: «POV: тебе снова 2016-й, и всё ещё впереди». В последнем кадре: «Это минус моего трека. Полная версия — в профиле».\n'+
+     'Звук: минус трека без вокала (или только гитара и клавиши), 30–40 секунд вокруг мелодии припева, замедленный — в «Студии видео» это одна кнопка. Загрузи его отдельным звуком: «название трека (slowed instrumental)».\n'+
+     'Закреп: «Снимите на этот звук свои фото — лучшие соберу в один ролик».\n'+
+     'Подпись: «Если помнишь 2016-й — этот трек для тебя».','nost','fan');
+   if(hd||['club','estr'].includes(fam))V(hd?'Замри на дропе: игра под трек на праздниках':'Замри на дропе: игра под трек',hd||add(D,9),'post',
+     'Цель: охват — игру повторить проще, чем танец, а в кадре люди веселятся под твой трек.\n'+
+     'Как сделать: компания 4–6 человек, '+(hd?'праздничный стол или кухня':'кухня, комната или двор')+'. Включаешь трек, на дропе или первом слове припева кто-то подбрасывает мягкую игрушку — все замирают в её позе. Кто пошевелился — выбывает. Снимай общим планом с одной точки, 15–25 секунд.\n'+
+     'Текст на экране: правило игры — «Кто пошевелится на дропе — моет посуду».\n'+
+     'Согласие: в кадре только те, кто не против.\n'+
+     'Звук: трек.\n'+
+     'Подпись: «Играем в «замри» под мой новый трек. Кто бы продержался?»','frz','fan');
+   const dR=add(D,-5);if(['rap','club','pop'].includes(fam)&&!a2&&!nf&&dR>=T0)V('Поездка одним дублем: друзья подпевают трек',dR,'pre',
+     'Цель: показать, что под трек хорошо вместе, — живая компания убеждает сильнее рекламы.\n'+
+     'Как сделать: телефон на держателе у лобового стекла, вечер или ночь, 2–3 друга. Сначала обычный разговор, потом включаешь трек — на припеве все качают головой и подпевают. Одним дублем, без склеек, 15–20 секунд.'+'\n'+
+     'Текст на экране: субтитры строчки внизу кадра.\n'+
+     'Безопасность: снимай на стоянке или когда за рулём трезвый водитель, который смотрит на дорогу и в съёмке не участвует.\n'+
+     'Звук: трек — кусок с самой цепкой строчкой.\n'+
+     'Подпись: строчка из трека.','ride','pers');
+   /* новые форматы занимают место похожих: «Поездка» — вместо «Реакции близких», «Минус» — вместо «Ролика после выхода», «Замри» — вместо танца или «Ролика после выхода» */
+   const RP=(v,pr)=>{const t=out.find(x=>x&&x.vf===v);if(!t)return;const q=out.find(x=>x&&x!==t&&!x.dd0&&!x.fb&&pr(x));if(q){t.date=q.date;out.splice(out.indexOf(q),1)}};
+   RP('ride',x=>x.vf==='react'&&x.date<D);RP('nost',x=>x.vf==='vert'&&x.date>D);if(!hd)RP('frz',x=>(x.vf==='dance'||x.vf==='vert')&&x.date>D)}}}}
  if(p&&f.date){const D=f.date,TRK=['snip','lip','dance','trans','live','mood','lyric','sms','edits','react','stems','duet','vert','soft'],vv=(f.vp||[]).filter(k=>FM[k]&&FM[k].includes('video'));
   {const ms={};(p.tasks||[]).forEach(t=>{if(t.rid!==f.rid&&t.vf&&t.m&&t.m.v>0&&VFT[t.vf]){(ms[t.vf]=ms[t.vf]||[]).push(t.m.v)}});const av=Object.entries(ms).filter(([k,a])=>a.length>=2).map(([k,a])=>[k,Math.round(a.reduce((x,y)=>x+y,0)/a.length)]).sort((a,b)=>b[1]-a[1]);
    const NB=['circle','viz','lyric','sms','hookt','teaser','carou','trans','pov','fail','sndt','chords','openv','reveal','bok','skit','vote','ser','day','soft','shy','trl','nch','strg','vsel','vsel2','ovm','slip'],NW=['hookt','teaser','sms','lyric','circle','viz'],B=av.find(x=>!NB.includes(x[0])&&VFH[x[0]]),W=[...av].reverse().find(x=>B&&x[0]!==B[0]&&!NW.includes(x[0])&&x[1]*1.5<=B[1]&&out.some(t=>t.vf===x[0]&&!t.s3));
@@ -4002,7 +4026,7 @@ function vkSearchTT(g,t,D,o){const W=1080,r=vkRel(),p=P(),im=vkCov();g.save();g.
 /*TMM-W349*/
 /*TMM-W351*/
 // номер сборки видеоредактора на экране — чтобы было видно, что телефон уже на новой версии
-const VKVER='396';
+const VKVER='397';
 {const _v351=vkV;vkV=function(){let h=_v351.apply(this,arguments);try{h=h.replace(/(сниппет|лирик-видео)<\/p>/,'$1 · <span style="opacity:.6">версия '+VKVER+'</span></p>')}catch(e){}return h}}
 
 /*TMM-W352*/
@@ -5316,4 +5340,25 @@ var DC396=null,DP396=null;{const _rn396=render;render=function(){const r=_rn396.
  return head+`<div class="dg2"><div class="dgm">`+hHero390(p)+lab+hRelCard390(p)+model+`</div><div>`+wk+hNumCard390(p)+set+`</div></div>`}}
 {const _hm396=home;home=function(p){try{if(DK()&&window.HV!=='old'&&S.tut&&p&&(p.releases||[]).length&&!flow&&!relV)return homeN390(p,'a')}catch(e){}return _hm396.apply(this,arguments)}}
 
-</script><!--QA309b--><script>/*TMM-SITE-UPD*/(function(){var V='396';function chk(){try{if(!navigator.onLine)return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V)return;try{if(localStorage.getItem('tmm_upd')===t)return}catch(e){}try{if((typeof mod!=='undefined'&&mod)||(typeof sb!=='undefined'&&sb))return}catch(e){}var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;try{localStorage.setItem('tmm_upd',t)}catch(e){}var go=function(){location.reload()};try{navigator.serviceWorker.getRegistration().then(function(g){return g&&g.update()}).then(go,go)}catch(e){go()}}).catch(function(){})}catch(e){}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',function(){setTimeout(chk,1500)})})();</script></body></html>
+/*TMM-W397*/
+/* праздники 20.12–10.01: день для «Замри на дропе» в окне 1–21 день после выхода; лучше 30.12–03.01 */
+function hol397(D){try{if(!vd(D))return '';const t0=today(),L=[];for(let k=1;k<=21;k++){const d=add(D,k),m=d.slice(5);if(d>=t0&&(m>='12-20'||m<='01-10'))L.push(d)}if(!L.length)return '';return L.find(d=>{const m=d.slice(5);return m>='12-30'||m<='01-03'})||L[0]}catch(e){return ''}}
+try{Object.assign(VFT,{nost:'Минус для чужих воспоминаний',frz:'Замри на дропе: игра под трек',ride:'Поездка одним дублем'});Object.assign(VFN,{nost:'🎬 минус для воспоминаний',frz:'🎬 замри на дропе',ride:'🎬 поездка одним дублем'});SH388.push('nost','frz','ride')}catch(e){}
+/* строчка для поиска — в сниппеты и «Поездку» (UpSound 05.12.2026) */
+var ANC397='Строчка для поиска: в первые 12–15 секунд должна чётко звучать одна цепкая фраза. Напиши её крупно на экране и первой строкой подписи: «Найди по строчке: «…»» — трек чаще ищут по строчке в Яндекс Музыке, чем через профиль.';
+/* факты площадок (фактчек 16.12.2026) */
+var VKP397='\nВ VK Музыке свой пресейв: его открывает дистрибьютор при отгрузке. Сохранения из BandLink в счётчик карточки ВК не идут — ссылку BandLink оставь для остальных площадок.';
+var SHP397=' Спроси дистрибьютора, может ли он открыть пресейв в VK Музыке за 1–2 недели до выхода: будущий релиз появится в твоей карточке ВК со счётчиком сохранений, а ВК учитывает их для VK Микс.';
+var YR397='\nВК Студия: открой «Итоги года» — топ городов, лучшие месяцы, время прослушивания. Скриншот карточки — в сторис, со спасибо слушателям из твоего топ-города.';
+var D7397=' Яндекс Музыка: открой в BandLink раздел «Сканер» — он покажет, попал ли трек в редакционные плейлисты.';
+function fx397(t){try{if(!t||t.done||t.cu||t.ed||typeof t.hint!=='string')return 0;const x=t.title||'',h=t.hint;let n=h;
+ if((t.vf==='snip'||t.vf==='ride'||/^Сниппет/.test(x))&&n.indexOf('Найди по строчке')<0)n=n+'\n'+ANC397;
+ if(/^Создай пресейв/.test(x)&&n.indexOf('свой пресейв')<0)n=n+VKP397;
+ if(/^Отгрузка дистрибьютору/.test(x)&&n.indexOf('пресейв в VK Музыке')<0)n=n+SHP397;
+ if(/^Итоги года/.test(x)&&n.indexOf('ВК Студия: открой')<0)n=n+YR397;
+ if(/^Итоги через 7 дней/.test(x)&&n.indexOf('«Сканер»')<0)n=n+D7397;
+ if(n!==h){t.hint=n;return 1}return 0}catch(e){return 0}}
+{const _mk397=mkTasks;mkTasks=function(f){const out=_mk397.apply(this,arguments);try{if(Array.isArray(out))out.forEach(fx397)}catch(e){}return out}}
+function mig397(){try{if(!S||!Array.isArray(S.p))return 0;let n=0;S.p.forEach(p=>(p.tasks||[]).forEach(t=>{n+=fx397(t)}));return n}catch(e){return 0}}
+{const _r397=render;render=function(){try{if(mig397())save()}catch(e){}return _r397.apply(this,arguments)}}
+</script><!--QA309b--><script>/*TMM-SITE-UPD*/(function(){var V='397';function chk(){try{if(!navigator.onLine)return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V)return;try{if(localStorage.getItem('tmm_upd')===t)return}catch(e){}try{if((typeof mod!=='undefined'&&mod)||(typeof sb!=='undefined'&&sb))return}catch(e){}var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;try{localStorage.setItem('tmm_upd',t)}catch(e){}var go=function(){location.reload()};try{navigator.serviceWorker.getRegistration().then(function(g){return g&&g.update()}).then(go,go)}catch(e){go()}}).catch(function(){})}catch(e){}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',function(){setTimeout(chk,1500)})})();</script></body></html>
