@@ -9,6 +9,6 @@ for(const [w,h] of [[390,844],[320,568],[1366,768]]){const ctx=await b.newContex
  const t=await pg.evaluate(()=>document.getElementById('app').innerText);
  ok(!errs.length,w+'px: загрузка с сохранёнными данными без ошибок JS',errs.join('|'));ok(!/Что-то сломалось/.test(t)&&/Привет/.test(t),w+'px: вместо «Что-то сломалось» — главная');
  await pg.evaluate(()=>{go('more')});await pg.waitForTimeout(300);
- const r=await pg.evaluate(()=>[...document.querySelectorAll('#app a[role=button]')].filter(a=>/^(он|она)$/.test(a.innerText.trim())).map(a=>{const i=a.querySelector('i').getBoundingClientRect();return Math.round(i.width)+'x'+Math.round(i.height)}));
+ const r=await pg.evaluate(()=>{if(typeof prEd395==='function')prEd395();return [...document.querySelectorAll('#app a[role=button]')].filter(a=>/^(он|она)$/.test(a.innerText.trim())).map(a=>{const i=a.querySelector('i').getBoundingClientRect();return Math.round(i.width)+'x'+Math.round(i.height)})});
  ok(r.length===2&&r.every(s=>+s.split('x')[1]>=40&&+s.split('x')[0]>=30),w+'px: зона касания «он/она» ≥ 30×40',JSON.stringify(r));await ctx.close()}
 console.log(bugs?'BUGS '+bugs:'ALL OK');await b.close();process.exit(bugs?1:0)})();
