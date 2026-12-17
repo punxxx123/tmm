@@ -62,7 +62,7 @@ OG = (
 if 'og:title' not in s and '</title>' in s:
     s = s.replace('</title>', '</title>\n' + OG.rstrip('\n'), 1)
 # Ссылки на юридические страницы под приложением (нужны сайту: тарифы, оферта, политика, согласие, контакты)
-LINKS = ('<nav id="sitelinks" style="max-width:640px;margin:0 auto;padding:6px 16px calc(110px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1.9 Inter,system-ui,sans-serif;color:#8b8fb5">'
+LINKS = ('<nav id="sitelinks" style="max-width:640px;margin:0 auto;padding:6px 16px calc(110px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1.9 Onest,Inter,system-ui,sans-serif;color:#8b8fb5">'
          '<a href="o-prilozhenii.html" style="color:#8b8fb5">О приложении</a> · <a href="tarify.html" style="color:#8b8fb5">Тарифы и контакты</a> · <a href="oferta.html" style="color:#8b8fb5">Оферта</a> · '
          '<a href="privacy.html" style="color:#8b8fb5">Политика</a> · <a href="soglasie.html" style="color:#8b8fb5">Согласие</a></nav>')
 if 'id="sitelinks"' not in s:
