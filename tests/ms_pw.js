@@ -1,4 +1,4 @@
-// v207 в браузере: карточка «Пора внести просмотры» на главной, блок ввода в «Статистике», ввод и сохранение, 320/390/1366 без прокрутки вбок.
+// v207 в браузере: карточка «Пора внести просмотры» на главной, блок ввода в «Статистике», ввод и сохранение, 320/390/1366 без прокрутки вбок. (v394: ввод — в листе «Внеси просмотры», открывается кнопкой)
 const {chromium}=require('playwright');const path=require('path'),fs=require('fs');
 const [file,fx,shots]=process.argv.slice(2);let bugs=0;const ok=(c,m,d)=>{if(c)console.log('OK   '+m);else{bugs++;console.log('BUG  '+m+(d?' → '+d:''))}};
 (async()=>{const b=await chromium.launch(fs.existsSync('/opt/pw-browsers/chromium')?{executablePath:'/opt/pw-browsers/chromium'}:{});
@@ -13,6 +13,7 @@ const [file,fx,shots]=process.argv.slice(2);let bugs=0;const ok=(c,m,d)=>{if(c)c
  await pg.evaluate(()=>{[...document.querySelectorAll('#app button')].find(b=>/^Внести$/.test(b.innerText.trim())).click()});await pg.waitForTimeout(200);
  const st=await pg.evaluate(()=>document.querySelector('#app').innerText);ok(/Внеси просмотры/.test(st)&&/на 3-й день после публикации/.test(st),`${w}: «Внести» ведёт в «Статистику» к блоку ввода`);
  await sw('статистика');
+ await pg.evaluate(()=>{if(typeof msSheet394==='function')msSheet394()});await pg.waitForTimeout(100);
  const sz=await pg.evaluate(()=>[...document.querySelectorAll('.mv input:not([type=checkbox]),.mv button')].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.height),Math.round(r.right)]}));
  ok(sz.every(x=>x[0]>=40&&x[1]<=w),`${w}: поля и кнопки ≥40px и в пределах экрана`,JSON.stringify(sz));
  if(shots){await pg.evaluate(()=>{const e=[...document.querySelectorAll('#app b')].find(b=>/Внеси просмотры/.test(b.innerText));e.scrollIntoView()});await pg.screenshot({path:`${shots}/ms_${w}.png`})}
