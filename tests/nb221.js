@@ -1,4 +1,4 @@
-// v221: «📌 Что сделать сегодня» на главной + визуал подстилей «инди».
+// v221: «📌 Что сделать сегодня» на главной + визуал подстилей «инди». (v391: проверяет логику карточки «Что сделать сегодня» на старой главной — HV=old; на новой главной она внутри «Настроить»)
 // node nb221.js tmm.html fixtures/profile_v132.json [папка_скриншотов]
 const {chromium}=require('playwright');const path=require('path'),fs=require('fs');
 const {boot,newUser}=require('./harness');
@@ -18,7 +18,7 @@ const [file,fx,shots]=process.argv.slice(2);let bugs=0;const ok=(c,m,d)=>{if(c)c
 (async()=>{const b=await chromium.launch(fs.existsSync('/opt/pw-browsers/chromium')?{executablePath:'/opt/pw-browsers/chromium'}:{});
  for(const [w,hh,mob] of [[320,568,true],[390,844,true],[1366,768,false]]){
  const ctx=await b.newContext({viewport:{width:w,height:hh},isMobile:mob,hasTouch:mob});const pg=await ctx.newPage();const errs=[];pg.on('pageerror',e=>errs.push(e.message));pg.on('dialog',d=>d.dismiss());
- await pg.clock.setFixedTime(new Date('2026-12-01T12:00:00+03:00'));await pg.goto('file://'+path.resolve(file));await pg.waitForTimeout(300);
+ await pg.clock.setFixedTime(new Date('2026-12-01T12:00:00+03:00'));await pg.goto('file://'+path.resolve(file));await pg.waitForTimeout(300);await pg.evaluate(()=>{window.HV='old'});
  await pg.evaluate(f=>{const d=JSON.parse(f);AU.cur='t@t.ru';AU.acc['t@t.ru']={pv:['email']};S=d.S;S.hn={rel:1,grid:1,tasks:1,prof:1,stat:1};S.tut=1;ob=0;mod='';tipOff=false;
   const p=P();const T='https://www.tiktok.com/@artist/video/';[3,4].forEach((ag,i)=>p.tasks.push({id:'ms'+i,title:'Рилс '+i,type:'video',done:true,date:add(today(),-ag),dd:add(today(),-ag),link:T+i}));
   S.cloudOn=false;S.bkTs=null;S.bkSnz=null;S.chOk=0;S.chSnz=null;p.stg=null;p.stgSnz=null;p.sm=null;go('home')},fs.readFileSync(fx,'utf8'));
