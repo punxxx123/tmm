@@ -1,0 +1,9 @@
+// v396: полупрозрачная нижняя панель, анимация выполнения, новая главная на компьютере. node w396.js tmm.html
+const {chromium}=require('playwright');const path=require('path');const file=process.argv[2];let bugs=0;const ok=(c,m,d)=>{if(c)console.log('OK   '+m);else{bugs++;console.log('BUG  '+m+(d?' → '+String(d).slice(0,300):''))}};
+(async()=>{const b=await chromium.launch();for(const [W,H] of [[390,844],[1366,820]]){const pg=await b.newPage({viewport:{width:W,height:H}});const errs=[];pg.on('pageerror',e=>errs.push(e.message));await pg.goto('file://'+path.resolve(file));await pg.waitForTimeout(300);
+ await pg.evaluate(()=>{AU.cur='t@t.ru';AU.acc['t@t.ru']={pv:['tg'],tok:'T'};S={p:[{id:'a',name:'Тест',genre:'Поп',role:'voc',xp:0,vn:20,tasks:[],releases:[],stats:[],src:'Яндекс Музыка',pnag:1,tour:1,model:'classic',mAsk:1,pos:{arch:['lover'],face:1,opn:1},stg:2}],cur:'a',goal:2,tut:1};flow={name:'Свет',date:add(today(),30),type:'Сингл',rh:'w',lv:'p',pitch:true,ht:true,vp:['TikTok'],rd:{trk:1}};mkRel();mod='';go('home')});await pg.waitForTimeout(200);
+ const r=await pg.evaluate(()=>({hero:!!document.querySelector('#app .h390'),dg2:!!document.querySelector('#app .dg2'),bf:getComputedStyle(document.querySelector('.tabs')).backdropFilter||getComputedStyle(document.querySelector('.tabs')).webkitBackdropFilter}));
+ ok(r.hero,`${W}: новая главная («Сегодня»)`,JSON.stringify(r));if(W>1000)ok(r.dg2,`${W}: две колонки`);else ok(/blur/.test(r.bf||''),`${W}: нижняя панель полупрозрачная`,r.bf);
+ const a=await pg.evaluate(async()=>{const t=P().tasks.find(x=>!x.done&&!needProof(x));if(!t)return 'нет лёгкой задачи';doneT(t.id);await new Promise(r=>setTimeout(r,60));return !!document.getElementById('dn396')});ok(a===true,`${W}: при выполнении — анимация галочки`,a);
+ ok(!errs.length,`${W}: без ошибок JS`,errs.join(';'));await pg.close()}
+ console.log(bugs?'BUGS '+bugs:'ALL OK');await b.close()})();
