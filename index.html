@@ -457,12 +457,12 @@ function payGo(plan){const a=tgAcc();if(!a||!a.tok||PAYB||!PL)return;PAYB=1;rend
 function payAuto(on){const a=tgAcc();if(!a||!a.tok)return;if(!on&&!cfm('Отключить автопродление? Подписка останется до '+payD(PL&&PL.until)+', сохранённая карта будет удалена.',()=>payAuto(on),'Отключить'))return;
  api('POST','/api/autopay',{on:!!on},a.tok).then(r=>{if(r&&r.st===200){PL=r.b;render()}else alert((r&&r.b&&r.b.message)||'Не получилось')}).catch(()=>alert('Не получилось — проверь интернет'))}
 function payPoll(loud){if(PAYCK)return;const a=tgAcc();let id=null;try{id=localStorage.getItem('tmm_pid')}catch(e){}if(!id||!srvOn()||!a||!a.tok)return;PAYCK=1;
- api('POST','/api/pay/check',{id},a.tok).then(r=>{PAYCK=0;if(!r)return;const drop=()=>{try{localStorage.removeItem('tmm_pid')}catch(e){}};
+ api('POST','/api/pay/check',{id},a.tok).then(r=>{PAYCK=0;if(!r)return;if(window._pb){loud=1;window._pb=0}const drop=()=>{try{localStorage.removeItem('tmm_pid')}catch(e){}};
   if(r.st===404){drop();return}if(r.st!==200)return;if(r.b.plan)PL=r.b.plan;
   if(r.b.status==='succeeded'){drop();render();setTimeout(()=>alert(PL&&PL.active?'Оплата прошла 🎉 Подписка до '+payD(PL.until)+'\nСпасибо, что поддерживаешь ТММ!':'Оплата прошла 🎉 Спасибо, что поддерживаешь ТММ!'),60)}
   else if(r.b.status==='canceled'){drop();render();if(loud)setTimeout(()=>alert('Оплата не прошла или была отменена. Деньги не списаны — можно попробовать ещё раз в Профиле.'),60)}
   else if(loud)setTimeout(()=>alert('Оплата ещё обрабатывается — как только ЮKassa подтвердит, подписка появится в Профиле.'),60)}).catch(()=>{PAYCK=0})}
-function payBack(){try{const u=new URL(location.href);if(u.searchParams.get('pay')!=='done')return;u.searchParams.delete('pay');history.replaceState(null,'',u.pathname+(u.search||'')+u.hash);let id=null;try{id=localStorage.getItem('tmm_pid')}catch(e){}
+function payBack(){try{const u=new URL(location.href);if(u.searchParams.get('pay')!=='done')return;window._pb=1;u.searchParams.delete('pay');history.replaceState(null,'',u.pathname+(u.search||'')+u.hash);let id=null;try{id=localStorage.getItem('tmm_pid')}catch(e){}
  if(id&&tgAcc()){tab='more';sub=null;setTimeout(()=>payPoll(1),300)}else setTimeout(()=>alert('Спасибо! Если оплата прошла, она уже засчитана. Вернись в приложение ТММ — подписка появится в Профиле.'),400)}catch(e){}}
 /*TMM-LB261*/function remOn(){const a=tgAcc();if(!srvOn()||!a)return !!S.notif;remLoad();return !RM||!!RM.enabled}
 function remMini(){const a=tgAcc(),tg=srvOn()&&a;return `<button id="remm" class="bd hx40" style="position:relative;display:inline-block;margin:6px 0 0;padding:5px 12px;max-width:100%;white-space:normal;color:var(--y);background:#2a2412;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:13px;min-height:36px" onclick="${tg?'remSet({enabled:true})':'askNotif(1)'}">🔔 Включить напоминания</button>`}
@@ -4025,7 +4025,7 @@ function vkSearchTT(g,t,D,o){const W=1080,r=vkRel(),p=P(),im=vkCov();g.save();g.
 /*TMM-W349*/
 /*TMM-W351*/
 // номер сборки видеоредактора на экране — чтобы было видно, что телефон уже на новой версии
-const VKVER='436';
+const VKVER='437';
 {const _v351=vkV;vkV=function(){let h=_v351.apply(this,arguments);try{h=h.replace(/(сниппет|лирик-видео)<\/p>/,'$1 · <span>версия '+VKVER+'</span></p>')}catch(e){}return h}}
 
 /*TMM-W352*/
@@ -6898,4 +6898,4 @@ try{const st=document.createElement('style');st.textContent=`
 
 /*TMM-W416 — первый показ был до подключения обновлений ниже по файлу: рисуем ещё раз, когда готово всё*/
 try{render()}catch(e){}
-</script><!--QA309b--><script>/*TMM-SITE-UPD*/(function(){var V='436';function chk(){try{if(!navigator.onLine)return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V)return;try{if(localStorage.getItem('tmm_upd')===t)return}catch(e){}try{if((typeof mod!=='undefined'&&mod)||(typeof sb!=='undefined'&&sb))return}catch(e){}var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;try{localStorage.setItem('tmm_upd',t)}catch(e){}var go=function(){location.reload()};try{navigator.serviceWorker.getRegistration().then(function(g){return g&&g.update()}).then(go,go)}catch(e){go()}}).catch(function(){})}catch(e){}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',function(){setTimeout(chk,1500)})})();</script></body></html>
+</script><!--QA309b--><script>/*TMM-SITE-UPD*/(function(){var V='437';function chk(){try{if(!navigator.onLine)return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V)return;try{if(localStorage.getItem('tmm_upd')===t)return}catch(e){}try{if((typeof mod!=='undefined'&&mod)||(typeof sb!=='undefined'&&sb))return}catch(e){}var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;try{localStorage.setItem('tmm_upd',t)}catch(e){}var go=function(){location.reload()};try{navigator.serviceWorker.getRegistration().then(function(g){return g&&g.update()}).then(go,go)}catch(e){go()}}).catch(function(){})}catch(e){}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',function(){setTimeout(chk,1500)})})();</script></body></html>
