@@ -1,5 +1,5 @@
 /* ТММ: сервис-воркер. Работа без сети + заготовка под пуш-напоминания. */
-const CACHE = 'tmm-429';
+const CACHE = 'tmm-433';
 const SHELL = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -14,10 +14,16 @@ self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET') return;
   const u = new URL(r.url);
-  // Страница: сначала сеть (свежая версия), без сети — из кэша.
+  // Страница: сначала сеть (свежая версия). Нет ответа 3 секунды или нет сети — открываем копию, свежая докачается в фоне.
   if (r.mode === 'navigate') {
-    e.respondWith(fetch(r, { cache: 'no-cache' }).then(res => { const c = res.clone(); caches.open(CACHE).then(x => x.put('./', c)); return res; })
-      .catch(() => caches.match('./').then(m => m || caches.match(r))));
+    const own = u.origin === location.origin && /^\/(index\.html)?$/.test(u.pathname), key = own ? './' : r;
+    const net = fetch(r, { cache: 'no-cache' }).then(res => { if (!res.ok) return res; const c = res.clone(); return caches.open(CACHE).then(x => x.put(key, c)).catch(() => {}).then(() => res); });
+    const copy = () => caches.match(key).then(m => m || (own ? undefined : caches.match('./')));
+    e.waitUntil(net.catch(() => {}));
+    e.respondWith(new Promise((ok, no) => {
+      const t = setTimeout(() => copy().then(m => { if (m) ok(m); }), 3000);
+      net.then(res => { clearTimeout(t); ok(res); }, err => { clearTimeout(t); copy().then(m => (m ? ok(m) : no(err))); });
+    }));
     return;
   }
   // Свои файлы и шрифты: из кэша, в фоне обновляем.
