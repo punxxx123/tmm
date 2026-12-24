@@ -4025,7 +4025,7 @@ function vkSearchTT(g,t,D,o){const W=1080,r=vkRel(),p=P(),im=vkCov();g.save();g.
 /*TMM-W349*/
 /*TMM-W351*/
 // номер сборки видеоредактора на экране — чтобы было видно, что телефон уже на новой версии
-const VKVER='440';
+const VKVER='442';
 {const _v351=vkV;vkV=function(){let h=_v351.apply(this,arguments);try{h=h.replace(/(сниппет|лирик-видео)<\/p>/,'$1 · <span>версия '+VKVER+'</span></p>')}catch(e){}return h}}
 
 /*TMM-W352*/
@@ -5375,7 +5375,7 @@ button{transition:transform .14s var(--ease-out),background-color .14s var(--eas
 .modX{position:fixed;inset:0;background:rgba(3,3,8,.78);display:flex;align-items:flex-end;justify-content:center;z-index:9;pointer-events:none;animation:mbOut398 .2s var(--ease-out) both}
 .modX>div{background:var(--card);border:1px solid var(--line);border-radius:28px 28px 0 0;width:100%;max-width:520px;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));max-height:min(88vh,calc(100dvh - env(safe-area-inset-top,0px) - 12px));overflow:hidden;animation:shOut398 .2s var(--ease-out) both}
 .mod>div.drg398{transition:none!important;animation:none!important}
-.mod>div.rel398{transition:transform .22s var(--ease-drawer)}
+.mod>div.rel398{transition:transform .36s cubic-bezier(.22,1,.36,1)}
 @keyframes mbIn398{from{background-color:rgba(3,3,8,0)}}
 @keyframes mbOut398{to{background-color:rgba(3,3,8,0)}}
 @keyframes shIn398{from{transform:translateY(100%)}}
@@ -5404,7 +5404,7 @@ function vis398(){if(RAF398)return;RAF398=1;const f=()=>{RAF398=0;try{VIS398=!!d
 (function(){let y0=0,x0=0,el=null,dy=0,t0=0,on=0;
 document.addEventListener('touchstart',e=>{try{const d=e.target.closest&&e.target.closest('.mod>div');if(!d||e.touches.length!==1||d.scrollTop>0||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||e.target.closest('[contenteditable],input[type=range],.nodrag'))return;el=d;y0=e.touches[0].clientY;x0=e.touches[0].clientX;dy=0;on=0;t0=e.timeStamp}catch(_){}},{passive:true});
 document.addEventListener('touchmove',e=>{if(!el)return;const t=e.touches[0],d=t.clientY-y0,dx=Math.abs(t.clientX-x0);if(!on){if(d>8&&d>dx*1.5&&el.scrollTop<=0){on=1;el.classList.add('drg398')}else if(d<-4||dx>12){el=null;return}else return}dy=Math.max(0,d);el.style.transform=`translateY(${dy}px)`},{passive:true});
-document.addEventListener('touchend',e=>{if(!el)return;const d=el,v=dy/Math.max(1,e.timeStamp-t0);el=null;if(!on)return;d.classList.remove('drg398');if(dy>110||(v>.6&&dy>40)){d.classList.add('rel398');d.style.transform='translateY(100%)';setTimeout(()=>{try{MW398=1;if(mod){mod='';render();if(typeof lockSync==='function')lockSync();if(typeof navSync==='function')navSync()}}catch(_){}},200)}else{d.classList.add('rel398');d.style.transform='';setTimeout(()=>d.classList.remove('rel398'),240)}},{passive:true});})();
+document.addEventListener('touchend',e=>{if(!el)return;const d=el,v=dy/Math.max(1,e.timeStamp-t0);el=null;if(!on)return;d.classList.remove('drg398');if(dy>110||(v>.6&&dy>40)){d.classList.add('rel398');d.style.transform='translateY(100%)';setTimeout(()=>{try{MW398=1;if(mod){mod='';render();if(typeof lockSync==='function')lockSync();if(typeof navSync==='function')navSync()}}catch(_){}},260)}else{d.classList.add('rel398');d.style.transform='';setTimeout(()=>d.classList.remove('rel398'),380)}},{passive:true});})();
 /*U399: дизайн-аудит 18.12, волна 2 — главная (F1), задачи (F3), окно задачи (F6)*/
 try{document.head.insertAdjacentHTML('beforeend',`<style id="d399">
 .tc.done .ck{width:24px;height:24px;background:none;border:0;color:var(--mut);font-size:15px;font-weight:700}
@@ -6966,11 +6966,11 @@ vstLab406=function(iid){vstGo();go439('lab:'+iid)};
 function up439(cls,tx){return `<label class="${cls} up439" role="button">${tx}<input type="file" accept="audio/*,video/*,.mp3,.wav,.m4a,.mp4,.mov,.m4v" onchange="new439(this)"></label>`}
 function row439(x){const st=!AU439?'':!x.au?(x.ln||x.rl?'Звук остался на другом устройстве':'Нужен звук'):x.ln?'Готов':'Без караоке';return `<button class="r439" onclick="go439('${esc(x.k)}')"><i class="d439${x.au?x.ln?' ok':' md':''}"></i><span><b>${esc(x.n)}</b><em>${[st,x.rl?rn439(x.rl):'',x.t==='rel'?'релиз':x.t==='lab'?'лаборатория':''].filter(Boolean).join(' · ')}</em></span><u>›</u></button>`}
 vstV=function(p){if(!AU439)mig439();if(TR439&&trk419(p).some(x=>x.k===TR439))return tr439(p);TR439=null;
- const L=ls439(p),A=L.filter(x=>x.au||x.t==='trk'||x.rl),B=L.filter(x=>!A.includes(x)),hd=(p.releases||[]).filter(r=>r.sth).length,F=pjL406(p).filter(q=>!pjK419(q));
+ const L=ls439(p).filter(x=>!(p.sh441||{})[x.k]),A=L.filter(x=>x.au||x.t==='trk'||x.rl),B=L.filter(x=>!A.includes(x)),hd=hd441(p),F=pjL406(p).filter(q=>!pjK419(q));
  A.sort((a,b)=>(b.au-a.au)||0);
  return `<button class="ghost" style="margin:0 0 16px;width:auto" onclick="pgr=null;render();window.scrollTo(0,0)">← Назад</button><h1>🎬 Студия видео</h1><p class="mut" style="margin-top:-6px">Загрузи кусок трека и сделай караоке один раз. Потом собирай из него любые ролики.</p>`
- +(!AU439&&!A.length?'':A.length?`<h2 style="margin:18px 0 10px">Мои треки</h2><div id="tr439">${A.map(row439).join('')}</div>${up439('btn','＋ Загрузить трек')}`:`<div class="c" id="em439"><b style="font-size:18px">Начни с трека</b><ol class="o439"><li>Загрузи припев, куплет или весь трек.</li><li>Впиши строки и отметь, когда их поют.</li><li>Выбери, какой ролик собрать.</li></ol>${up439('btn','＋ Загрузить трек')}</div>`)
- +(B.length||hd?`<details class="m439"><summary>Релизы и куски без звука${B.length?' · '+B.length:''}</summary>${B.map(row439).join('')}${hd?`<button class="ghost" onclick="P().releases.forEach(r=>delete r.sth);save();render()">Показать скрытые релизы (${hd})</button>`:''}</details>`:'')
+ +(!AU439&&!A.length?'':A.length?`<h2 style="margin:18px 0 10px">Мои треки</h2><div id="tr439">${A.map(row439).join('')}</div>${p.sw441?'':'<p class="h441">Смахни трек влево, чтобы скрыть или удалить.</p>'}${up439('btn','＋ Загрузить трек')}`:`<div class="c" id="em439"><b style="font-size:18px">Начни с трека</b><ol class="o439"><li>Загрузи припев, куплет или весь трек.</li><li>Впиши строки и отметь, когда их поют.</li><li>Выбери, какой ролик собрать.</li></ol>${up439('btn','＋ Загрузить трек')}</div>`)
+ +(B.length||hd?`<details class="m439"><summary>${B.length?'Релизы и куски без звука · '+B.length:'Скрытые треки · '+hd}</summary>${B.map(row439).join('')}${hd?`<button class="ghost" onclick="un441()">Показать скрытые (${hd})</button>`:''}</details>`:'')
  +(F.length?`<details class="m439"><summary>Ролики без трека · ${F.length}</summary>${F.map(q=>rr439(p,q)).join('')}</details>`:'')};
 /* экран трека */
 function rr439(p,q){const f=pjF406(q.vf),s=pjSt406(p,q),n=pjNm406(q);return `<div class="rr439"><button onclick="pjOpen406('${q.id}')"><i>${f[1]}</i><span><b>${esc(n)}</b><em>${n===f[0]?'':esc(f[0])+' · '}${esc(s.t)}</em></span></button><button class="e" aria-label="Действия с роликом" onclick="pjMenu406('${q.id}')">⋯</button></div>`}
@@ -7046,6 +7046,78 @@ try{const st=document.createElement('style');st.textContent=`
 function nolip440(x){return String(x).replace(/(Хук в первые 2 секунды|Хук в начале) и (?:крупные )?субтитры/g,'$1').replace(/(<li[^>]*>)\s*Добавь субтитры[^<]*(<\/li>)/g,'$1Субтитры не нужны: в кадре только ты и трек.$2')}
 {const _o=taskOpen;taskOpen=function(id){const o=_o.apply(this,arguments);try{const t=P().tasks.find(x=>x.id===id);if(t&&(t.vf==='lip'||t.vf==='slip')&&typeof mod==='string'&&mod){const m=nolip440(mod);if(m!==mod){mod=m;render()}}}catch(e){}return o}}
 try{const st=document.createElement('style');st.textContent='#gr439>button:last-child:nth-child(odd){grid-column:1/-1}';document.head.appendChild(st)}catch(e){}
+/*TMM-W441 — единый плавный свайп (владелец 24.12): строка едет за пальцем, под ней кнопки. Треки: скрыть и удалить; ролики: удалить; задачи: изменить и удалить; карточки релизов открывают меню.
+  p.sh441[ключ] — трек скрыт из списка студии (у релизов прежний флаг sth).*/
+function sk441(k){const p=P(),r=(p.releases||[]).find(x=>x.id===k);if(r)r.sth=1;else{p.sh441=p.sh441||{};p.sh441[k]=1}p.sw441=1;save();mod='';if(TR439===k)TR439=null;render();alert('Трек скрыт. Вернуть его можно внизу этого экрана')}
+function un441(){const p=P();(p.releases||[]).forEach(r=>delete r.sth);delete p.sh441;save();render()}
+function hd441(p){const L=trk419(p);return Object.keys(p.sh441||{}).filter(k=>L.some(x=>x.k===k)).length+(p.releases||[]).filter(r=>r.sth).length}
+{const _l=vstLab406;vstLab406=function(i){const p=P();if(p.sh441)delete p.sh441['lab:'+i];return _l.apply(this,arguments)}}
+{const _d=del419;del419=async function(k){const p=P();if(p.sh441)delete p.sh441[k];return _d.apply(this,arguments)}}
+{const _e=edit419;edit419=function(k){const o=_e.apply(this,arguments);try{if(/^(lab|trk):/.test(k)&&typeof mod==='string'&&mod){const m=mod.replace(/(<button class="ghost" style="margin:10px 0 0;color:var\(--r,#ff6b81\)")/,`<button class="ghost" style="margin:10px 0 0" onclick="sk441('${esc(k)}')">Скрыть из студии</button>$1`);if(m!==mod){mod=m;render()}}}catch(e){}return o}}
+/* старые обработчики молчат: жест ведёт общий движок */
+swS=function(){SW=null};swM=function(){};swE=function(){SW=null};
+var SW441={open:null,skip:0};
+(function(){
+ const EZ='cubic-bezier(.22,1,.36,1)',calm=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches),arg=e=>/'([^']+)'/.exec(e||'');
+ const IC={hide:'<path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 22 12a14 14 0 0 1-3 3.9M6.6 6.6A14 14 0 0 0 2 12s3.6 7 10 7a10 10 0 0 0 5-1.3M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',del:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>',ed:'<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>'};
+ /* что умеет строка */
+ function acts(el){let m;
+  if(el.matches('.r439')&&(m=arg(el.getAttribute('onclick')))){const k=m[1],rel=!/^(lab|trk):/.test(k);return[['hide','Скрыть',()=>gone(el,()=>sk441(k))],['del','Удалить',()=>rel?delRel(k):ask419(k)]]}
+  if(el.matches('.rr439')&&(m=arg(el.querySelector('button').getAttribute('onclick'))))return[['del','Удалить',()=>pjDel406(m[1])]];
+  if(el.matches('.tc')&&(m=arg(el.getAttribute('ontouchend'))||arg(el.getAttribute('onclick'))))return[['ed','Изменить',()=>editTask(m[1])],['del','Удалить',()=>delTaskAsk(m[1])]];
+  if(el.matches('.f413,.cd413,.ar')&&(m=arg(el.getAttribute('ontouchend'))))return()=>relSheet(m[1]);return null}
+ let g=null;
+ function layer(el,A){const p=el.parentNode;if(getComputedStyle(p).position==='static')p.style.position='relative';const W=A.length*84,d=document.createElement('div');d.className='ac441';d.style.cssText=`top:${el.offsetTop}px;left:${el.offsetLeft+el.offsetWidth-W}px;width:${W}px;height:${el.offsetHeight}px`;
+  A.forEach(([k,t,fn])=>{const b=document.createElement('button');b.type='button';b.className='b441 '+k;b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg><span>${t}</span>`;b.onclick=e=>{e.stopPropagation();close(1);const p=P();if(!p.sw441){p.sw441=1;save()}fn()};d.appendChild(b)});p.insertBefore(d,el);return d}
+ /* x — сдвиг влево в пикселях */
+ function put(s,x){s.x=x;s.el.style.transform=x?`translate3d(${-x}px,0,0)`:'';if(s.d){const W=s.W,v=Math.max(0,Math.min(W,x));s.d.style.clipPath=`inset(0 0 0 ${W-v}px)`;const k=W?Math.min(1,v/W):0;[...s.d.children].forEach(b=>{b.style.transform=`scale(${.7+.3*k})`;b.style.opacity=k})}}
+ function anim(s,on){const t=on&&!calm()?`.42s ${EZ}`:'0s';s.el.style.transition='transform '+t;if(s.d){s.d.style.transition='clip-path '+t;[...s.d.children].forEach(b=>b.style.transition=`transform ${t},opacity ${t}`)}}
+ function drop(s){const n=()=>{if(s.d)s.d.remove();if(s.el){s.el.style.transition='';s.el.style.transform='';s.el.classList.remove('on441')}};setTimeout(n,calm()?0:430)}
+ function close(now){const s=SW441.open;SW441.open=null;if(!s)return;anim(s,!now);put(s,0);if(now){if(s.d)s.d.remove();s.el.classList.remove('on441');s.el.style.transition=''}else drop(s)}
+ /* строка уезжает и схлопывается */
+ function gone(el,fn){if(calm()||!el.isConnected)return fn();const h=el.offsetHeight;el.style.height=h+'px';el.style.overflow='hidden';el.style.minHeight='0';void el.offsetHeight;el.style.transition=`transform .26s ${EZ},opacity .2s,height .3s ${EZ} .08s,padding .3s ${EZ} .08s`;el.style.transform='translate3d(-60%,0,0)';el.style.opacity='0';el.style.height='0';el.style.paddingTop=el.style.paddingBottom='0';setTimeout(fn,380)}
+ document.addEventListener('touchstart',e=>{const t=e.touches[0],q=e.target;if(!q.closest)return;SW441.skip=0;if(SW441.open&&!q.closest('.ac441')&&!SW441.open.el.contains(q)){close()}
+  if(e.touches.length!==1||q.closest('.ac441,.mod,input,textarea,select'))return g=null;const el=q.closest('.r439,.rr439,.tc,.f413,.cd413,.ar');if(!el||!el.closest('#app'))return g=null;
+  const o=SW441.open&&SW441.open.el===el?SW441.open:null;g={el,x0:t.clientX,y0:t.clientY,lx:t.clientX,lt:e.timeStamp,v:0,h:null,s:o,base:o?o.W:0}},{passive:true});
+ document.addEventListener('touchmove',e=>{if(!g)return;const t=e.touches[0],dx=t.clientX-g.x0,dy=t.clientY-g.y0;
+  if(g.h===null){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;g.h=Math.abs(dx)>Math.abs(dy)*1.2;if(!g.h||!g.s&&dx>0){if(SW441.open)close();return g=null}
+   if(!g.s){const A=acts(g.el);if(!A)return g=null;g.s=typeof A==='function'?{el:g.el,W:0,go:A}:{el:g.el,W:A.length*84,d:layer(g.el,A)}}g.el.classList.add('on441');anim(g.s,0);g.x0=t.clientX}
+  if(!g.el.isConnected)return g=null;const d=e.timeStamp-g.lt;if(d>0){g.v=.6*((t.clientX-g.lx)/d)+.4*g.v;g.lx=t.clientX;g.lt=e.timeStamp}
+  let x=g.base-(t.clientX-g.x0);const W=g.s.W;if(x<0)x=x*.12;else if(!W)x=110*(1-Math.exp(-x/110));else if(x>W)x=W+60*(1-Math.exp(-(x-W)/120));put(g.s,x)},{passive:true});
+ const end=e=>{const q=g;g=null;if(!q||!q.s||!q.h)return;SW441.skip=e.timeStamp||1;const s=q.s,W=s.W,v=q.v;if(!s.el.isConnected)return;
+  if(!W){const go=e.type==='touchend'&&(s.x>52||v<-.5&&s.x>20);anim(s,1);put(s,0);drop(s);if(go){buzz();setTimeout(s.go,calm()?0:120)}return}
+  const op=e.type==='touchend'&&(v<-.3||v<.3&&s.x>W*.45);if(SW441.open&&SW441.open!==s)close();anim(s,1);if(op){if(!q.base)buzz();put(s,W);SW441.open=s}else{SW441.open=null;put(s,0);drop(s)}};
+ function buzz(){try{navigator.vibrate&&navigator.vibrate(8)}catch(x){}}
+ document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',end,{passive:true});
+ /* после свайпа строка не открывается; нажатие по сдвинутой строке закрывает кнопки */
+ document.addEventListener('click',e=>{const q=e.target;if(q.closest&&q.closest('.ac441'))return;if(SW441.skip&&e.timeStamp-SW441.skip<350){SW441.skip=0;e.stopPropagation();e.preventDefault();return}SW441.skip=0;if(SW441.open){const s=SW441.open;const inn=s.el.contains(q);close();if(inn){e.stopPropagation();e.preventDefault()}}},true);
+ document.addEventListener('scroll',()=>{if(SW441.open&&!g)close();if(window.scrollX)window.scrollTo(0,window.scrollY)},{passive:true});
+ const _r=render;render=function(){if(SW441.open)SW441.open=null;return _r.apply(this,arguments)};
+})();
+try{const st=document.createElement('style');st.textContent=`
+.ac441{position:absolute;display:flex;gap:6px;padding:5px 0 5px 6px;box-sizing:border-box;clip-path:inset(0 0 0 100%);z-index:0}
+#app .ac441 .b441{flex:1;min-width:0;min-height:44px;margin:0;padding:4px 2px;border:0;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:inherit;font-size:13px;font-weight:600;line-height:1.1;color:#f7f5ff;background:#2c2f55;opacity:0}
+#app .ac441 .b441.del{background:#ff6b81;color:#17161d}.b441 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.r439,.rr439,.f413,.cd413{touch-action:pan-y}.on441{will-change:transform;position:relative;z-index:1}
+.r439,.rr439{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.up439{position:relative;overflow:hidden}#app .up439 input[type=file]{position:absolute;left:0;top:0;width:1px!important;min-width:0;max-width:1px;height:1px!important;min-height:0;margin:0;padding:0;border:0;overflow:hidden;clip-path:inset(50%)}
+.h441{margin:-6px 0 14px;font-size:14px;line-height:1.4;color:var(--mut)}
+`;document.head.appendChild(st)}catch(e){}
+/*TMM-W442 — тесты лаборатории и цель дня (владелец 24.12: цель 1, а на сегодня встало два теста).
+  Правила: в день не больше одного теста; тест не встаёт на день, где цель уже набрана; пропущенный тест сдвигает очередь, а не копится; в очереди не больше трёх.
+  Тест с готовым роликом в студии и поставленный руками не удаляется и ходит первым.*/
+function lbo442(t){return t.vf==='labt'&&!t.done&&t.lab&&!t.lab.v0&&!t._g}
+function full442(p,d,neu){let n=0;p.tasks.forEach(t=>{if(t._g||lbo442(t))return;if(!t.done?t.date===d:neu&&d===today()&&t.dd===d)n++});return n>=CAPN()}
+function norm442(p){const t0=today(),L=p.tasks.filter(lbo442);if(!L.length)return 0;const PJ=new Set((p.vkp||[]).map(q=>q.tid).filter(Boolean)),own=t=>!!(t.cu||t.ed||PJ.has(t.id)),used=new Set(),by=(a,b)=>a.date<b.date?-1:a.date>b.date?1:0;let ch=0;
+ p.tasks.forEach(t=>{if(t.vf==='labt'&&t.done&&t.date>=t0)used.add(t.date)});
+ const free=(from,to)=>{for(let d=from;d<=to;d=add(d,1))if(!used.has(d)&&!full442(p,d))return d;return null},put=(t,d)=>{used.add(d);if(t.date!==d){t.date=d;ch++}},from=t=>t.date>t0?t.date:t0;
+ L.filter(own).sort(by).forEach(t=>{if((t.ed||t.cu)&&t.date>=t0){used.add(t.date);return}put(t,free(from(t),add(t0,30))||from(t))});
+ let q=L.filter(own).length;L.filter(t=>!own(t)).sort(by).forEach(t=>{const d=q<3?free(from(t),add(t0,Math.max(2,dd384(from(t),t0)))):null;if(d){put(t,d);q++}else{p.tasks.splice(p.tasks.indexOf(t),1);ch++}});return ch}
+{const _ls442=labSched;labSched=function(p){if(!p||p.model!=='hook'||!Array.isArray(p.tasks))return _ls442.apply(this,arguments);let n=0;const G=[];
+ try{if(!labHold418(p)&&!pause384(p)){n=norm442(p);const t0=today(),open=p.tasks.filter(lbo442).length;let left=3-open;for(let k=0;k<3;k++){const d=add(t0,k);if(p.tasks.some(t=>t.vf==='labt'&&t.date===d))continue;if(left>0&&!full442(p,d,1)){left--;continue}const z={id:'__lb442'+d,vf:'labt',date:d,done:true,_g:1};p.tasks.push(z);G.push(z)}}}catch(e){}
+ try{return n+(_ls442.apply(this,arguments)||0)}finally{G.forEach(z=>{const i=p.tasks.indexOf(z);if(i>=0)p.tasks.splice(i,1)})}}}
+/* в лаборатории видно, почему теста нет */
+{const _v=labV;labV=function(p){let h=_v.apply(this,arguments);try{const k=h.indexOf('</h1>');if(k>0&&lab418(p)&&!labHold418(p)&&!pause384(p)&&!p.tasks.some(t=>lbo442(t))&&!p.tasks.some(t=>t.vf==='labt'&&t.done&&t.date===today())&&full442(p,today(),1))h=h.slice(0,k+5)+`<div class="c a418" id="fl442"><b>Тест ждёт свободного дня</b><p>На ближайшие дни уже стоит столько задач, сколько в твоей цели дня: ${CAPN()}. Тест появится сам, как только будет место. Цель меняется в профиле.</p></div>`+h.slice(k+5)}catch(e){}return h}}
 /*TMM-W416 — первый показ был до подключения обновлений ниже по файлу: рисуем ещё раз, когда готово всё*/
 try{render()}catch(e){}
-</script><!--QA309b--><script>/*TMM-SITE-UPD*/(function(){var V='440';function chk(){try{if(!navigator.onLine)return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V)return;try{if(localStorage.getItem('tmm_upd')===t)return}catch(e){}try{if((typeof mod!=='undefined'&&mod)||(typeof sb!=='undefined'&&sb))return}catch(e){}var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;try{localStorage.setItem('tmm_upd',t)}catch(e){}var go=function(){location.reload()};try{navigator.serviceWorker.getRegistration().then(function(g){return g&&g.update()}).then(go,go)}catch(e){go()}}).catch(function(){})}catch(e){}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',function(){setTimeout(chk,1500)})})();</script></body></html>
+</script><!--QA309b--><script>/*TMM-SITE-UPD*/(function(){var V='442';function chk(){try{if(!navigator.onLine)return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V)return;try{if(localStorage.getItem('tmm_upd')===t)return}catch(e){}try{if((typeof mod!=='undefined'&&mod)||(typeof sb!=='undefined'&&sb))return}catch(e){}var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;try{localStorage.setItem('tmm_upd',t)}catch(e){}var go=function(){location.reload()};try{navigator.serviceWorker.getRegistration().then(function(g){return g&&g.update()}).then(go,go)}catch(e){go()}}).catch(function(){})}catch(e){}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',function(){setTimeout(chk,1500)})})();</script></body></html>
