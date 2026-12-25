@@ -4025,7 +4025,7 @@ function vkSearchTT(g,t,D,o){const W=1080,r=vkRel(),p=P(),im=vkCov();g.save();g.
 /*TMM-W349*/
 /*TMM-W351*/
 // номер сборки видеоредактора на экране — чтобы было видно, что телефон уже на новой версии
-const VKVER='457';
+const VKVER='458';
 {const _v351=vkV;vkV=function(){let h=_v351.apply(this,arguments);try{h=h.replace(/(сниппет|лирик-видео)<\/p>/,'$1 · <span>версия '+VKVER+'</span></p>')}catch(e){}return h}}
 
 /*TMM-W352*/
@@ -6900,7 +6900,7 @@ try{const st=document.createElement('style');st.textContent=`
 try{Object.assign(VFT,{lph:'Строчка — кадр: текст песни по твоим фото',nmz:'Ролик не про музыку: наблюдение из твоей жизни'});
 Object.assign(VFN,{lph:'🖼 строчка — кадр',nmz:'🎬 ролик не про музыку'});SH388.push('lph','nmz');
 REFX['vf:lph']={lk:['Начало — первое фото и первая строчка крупно.','Дальше — на каждом фото новая строчка, фото из обычной жизни.','В конце — приглашение собрать такую же из своих фото.'],tx:['собери такую же из своих фото'],own:'Бери свои фото из телефона, не чужие картинки.',q:'текст песни по фото карусель'};
-REFX['vf:nmz']={lk:['Начало — узнаваемое место или вещь и одна фраза на экране.','Дальше — твоя короткая реакция, 7–10 секунд на всё.','В конце — обрываешь сразу после шутки или наблюдения.'],tx:['реакция [кто ты] на [обычная вещь]'],own:'Только правда о себе. Музыку зритель найдёт в профиле.',q:'реакция на обычные вещи'};
+REFX['vf:nmz']={lk:['Начало — узнаваемое место или вещь и одна фраза на экране.','Дальше — твоя короткая реакция, 7–10 секунд на всё.','В конце — обрываешь сразу после шутки или наблюдения.'],tx:['реакция барабанщика на звук лифта'],own:'Только правда о себе. Музыку зритель найдёт в профиле.',q:'реакция на обычные вещи'};
 VFXD.lph=['карусель из 6–8 своих фото: на каждом одна строчка песни, в конце приглашение собрать такую же.',['Строчка и фото об одном и том же','Фото спорит со строчкой','Фото одного места в разное время'],'своих фото мало — сними 6 кадров по дороге домой: дверь, окно, лестница, небо, витрина, руки.'];
 VFXD.nmz=['ролик 7–10 секунд не про музыку: одно честное наблюдение из твоей жизни и одна фраза на экране.',['Твоя работа или учёба','Твой город или переезд','Обычная вещь, на которую ты смотришь по-своему'],'ничего не приходит в голову — сними, что чаще всего спрашивают о твоей работе или городе.'];
 VFV.lph=['Строчка и фото об одном и том же — понятно с первого слайда; подходит, если текст образный','Фото спорит со строчкой — смешно или больно; подходит, если есть ирония','Фото одного места в разное время — атмосферно; подходит, если трек спокойный'];
@@ -6913,6 +6913,13 @@ HKPOST.push('По исследованию, которое я только чт�
    «Строчка — кадр» — после выхода вместо одного из двух POV (через релиз); «не про музыку» — вместо одной из рубрик прогрева, если там нет «Днём я…».
    Ролики о процессе не занимаем: их долю держит bal308. */
 function set438(t,vf,hint){t.vf=vf;t.title=VFT[vf];t.hint=hint;t.type='video';delete t.sr;delete t.rbb;delete t.alt;return t}
+function h438(ins,nf){return 'Цель: новые люди. Они приходят на узнаваемый ролик, а в профиле находят музыканта.\n'+
+   'Как сделать: возьми одну настоящую черту своей жизни (профессия, город, переезд, редкая вещь дома) и одно бытовое наблюдение. Сними 7–10 секунд, в кадре одна фраза.'+(nf?' Лицо не нужно: руки, вещь или место крупно.':'')+'\n'+
+   'Текст на экране: '+(ins?'«Здесь 40 проводов, и я помню, какой за что отвечает. А свою же партию — нет»':'«Здесь 40 проводов, и я помню, какой за что отвечает. А текст своего припева — нет»')+' или «Реакция [кто ты] на [обычная вещь]», например «Реакция барабанщика на звук лифта в моём доме».\n'+
+   'Честно: только правда о себе, без выдуманных историй.\n'+
+   'Перед публикацией: проверь, что в шапке профиля и в закрепе есть музыка.\n'+
+   'Звук: живой звук места, без трека.\n'+
+   'Потом: набрал больше обычного — сделай ещё два таких же, это твоя рубрика.'}
 function fit438(p,f,out){const D=f.date,ins=ins409(p),nf=!!(p.pos&&p.pos.face===0),fam=gFam(f.genre||p.genre||''),
   odd=(p.releases||[]).filter(r=>r&&r.id!==f.rid&&vd(r.date)&&r.date<D).length%2,v0=(f.vp||[]).filter(k=>FM[k]&&FM[k].includes('video')),v1=v0.filter(k=>k!=='Telegram'||!(f.stg!=null?f.stg===0:z50(p))),vv=v1.length?v1:v0,free=t=>t&&!t.done&&!t.cu&&!t.ed;
  if(!ins&&!odd&&['pop','indie','rock','estr','rap'].includes(fam)&&!out.some(t=>t&&t.vf==='lph')){const pl=vv.filter(k=>k!=='YouTube'),C=k=>out.filter(t=>free(t)&&t.vf===k&&t.date>=add(D,3)&&!t.fb).pop(),q=out.some(t=>t&&t.vf==='pov')&&C('povs')||C('vert')||C('plist')||C('duet');
@@ -6922,15 +6929,9 @@ function fit438(p,f,out){const D=f.date,ins=ins409(p),nf=!!(p.pos&&p.pos.face===
    'Где: TikTok — фото-режим, Instagram — карусель, ВК — пост с музыкой, Telegram — альбом фото.\n'+
    'Звук: трек с того места, где поются эти строчки.\n'+
    'Подпись: «Какое фото было бы на твоей строчке?»')}}
- if(vv.length&&!out.some(t=>t&&(t.vf==='nmz'||(t.vf==='day'&&t.date<D)))){const R=out.filter(t=>free(t)&&!t.sr&&/^Рубрика: /.test(t.title||'')&&rbBlockOf(t)!=='proc'&&t.type==='video'&&t.date>=add(D,-32)&&t.date<=add(D,-12)).sort((a,b)=>a.date<b.date?-1:1);
+ if(vv.length&&!(p.pos&&p.pos.opn===0)&&!out.some(t=>t&&(t.vf==='nmz'||(t.vf==='day'&&t.date<D)))){const R=out.filter(t=>free(t)&&!t.sr&&/^Рубрика: /.test(t.title||'')&&rbBlockOf(t)!=='proc'&&t.type==='video'&&t.date>=add(D,-32)&&t.date<=add(D,-12)).sort((a,b)=>a.date<b.date?-1:1);
   const S0=out.filter(t=>free(t)&&t.sr&&/^Рубрика: /.test(t.title||'')&&t.type==='video'&&t.date>=add(D,-32)&&t.date<=add(D,-12)).sort((a,b)=>a.date<b.date?-1:1),q=R.filter(t=>!own409(p,t))[0]||R[0]||(S0.length>1?S0[S0.length-1]:null);
-  if(q){q.pl=vv.slice();q.x=vv.length>1;set438(q,'nmz','Цель: новые люди. Они приходят на узнаваемый ролик, а в профиле находят музыканта.\n'+
-   'Как сделать: возьми одну настоящую черту своей жизни (профессия, город, переезд, редкая вещь дома) и одно бытовое наблюдение. Сними 7–10 секунд, в кадре одна фраза.'+(nf?' Лицо не нужно: руки, вещь или место крупно.':'')+'\n'+
-   'Текст на экране: '+(ins?'«Здесь 40 проводов, и я помню, какой за что отвечает. А свою же партию — нет»':'«Здесь 40 проводов, и я помню, какой за что отвечает. А текст своего припева — нет»')+' или «Реакция [кто ты] на [обычная вещь]».\n'+
-   'Честно: только правда о себе, без выдуманных историй.\n'+
-   'Перед публикацией: проверь, что в шапке профиля и в закрепе есть музыка.\n'+
-   'Звук: живой звук места, без трека.\n'+
-   'Потом: набрал больше обычного — сделай ещё два таких же, это твоя рубрика.')}}
+  if(q){q.pl=vv.slice();q.x=vv.length>1;set438(q,'nmz',h438(ins,nf))}}
  return out}
 {const _mk438=mkTasks;mkTasks=function(f){const out=_mk438.apply(this,arguments);try{const p=P();if(p&&Array.isArray(out)&&f&&vd(f.date))fit438(p,f,out)}catch(e){}return out}}
 /*TMM-W439 — студия: трек один раз, роликов сколько угодно (владелец 24.12: «загрузил аудио, сделал караоке, и это трек; дальше на другом экране выбираю, что из него сделать»).
@@ -7793,6 +7794,31 @@ function npl457(p){if(!p||!Array.isArray(p.tasks))return 0;const q=p.lq&&p.lq.re
 {const _n=nplRun;nplRun=function(){const o=_n.apply(this,arguments);try{if(npl457(P()))save()}catch(e){}return o}}
 /* прикидка плана в форме — с тем же пределом */
 {const _i=planInfo;planInfo=function(f){const o=_i.apply(this,arguments);try{const D=f.date||add(today(),30),L=mkTasks({name:'x',date:D,pitch:f.pitch,ht:f.ht!==false,rid:'p',vp:f.vp&&f.vp.length?f.vp:['Instagram'],rh:f.rh||'w',lv:f.lv||'p',rd:f.rd||{}});o.n=L.length-trim457(P(),L,D,f.rh||'w').size}catch(e){}return o}}
+/* ===== v458: «Ролик не про музыку» доходит до обычных планов, хук «Оставляю / забираю» на стыке лет ===== */
+function nmz458(p,r){if(!p||!r||!vd(r.date)||(p.pos&&p.pos.opn===0))return 0;const D=r.date,L=p.tasks.filter(t=>t.rid===r.id);
+ if(L.some(t=>t.vf==='nmz'||(t.vf==='day'&&t.date<D)))return 0;
+ const pr=t=>rbBlockOf(t)==='proc',bl=L.filter(t=>rbBlockOf(t)),many=bl.filter(pr).length-1>=bl.length*.2,own=L.filter(t=>t.date<D&&own409(p,t)).length>1;
+ /* встаёт вместо одной рубрики «по желанию»: задач не прибавляется, характер и «процесс» остаются */
+ /* единственная рубрика «по желанию» бывает постом — её занимаем через релиз */const alt=(p.releases||[]).filter(x=>vd(x.date)&&x.date<D).length%2===0;
+ const C=L.filter(t=>t.opt&&(t.type==='video'||alt&&t.type==='post')&&can457(t)&&/^Рубрика: /.test(t.title||'')&&t.date>=today()&&t.date>=add(D,-45)&&t.date<=add(D,-8)&&(many||!pr(t))&&(own||!own409(p,t))).sort((a,b)=>(a.type==='video'?0:1)-(b.type==='video'?0:1)||(own409(p,a)?1:0)-(own409(p,b)?1:0)||(pr(a)?1:0)-(pr(b)?1:0)||(a.date<b.date?-1:1));
+ const q=C[0];if(!q)return 0;if(q.type!=='video'){const v=((r.vp&&r.vp.length?r.vp:q.pl)||[]).filter(k=>FM[k]&&FM[k].includes('video')&&k!=='Telegram');if(!v.length)return 0;q.pl=v;q.x=v.length>1}set438(q,'nmz',h438(ins409(p),!!(p.pos&&p.pos.face===0)));q.opt=1;return 1}
+/* «Оставляю в 2026-м / забираю в 2027-й»: один ролик, даты 25 декабря – 10 января */
+function in458(d){const m=String(d||'').slice(5);return m>='12-25'||m<='01-10'}
+function yr458(d){const y=+String(d).slice(0,4);return String(d).slice(5)>='12-25'?y:y-1}
+function hk458(p,y,rel){return 'Хук: «Оставляю в '+y+'-м: писать в стол. Забираю в '+(y+1)+'-й: '+(rel?(ins409(p)?'этот трек':'эту песню'):'музыку, которую услышат')+'».'}
+function ny458(p){if(!p||!Array.isArray(p.tasks))return 0;let n=0;
+ /* задачу перенесли за праздники — возвращаем прежний текст */
+ p.tasks.forEach(t=>{if(t.o458&&!t.done&&!t.ed&&!in458(t.date)){t.hint=t.o458;delete t.o458;n++}});
+ const t0=today();if(!in458(t0)&&t0.slice(5)<'12-10')return n;
+ const ok=t=>!t.done&&!t.ed&&!t.cu&&t.type==='video'&&typeof t.hint==='string'&&t.date>=t0&&t.date<=add(t0,32)&&in458(t.date),L=p.tasks.filter(ok).sort((a,b)=>a.date<b.date?-1:1);
+ const y=L.length?yr458(L[0].date):0;if(!y||p.s458===y)return n;
+ const q=L.find(t=>/\nХук: «/.test(t.hint))||L.find(t=>['snip','mood','live','vert','edits'].includes(t.vf)&&!/Хук:/.test(t.hint))||L.find(t=>t.npl&&/^Ситуация/.test(t.title||''))||L.filter(t=>t.npl).pop();
+ if(!q)return n;const h=q.npl?hk458(p,y,false).replace('Хук:','Праздничный вариант текста:'):hk458(p,y,!!q.rid);q.o458=q.hint;q.hint=/\nХук: «/.test(q.hint)?q.hint.replace(/\nХук: «[^\n]*/,()=>'\n'+h):q.hint+'\n'+h;p.s458=y;return n+1}
+/* сборка плана могла убрать ролик с праздничным хуком — поставим заново */
+function re458(p){if(!p||!p.s458||p.tasks.some(t=>/Оставляю в \d{4}-м/.test(t.hint||'')))return 0;delete p.s458;return 1}
+{const _m=mkRel;mkRel=function(){const b=new Set(((P()||{}).releases||[]).map(r=>r.id)),o=_m.apply(this,arguments);try{const p=P();let n=0;((p&&p.releases)||[]).filter(r=>!b.has(r.id)).forEach(r=>{n+=nmz458(p,r)});n+=re458(p);if(n){save();render()}}catch(e){}return o}}
+{const _g=regen;regen=function(p,r){const o=_g.apply(this,arguments);try{nmz458(p,r);re458(p)}catch(e){}return o}}
+{const _r=render;render=function(){try{if(!ob&&S&&S.p){let n=0;S.p.forEach(p=>{n+=ny458(p)});if(n)save()}}catch(e){}return _r.apply(this,arguments)}}
 /*TMM-W416 — первый показ был до подключения обновлений ниже по файлу: рисуем ещё раз, когда готово всё*/
 try{render()}catch(e){}
-</script><!--QA309b--><script>/*TMM-SITE-UPD*/(function(){var V='457';function chk(){try{if(!navigator.onLine)return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V)return;try{if(localStorage.getItem('tmm_upd')===t)return}catch(e){}try{if((typeof mod!=='undefined'&&mod)||(typeof sb!=='undefined'&&sb))return}catch(e){}var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;try{localStorage.setItem('tmm_upd',t)}catch(e){}var go=function(){location.reload()};try{navigator.serviceWorker.getRegistration().then(function(g){return g&&g.update()}).then(go,go)}catch(e){go()}}).catch(function(){})}catch(e){}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',function(){setTimeout(chk,1500)})})();</script></body></html>
+</script><!--QA309b--><script>/*TMM-SITE-UPD*/(function(){var V='458';function chk(){try{if(!navigator.onLine)return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V)return;try{if(localStorage.getItem('tmm_upd')===t)return}catch(e){}try{if((typeof mod!=='undefined'&&mod)||(typeof sb!=='undefined'&&sb))return}catch(e){}var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;try{localStorage.setItem('tmm_upd',t)}catch(e){}var go=function(){location.reload()};try{navigator.serviceWorker.getRegistration().then(function(g){return g&&g.update()}).then(go,go)}catch(e){go()}}).catch(function(){})}catch(e){}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',function(){setTimeout(chk,1500)})})();</script></body></html>
