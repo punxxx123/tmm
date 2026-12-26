@@ -491,7 +491,7 @@ function psApply(items){let ch=false;const by={};items.forEach(it=>{(by[it.key]=
  for(const p of S.p||[])for(const t of p.tasks||[]){const L=by[p.id+':'+t.id];if(!L)continue;
   const ps={};L.forEach(it=>{ps[it.url]={pl:it.platform,h1:it.h1&&it.h1.v!=null?it.h1:null,d1:it.d1&&it.d1.v!=null?it.d1:null,d3:it.d3&&it.d3.v!=null?it.d3:null,d7:it.d7&&it.d7.v!=null?it.d7:null,ls:it.last&&it.last.v!=null?it.last:null,er:it.error||null,w:it.wait?1:0}});
   const pick=k=>psSum(Object.values(ps).map(x=>x[k])),m3=pick('d3'),m7=pick('d7');
-  const nm=m3?Object.assign({},m3,{auto:1}):null,old=JSON.stringify([t.ps||null,t.m||null,t.m7||null]);
+  const nm=m3?Object.assign({},m3,{auto:1},t.m&&t.m.fb?{fb:t.m.fb}:null,t.m&&t.m.ask?{ask:1}:null):null,old=JSON.stringify([t.ps||null,t.m||null,t.m7||null]);
   t.ps=ps;if(nm&&(!t.m||t.m.auto))t.m=nm;else if(!nm&&t.m&&t.m.auto)delete t.m;if(m7&&(!t.m7||t.m7.auto))t.m7=Object.assign({},m7,{auto:1});
   if(JSON.stringify([t.ps,t.m||null,t.m7||null])!==old)ch=true}
  return ch}
@@ -4027,7 +4027,7 @@ function vkSearchTT(g,t,D,o){const W=1080,r=vkRel(),p=P(),im=vkCov();g.save();g.
 /*TMM-W349*/
 /*TMM-W351*/
 // номер сборки видеоредактора на экране — чтобы было видно, что телефон уже на новой версии
-const VKVER='477';
+const VKVER='478';
 {const _v351=vkV;vkV=function(){let h=_v351.apply(this,arguments);try{h=h.replace(/(сниппет|лирик-видео)<\/p>/,'$1 · <span>версия '+VKVER+'</span></p>')}catch(e){}return h}}
 
 /*TMM-W352*/
@@ -8499,6 +8499,8 @@ const s=document.createElement('style');s.textContent='h1,h2{text-wrap:balance}#
 /*TMM-W477: повреждённые поля из копии чинятся при загрузке, а не роняют экран*/
 {const _f=fixS;fixS=function(){let ch=_f.apply(this,arguments);try{S.p.forEach(p=>{if(p.stg!=null&&!STG[p.stg]){const n=parseInt(p.stg,10);if(STG[n])p.stg=n;else delete p.stg;ch=1}
  const B=k=>Object.prototype.hasOwnProperty.call(RBB,k);p.tasks.forEach(t=>{for(const k of['rb','rbb'])if(t[k]!=null&&typeof t[k]!=='string'){delete t[k];ch=1}if(t.rb&&!B(rbBlockOf(t))){delete t.rbb;if(!B(rbBlockOf(t)))delete t.rb;ch=1}})})}catch(e){}return ch}}
+/*TMM-W478: исправленная в лаборатории цифра важнее присланной боту*/
+{const _s=labSave;labSave=function(id){let m0=null;try{const t=P().tasks.find(x=>x.id===id);m0=t&&t.m?Object.assign({},t.m):null}catch(e){}const r=_s.apply(this,arguments);try{const t=P().tasks.find(x=>x.id===id);if(m0&&m0.auto&&t&&t.m&&t.m.auto&&t.lab&&t.lab.v0&&(t.m.v!==m0.v||(t.m.l==null?null:t.m.l)!==(m0.l==null?null:m0.l))){delete t.m.auto;save()}}catch(e){}return r}}
 /*TMM-W416 — первый показ был до подключения обновлений ниже по файлу: рисуем ещё раз, когда готово всё*/
 try{render()}catch(e){}
-</script><!--QA309b--><script>/*TMM-SITE-UPD*/(function(){var V='477';function chk(){try{if(!navigator.onLine)return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V)return;try{if(localStorage.getItem('tmm_upd')===t)return}catch(e){}try{if((typeof mod!=='undefined'&&mod)||(typeof sb!=='undefined'&&sb))return}catch(e){}var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;try{localStorage.setItem('tmm_upd',t)}catch(e){}var go=function(){location.reload()};try{navigator.serviceWorker.getRegistration().then(function(g){return g&&g.update()}).then(go,go)}catch(e){go()}}).catch(function(){})}catch(e){}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',function(){setTimeout(chk,1500)})})();</script></body></html>
+</script><!--QA309b--><script>/*TMM-SITE-UPD*/(function(){var V='478';function chk(){try{if(!navigator.onLine)return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V)return;try{if(localStorage.getItem('tmm_upd')===t)return}catch(e){}try{if((typeof mod!=='undefined'&&mod)||(typeof sb!=='undefined'&&sb))return}catch(e){}var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;try{localStorage.setItem('tmm_upd',t)}catch(e){}var go=function(){location.reload()};try{navigator.serviceWorker.getRegistration().then(function(g){return g&&g.update()}).then(go,go)}catch(e){go()}}).catch(function(){})}catch(e){}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',function(){setTimeout(chk,1500)})})();</script></body></html>
