@@ -4025,7 +4025,7 @@ function vkSearchTT(g,t,D,o){const W=1080,r=vkRel(),p=P(),im=vkCov();g.save();g.
 /*TMM-W349*/
 /*TMM-W351*/
 // номер сборки видеоредактора на экране — чтобы было видно, что телефон уже на новой версии
-const VKVER='469';
+const VKVER='470';
 {const _v351=vkV;vkV=function(){let h=_v351.apply(this,arguments);try{h=h.replace(/(сниппет|лирик-видео)<\/p>/,'$1 · <span>версия '+VKVER+'</span></p>')}catch(e){}return h}}
 
 /*TMM-W352*/
@@ -6920,16 +6920,17 @@ function h438(ins,nf){return 'Цель: новые люди. Они приход
    'Перед публикацией: проверь, что в шапке профиля и в закрепе есть музыка.\n'+
    'Звук: живой звук места, без трека.\n'+
    'Потом: набрал больше обычного — сделай ещё два таких же, это твоя рубрика.'}
+function was470(p,rid,D,vf){try{const h=hist409(p,{rid,date:D})['v:'+vf];return !!h&&h<=4}catch(e){return false}}
 function fit438(p,f,out){const D=f.date,ins=ins409(p),nf=!!(p.pos&&p.pos.face===0),fam=gFam(f.genre||p.genre||''),
   odd=(p.releases||[]).filter(r=>r&&r.id!==f.rid&&vd(r.date)&&r.date<D).length%2,v0=(f.vp||[]).filter(k=>FM[k]&&FM[k].includes('video')),v1=v0.filter(k=>k!=='Telegram'||!(f.stg!=null?f.stg===0:z50(p))),vv=v1.length?v1:v0,free=t=>t&&!t.done&&!t.cu&&!t.ed;
- if(!ins&&!odd&&['pop','indie','rock','estr','rap'].includes(fam)&&!out.some(t=>t&&t.vf==='lph')){const pl=vv.filter(k=>k!=='YouTube'),C=k=>out.filter(t=>free(t)&&t.vf===k&&t.date>=add(D,3)&&!t.fb).pop(),q=out.some(t=>t&&t.vf==='pov')&&C('povs')||C('vert')||C('plist')||C('duet');
+ if(!ins&&!odd&&['pop','indie','rock','estr','rap'].includes(fam)&&!out.some(t=>t&&t.vf==='lph')&&!was470(p,f.rid,D,'lph')){const pl=vv.filter(k=>k!=='YouTube'),C=k=>out.filter(t=>free(t)&&t.vf===k&&t.date>=add(D,3)&&!t.fb).pop(),q=out.some(t=>t&&t.vf==='pov')&&C('povs')||C('vert')||C('plist')||C('duet');
   if(q&&pl.length){q.pl=pl;q.x=pl.length>1;set438(q,'lph','Цель: шаблон легко повторить со своими фото, и трек расходится через чужие посты.\n'+
    'Как сделать: 6–8 фото из телефона, на каждом одна строчка '+(fam==='rap'?'самого сильного куплета':'припева')+' крупно. Фото из обычной жизни: '+(nf?'перрон, окно, кружка, улица, руки':'ты, перрон, окно, кружка, улица')+'. Фото и строчка могут спорить друг с другом, так интереснее.\n'+
    'Текст на экране: на последнем слайде «Собери такую же из своих фото, звук в профиле».\n'+
    'Где: TikTok — фото-режим, Instagram — карусель, ВК — пост с музыкой, Telegram — альбом фото.\n'+
    'Звук: трек с того места, где поются эти строчки.\n'+
    'Подпись: «Какое фото было бы на твоей строчке?»')}}
- if(vv.length&&!(p.pos&&p.pos.opn===0)&&!out.some(t=>t&&(t.vf==='nmz'||(t.vf==='day'&&t.date<D)))){const R=out.filter(t=>free(t)&&!t.sr&&/^Рубрика: /.test(t.title||'')&&rbBlockOf(t)!=='proc'&&t.type==='video'&&t.date>=add(D,-32)&&t.date<=add(D,-12)).sort((a,b)=>a.date<b.date?-1:1);
+ if(vv.length&&!(p.pos&&p.pos.opn===0)&&!out.some(t=>t&&(t.vf==='nmz'||(t.vf==='day'&&t.date<D)))&&!was470(p,f.rid,D,'nmz')){const R=out.filter(t=>free(t)&&!t.sr&&/^Рубрика: /.test(t.title||'')&&rbBlockOf(t)!=='proc'&&t.type==='video'&&t.date>=add(D,-32)&&t.date<=add(D,-12)).sort((a,b)=>a.date<b.date?-1:1);
   const S0=out.filter(t=>free(t)&&t.sr&&/^Рубрика: /.test(t.title||'')&&t.type==='video'&&t.date>=add(D,-32)&&t.date<=add(D,-12)).sort((a,b)=>a.date<b.date?-1:1),q=R.filter(t=>!own409(p,t))[0]||R[0]||(S0.length>1?S0[S0.length-1]:null);
   if(q){q.pl=vv.slice();q.x=vv.length>1;set438(q,'nmz',h438(ins,nf))}}
  return out}
@@ -7798,7 +7799,7 @@ function npl457(p){if(!p||!Array.isArray(p.tasks))return 0;const q=p.lq&&p.lq.re
 {const _i=planInfo;planInfo=function(f){const o=_i.apply(this,arguments);try{const D=f.date||add(today(),30),L=mkTasks({name:'x',date:D,pitch:f.pitch,ht:f.ht!==false,rid:'p',vp:f.vp&&f.vp.length?f.vp:['Instagram'],rh:f.rh||'w',lv:f.lv||'p',rd:f.rd||{}});o.n=L.length-trim457(P(),L,D,f.rh||'w').size}catch(e){}return o}}
 /* ===== v458: «Ролик не про музыку» доходит до обычных планов, хук «Оставляю / забираю» на стыке лет ===== */
 function nmz458(p,r){if(!p||!r||!vd(r.date)||(p.pos&&p.pos.opn===0))return 0;const D=r.date,L=p.tasks.filter(t=>t.rid===r.id);
- if(L.some(t=>t.vf==='nmz'||(t.vf==='day'&&t.date<D)))return 0;
+ if(L.some(t=>t.vf==='nmz'||(t.vf==='day'&&t.date<D))||was470(p,r.id,D,'nmz'))return 0;
  const pr=t=>rbBlockOf(t)==='proc',bl=L.filter(t=>rbBlockOf(t)),many=bl.filter(pr).length-1>=bl.length*.2,own=L.filter(t=>t.date<D&&own409(p,t)).length>1;
  /* встаёт вместо одной рубрики «по желанию»: задач не прибавляется, характер и «процесс» остаются */
  /* единственная рубрика «по желанию» бывает постом — её занимаем через релиз */const alt=(p.releases||[]).filter(x=>vd(x.date)&&x.date<D).length%2===0;
@@ -8297,6 +8298,19 @@ function no469(id){const p=P(),t=p&&p.tasks.find(x=>x.id===id);if(!t||!t.lab||t.
 /* готовый проект, с которым ролик того же формата уже выложен через задачу */
 function out469(p,q){try{return !!q.iid&&p.tasks.some(t=>t.vf==='labt'&&t.done&&t.lab&&t.lab.iid===q.iid&&t.lab.dl===dl419(q.vf)&&(t.dd||'')>=(q.made||q.at||''))}catch(e){return false}}
 try{const st=document.createElement('style');st.textContent=`.v469{margin:2px 0 14px}.v469 p{margin:0 0 8px;font-size:15px;line-height:1.4;color:var(--mut)}.a469{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;margin:0 0 8px;padding:0 16px;border-radius:14px;background:#262846;color:var(--y);font-size:16px;font-weight:700;text-decoration:none}.a469 i{font-style:normal}`;document.head.appendChild(st)}catch(e){}
+/*TMM-W470 — нажатие не теряется, если экран перерисовался между касанием и отпусканием (w419, 26.12). Кнопка под пальцем заменяется новой, и браузер не присылает click. Досылаем его той же кнопке: то же действие, та же надпись.*/
+var TP470=null,DN470=null;
+function sg470(b){return (b.getAttribute('onclick')||'')+'|'+String(b.textContent||'').trim()}
+function fd470(t){const at=document.elementFromPoint(t.x,t.y),b=at&&at.closest&&at.closest('[onclick]');if(b&&sg470(b)===t.s)return b;const L=[...document.querySelectorAll('button[onclick],a[onclick]')].filter(x=>sg470(x)===t.s);return L.length===1?L[0]:null}
+function up470(t){if(TP470===t)TP470=null;if(t.c||t.el.isConnected||Date.now()-t.t>1200)return;/* родной click ещё может прийти */setTimeout(()=>{try{if(t.c)return;const b=fd470(t);if(!b||b.disabled)return;DN470={s:t.s,till:Date.now()+500};b.click()}catch(e){}},90)}
+try{if(typeof document!=='undefined'&&document.addEventListener){
+ document.addEventListener('pointerdown',e=>{try{TP470=null;if(e.isPrimary===false||e.button)return;const b=e.target&&e.target.closest&&e.target.closest('button[onclick],a[onclick]');if(!b||b.disabled)return;TP470={el:b,s:sg470(b),x:e.clientX,y:e.clientY,t:Date.now(),c:0};LT470=TP470}catch(x){}},true);
+ document.addEventListener('pointermove',e=>{const t=TP470;if(t&&(Math.abs(e.clientX-t.x)>10||Math.abs(e.clientY-t.y)>10))TP470=null},true);
+ document.addEventListener('pointercancel',()=>{TP470=null},true);
+ document.addEventListener('pointerup',e=>{const t=TP470;if(t)up470(t)},true);
+ document.addEventListener('click',e=>{try{if(!e.isTrusted)return;if(LT470)LT470.c=1;const d=DN470;if(d&&Date.now()<d.till){const b=e.target&&e.target.closest&&e.target.closest('[onclick]');if(b&&sg470(b)===d.s){/* уже нажали за него */DN470=null;e.stopPropagation();e.preventDefault()}}}catch(x){}},true)}}catch(e){}
+var LT470=null;
+try{const st=document.createElement('style');st.textContent=`.g467 b{white-space:nowrap}@media(max-width:350px){.g467{gap:6px}#app .g467>button{padding:8px 2px}.g467 b{font-size:14px}}`;document.head.appendChild(st)}catch(e){}
 /*TMM-W416 — первый показ был до подключения обновлений ниже по файлу: рисуем ещё раз, когда готово всё*/
 try{render()}catch(e){}
-</script><!--QA309b--><script>/*TMM-SITE-UPD*/(function(){var V='469';function chk(){try{if(!navigator.onLine)return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V)return;try{if(localStorage.getItem('tmm_upd')===t)return}catch(e){}try{if((typeof mod!=='undefined'&&mod)||(typeof sb!=='undefined'&&sb))return}catch(e){}var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;try{localStorage.setItem('tmm_upd',t)}catch(e){}var go=function(){location.reload()};try{navigator.serviceWorker.getRegistration().then(function(g){return g&&g.update()}).then(go,go)}catch(e){go()}}).catch(function(){})}catch(e){}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',function(){setTimeout(chk,1500)})})();</script></body></html>
+</script><!--QA309b--><script>/*TMM-SITE-UPD*/(function(){var V='470';function chk(){try{if(!navigator.onLine)return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V)return;try{if(localStorage.getItem('tmm_upd')===t)return}catch(e){}try{if((typeof mod!=='undefined'&&mod)||(typeof sb!=='undefined'&&sb))return}catch(e){}var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;try{localStorage.setItem('tmm_upd',t)}catch(e){}var go=function(){location.reload()};try{navigator.serviceWorker.getRegistration().then(function(g){return g&&g.update()}).then(go,go)}catch(e){go()}}).catch(function(){})}catch(e){}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',function(){setTimeout(chk,1500)})})();</script></body></html>
