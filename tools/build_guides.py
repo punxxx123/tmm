@@ -1,23 +1,26 @@
 #!/usr/bin/env python3
 """Полезные страницы для поиска и нейросетей. python3 tools/build_guides.py
-Стили и подвал берутся из o-prilozhenii.html. Обновляет sitemap.xml."""
+Собирает o-prilozhenii.html и четыре страницы, стили в stranicy.css. Обновляет sitemap.xml."""
 import os,re,json,html
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));U='https://tvoymuzmanager.ru/';DAY='2026-12-26';DAYT='26 декабря 2026'
-base=open(os.path.join(R,'o-prilozhenii.html'),encoding='utf-8').read()
-style=re.search(r'<style>.*?</style>',base,re.S)[0];foot=re.search(r'<footer>.*?</footer>',base,re.S)[0]
-CTA='<h2>Как это делает ТММ</h2>\n<p>%s</p>\n<p><a class="btn" href="./">Оставить заявку в бету через Telegram</a></p>\n<p class="sub">Сейчас идёт закрытый бета-тест, он бесплатный. <a href="o-prilozhenii.html">Подробнее о приложении</a></p>'
-META='<p class="sub">* Reels — часть Instagram. Он принадлежит Meta, её деятельность признана экстремистской и запрещена в России.</p>'
+foot=('<footer><nav aria-label="Документы"><a href="o-prilozhenii.html">О приложении</a><a href="tarify.html">Тарифы и контакты</a><a href="oferta.html">Оферта</a><a href="privacy.html">Политика конфиденциальности</a><a href="soglasie.html">Согласие на обработку данных</a></nav>%s'
+ 'Самозанятый Чалов Степан Андреевич, ИНН 616516662178 · <a href="mailto:tvoymuzmanager@gmail.com">tvoymuzmanager@gmail.com</a> · Telegram <a href="https://t.me/tvoymuzmanager_bot">@tvoymuzmanager_bot</a><br>© Твой музыкальный менеджер · tvoymuzmanager.ru</footer>')
+def say(t):return '<div class="say"><img src="img/menedzher.svg" width="212" height="266" alt=""><p>'+t+'</p></div>'
+CTA='<section class="end"><h2>Как это делает ТММ</h2>\n<p>%s</p>\n<p><a class="btn" href="./">Оставить заявку в бету через Telegram</a></p>\n<p class="sub">Сейчас идёт закрытый бета-тест, он бесплатный. <a href="o-prilozhenii.html">Подробнее о приложении</a></p></section>'
+META='* Reels — часть Instagram. Он принадлежит Meta, её деятельность признана экстремистской и запрещена в России.<br>'
 P=[('plan-reliza-treka.html','План релиза трека: что делать по неделям','План релиза трека по неделям: когда отгрузить дистрибьютору, подать на питчинг, сделать пресейв, показать отрывки и что делать после выхода.','''
 <p class="lead">Начни за 4–6 недель до выхода. За 3–4 недели отгрузи трек дистрибьютору, потом подай заявки на питчинг и сделай пресейв. Последние 3 недели показывай отрывки в коротких видео и продолжай ещё 2–4 недели после выхода.</p>
+<!--say:Не бойся, что дел много. Они уже разложены по неделям.-->
 <h2>План по неделям</h2>
-<div class="tw"><table><tr><th>Когда</th><th>Что сделать</th></tr>
-<tr><td>За 4–6 недель</td><td>Закончи сведение и мастеринг, сделай обложку, выбери дату. Реши, какой отрывок трека будешь показывать.</td></tr>
-<tr><td>За 3–4 недели</td><td>Загрузи релиз дистрибьютору. Проверь название, авторов, жанр и язык. Модерация идёт от одного дня до двух недель.</td></tr>
-<tr><td>За 3 недели</td><td>Подай заявки на питчинг. Начни показывать отрывки в коротких видео.</td></tr>
-<tr><td>За 2 недели</td><td>Сделай пресейв и поставь ссылку в шапку профилей. Сравни 2–3 отрывка: какой чаще досматривают и о каком спрашивают.</td></tr>
-<tr><td>Последняя неделя</td><td>Назови дату и название. Дальше снимай ролики с отрывком, который сработал лучше.</td></tr>
-<tr><td>День выхода</td><td>Замени пресейв на ссылку на трек, выложи пост и видео, ответь на первые комментарии.</td></tr>
-<tr><td>2–4 недели после</td><td>Продолжай снимать под тот же трек: лирик-видео, живое исполнение, история песни, ответы на комментарии.</td></tr></table></div>
+<ol class="tl">
+<li><b>За 4–6 недель</b>Закончи сведение и мастеринг, сделай обложку, выбери дату. Реши, какой отрывок трека будешь показывать.</li>
+<li><b>За 3–4 недели</b>Загрузи релиз дистрибьютору. Проверь название, авторов, жанр и язык. Модерация идёт от одного дня до двух недель.</li>
+<li><b>За 3 недели</b>Подай заявки на питчинг. Начни показывать отрывки в коротких видео.</li>
+<li><b>За 2 недели</b>Сделай пресейв и поставь ссылку в шапку профилей. Сравни 2–3 отрывка: какой чаще досматривают и о каком спрашивают.</li>
+<li><b>Последняя неделя</b>Назови дату и название. Дальше снимай ролики с отрывком, который сработал лучше.</li>
+<li class="day"><b>День выхода</b>Замени пресейв на ссылку на трек, выложи пост и видео, ответь на первые комментарии.</li>
+<li><b>2–4 недели после</b>Продолжай снимать под тот же трек: лирик-видео, живое исполнение, история песни, ответы на комментарии.</li>
+</ol>
 <h2>Когда подавать на питчинг</h2>
 <ul><li><b>VK Музыка.</b> Минимум за 7 дней до выхода, лучше за 14. Заявка подаётся через ВК Студию.</li>
 <li><b>Яндекс Музыка.</b> Через BandLink. Кнопка появляется через 2–4 дня после того, как дистрибьютор подтвердит релиз, поэтому отгрузи его хотя бы за две недели, а лучше за три-четыре.</li>
@@ -32,20 +35,20 @@ P=[('plan-reliza-treka.html','План релиза трека: что дела�
 ('idei-video-dlya-muzykanta.html','Идеи видео для музыканта: 12 форматов под трек','12 идей коротких видео для музыканта: POV, лирик-видео, эдит, живое исполнение, ответ на комментарий. Что снять, если ты один и с телефоном.','''
 <p class="lead">Проще всего начать с трёх форматов: лирик-видео, где строки появляются в такт, POV с фразой-ситуацией и живое исполнение на телефон. Для первых двух лицо показывать не обязательно. Возьми один отрывок на 10–15 секунд и сделай с ним все три, чтобы сравнить.</p>
 <h2>Можно без лица</h2>
-<ol><li><b>Лирик-видео.</b> Строки трека появляются в такт. Фон простой: улица, дорога, обложка.</li>
-<li><b>POV.</b> На экране ситуация, в которой включают такой трек: «POV: едешь домой после последнего разговора». Зритель должен узнать себя.</li>
-<li><b>Эдит.</b> 4–10 коротких кадров одной темы, которые меняются в бит.</li>
-<li><b>Текст как в учебнике.</b> Припев оформлен как стихотворение, которое задали выучить.</li>
-<li><b>Фото с подписью.</b> Несколько снимков и одна строка из трека.</li></ol>
+<ol class="fm"><li><div class="k" aria-hidden="true"><img src="img/ulica.webp" alt="" loading="lazy"></div><div><h3>Лирик-видео</h3><p>Строки трека появляются в такт. Фон простой: улица, дорога, обложка.</p></div></li>
+<li><div class="k" aria-hidden="true"><img src="img/ogni.webp" alt="" loading="lazy" style="object-position:50% 0;transform:scale(1.9);transform-origin:50% 0"><span>POV: едешь домой после последнего разговора</span></div><div><h3>POV</h3><p>На экране ситуация, в которой включают такой трек: «POV: едешь домой после последнего разговора». Зритель должен узнать себя.</p></div></li>
+<li><div class="k cut" aria-hidden="true"><img src="img/ulica.webp" alt="" loading="lazy"><img src="img/sneg.webp" alt="" loading="lazy"><img src="img/ogni.webp" alt="" loading="lazy"><img src="img/neon.webp" alt="" loading="lazy"></div><div><h3>Эдит</h3><p>4–10 коротких кадров одной темы, которые меняются в бит.</p></div></li>
+<li><div class="k pap" aria-hidden="true"><span>Выучи наизусть<br><br>Ночной рейс,<br>пустой вагон,<br>я еду туда,<br>где не спит<br>мой район</span></div><div><h3>Текст как в учебнике</h3><p>Припев оформлен как стихотворение, которое задали выучить.</p></div></li>
+<li><div class="k" aria-hidden="true"><img src="img/sneg.webp" alt="" loading="lazy"></div><div><h3>Фото с подписью</h3><p>Несколько снимков и одна строка из трека.</p></div></li></ol>
 <h2>С тобой в кадре</h2>
-<ol start="6"><li><b>Живое исполнение.</b> Телефон на штативе, самый цепкий отрывок, поёшь с первой секунды.</li>
-<li><b>Пою и фраза сверху.</b> Ты поёшь, а сверху написано, про кого или про что эта строка.</li>
-<li><b>Как появилась песня.</b> Одна история: где пришла строка и что тогда случилось.</li>
-<li><b>Демо и готовый трек.</b> Сначала голосовая заметка, потом то же место в готовом виде.</li></ol>
+<ol class="fm"><li><div class="k men" aria-hidden="true"><img src="img/menedzher.svg" alt="" loading="lazy"></div><div><h3>Живое исполнение</h3><p>Телефон на штативе, самый цепкий отрывок, поёшь с первой секунды.</p></div></li>
+<li><div class="k men" aria-hidden="true"><img src="img/menedzher.svg" alt="" loading="lazy"><span>Это про тех, кто не перезвонил</span></div><div><h3>Пою и фраза сверху</h3><p>Ты поёшь, а сверху написано, про кого или про что эта строка.</p></div></li>
+<li><div class="k" aria-hidden="true"><span>Эту строку я написал в пустом вагоне</span></div><div><h3>Как появилась песня</h3><p>Одна история: где пришла строка и что тогда случилось.</p></div></li>
+<li><div class="k" aria-hidden="true"><div><span>демо</span><div class="wv"><s style="height:8px"></s><s style="height:14px"></s><s style="height:9px"></s><s style="height:16px"></s><s style="height:7px"></s></div><span>трек</span><div class="wv"><s style="height:26px"></s><s style="height:42px"></s><s style="height:30px"></s><s style="height:44px"></s><s style="height:22px"></s></div></div></div><div><h3>Демо и готовый трек</h3><p>Сначала голосовая заметка, потом то же место в готовом виде.</p></div></li></ol>
 <h2>Вместе с людьми</h2>
-<ol start="10"><li><b>Ответ на комментарий.</b> Закрепи вопрос на экране и ответь видео.</li>
-<li><b>Реакция друга.</b> Человек слышит трек впервые. Не подсказывай ему, что говорить.</li>
-<li><b>Выбор за зрителем.</b> Покажи два варианта припева и спроси, какой оставить.</li></ol>
+<ol class="fm"><li><div class="k men" aria-hidden="true"><img src="img/menedzher.svg" alt="" loading="lazy"><i style="align-self:start;margin-top:12px;grid-area:1/1">Когда выйдет?</i></div><div><h3>Ответ на комментарий</h3><p>Закрепи вопрос на экране и ответь видео.</p></div></li>
+<li><div class="k" aria-hidden="true"><i>Подожди, это ты поёшь?</i></div><div><h3>Реакция друга</h3><p>Человек слышит трек впервые. Не подсказывай ему, что говорить.</p></div></li>
+<li><div class="k" aria-hidden="true"><div><u>Припев 1</u><u style="margin-top:8px">Припев 2</u></div></div><div><h3>Выбор за зрителем</h3><p>Покажи два варианта припева и спроси, какой оставить.</p></div></li></ol>
 <h2>Правила, которые подходят всем форматам</h2>
 <ul><li>Трек звучит с первой секунды. Без вступления и приветствия.</li>
 <li>В первые 2 секунды видно, о чём ролик.</li>
@@ -56,6 +59,8 @@ P=[('plan-reliza-treka.html','План релиза трека: что дела�
 <!--faq-->''',[('Что снимать музыканту, если не хочется показывать лицо?','Лирик-видео, POV с текстом, эдит под бит и фото с подписью. Для всех четырёх хватит телефона и простых кадров вокруг тебя.'),('Сколько видео в неделю нужно?','Столько, сколько выдержишь несколько месяцев подряд. Для начала хватит трёх в неделю. Перед релизом можно чаще.'),('Можно ли выкладывать одно видео на все площадки?','Да, если на нём нет водяного знака другой площадки. Подпись лучше написать под каждую отдельно.')],'В студии видео можно собрать лирик-видео, POV, эдит и другие форматы прямо в браузере: загрузить отрывок, выбрать вид и скачать ролик. А «Готовая неделя» предлагает сразу несколько видео под твой трек.'),
 ('kak-vybrat-otryvok-dlya-tiktok.html','Как выбрать отрывок трека для TikTok и Reels','Как выбрать отрывок трека для TikTok, Reels и VK Клипов: длина, начало, как сравнить варианты и понять по цифрам, какой цепляет.','''
 <p class="lead">Выбери 2–3 отрывка по 10–15 секунд, сними с ними одинаковые видео и сравни через сутки. Бери тот, который чаще досматривают, сохраняют и о котором спрашивают «что за трек?». Собственное чувство часто ошибается: автор слышал песню сотни раз, а зритель слышит впервые.</p>
+<figure class="shot" style="max-width:390px"><img src="img/otryvok.webp" width="700" height="776" alt="Выбор отрывка в студии ТММ: звуковая волна трека, жёлтая рамка на 15 секунд и кнопка «Послушать отрывок»"></figure>
+<p class="note">Так отрывок выбирают в студии ТММ: двигаешь жёлтую рамку и сразу слушаешь.</p>
 <h2>Какие отрывки взять на проверку</h2>
 <ul><li><b>Начало припева.</b> Обычно это самое понятное место.</li>
 <li><b>Самая сильная строка.</b> Та, которую хочется переслать или поставить в статус.</li>
@@ -71,15 +76,17 @@ P=[('plan-reliza-treka.html','План релиза трека: что дела�
 <li>Через сутки запиши просмотры, лайки и комментарии. Если площадка показывает досмотры и сохранения, запиши и их.</li>
 <li>Повтори тест с лучшим отрывком ещё раз. Один удачный ролик может быть случайностью.</li></ol>
 <h2>На что смотреть</h2>
-<div class="tw"><table><tr><th>Что видишь</th><th>Что это может значить</th></tr>
-<tr><td>Спрашивают название или дату выхода</td><td>Самый сильный знак: людям нужна сама песня. Продолжай с этим отрывком.</td></tr>
-<tr><td>Много просмотров, но о треке молчат</td><td>Возможно, сработала картинка, а не музыка. Проверь отрывок с другим видео.</td></tr>
-<tr><td>Мало просмотров, но их пересылают и сохраняют</td><td>Отрывок цепляет, а начало ролика слабое. Поменяй первые 2 секунды.</td></tr>
-<tr><td>Все варианты примерно одинаковые</td><td>Попробуй другое место песни или другой формат видео.</td></tr></table></div>
+<dl class="sg">
+<div><dt>Спрашивают название или дату выхода</dt><dd>Самый сильный знак: людям нужна сама песня. Продолжай с этим отрывком.</dd></div>
+<div><dt>Много просмотров, но о треке молчат</dt><dd>Возможно, сработала картинка, а не музыка. Проверь отрывок с другим видео.</dd></div>
+<div><dt>Мало просмотров, но их пересылают и сохраняют</dt><dd>Отрывок цепляет, а начало ролика слабое. Поменяй первые 2 секунды.</dd></div>
+<div><dt>Все варианты примерно одинаковые</dt><dd>Попробуй другое место песни или другой формат видео.</dd></div>
+</dl>
 <h2>Частые вопросы</h2>
 <!--faq-->''',[('Сколько секунд должен длиться отрывок?','Начни с 10–15 секунд. Этого хватает на одну мысль, и видео легко досмотреть до конца. Если история требует больше, попробуй до 30 секунд.'),('Можно ли показывать трек до релиза?','Да, обычно отрывки начинают показывать примерно за 3 недели до выхода. Весь трек раньше времени лучше не выкладывать.'),('Сколько просмотров считать хорошим результатом?','Сравнивай со своими прошлыми видео, а не с чужими. Если обычно у тебя 300 просмотров, то 900 уже хороший знак.')],'Для этого в приложении есть лаборатория хуков. Ты добавляешь отрывки, получаешь по одному тесту на день, вносишь просмотры и лайки, а она показывает, какой отрывок и какой формат цепляют сильнее.'),
 ('prodvizhenie-treka-bez-byudzheta.html','Как продвигать трек без бюджета','Как продвигать музыку без денег: короткие видео, питчинг, пресейв, работа с комментариями и чего не делать. План для артиста без лейбла.','''
 <p class="lead">Без денег у артиста есть четыре рабочих инструмента: регулярные короткие видео с одним отрывком, бесплатные заявки на питчинг, пресейв и живое общение с теми, кто уже откликнулся. Хит это не гарантирует, но у трека появляется шанс дойти до новых людей.</p>
+<!--say:Начни с одной недели. План на неё внизу страницы.-->
 <h2>1. Короткие видео</h2>
 <p>TikTok, Reels*, VK Клипы и YouTube Shorts могут показать ролик тем, кто на тебя не подписан. Возьми один отрывок и снимай с ним разные видео 3–5 раз в неделю. Что именно снимать, смотри в списке <a href="idei-video-dlya-muzykanta.html">идей видео для музыканта</a>.</p>
 <h2>2. Питчинг</h2>
@@ -96,43 +103,37 @@ P=[('plan-reliza-treka.html','План релиза трека: что дела�
 <li><b>«Гарантированные» плейлисты.</b> Место в редакционной подборке купить нельзя. Если его обещают за деньги, это повод насторожиться.</li>
 <li><b>Одинаковые сообщения незнакомым.</b> «Послушай мой трек» почти всегда читают как спам.</li></ul>
 <h2>План на первую неделю</h2>
-<ol><li>День 1: <a href="kak-vybrat-otryvok-dlya-tiktok.html">выбери 2–3 отрывка</a>.</li>
-<li>Дни 2–4: сними с каждым по одному одинаковому видео и выложи.</li>
-<li>День 5: сравни результаты и ответь на все комментарии.</li>
-<li>Дни 6–7: сделай ещё два видео с лучшим отрывком в другом формате.</li></ol>
+<ol class="wk"><li><b>День 1</b><span><a href="kak-vybrat-otryvok-dlya-tiktok.html">Выбери 2–3 отрывка</a>.</span></li>
+<li><b>Дни 2–4</b><span>Сними с каждым по одному одинаковому видео и выложи.</span></li>
+<li><b>День 5</b><span>Сравни результаты и ответь на все комментарии.</span></li>
+<li><b>Дни 6–7</b><span>Сделай ещё два видео с лучшим отрывком в другом формате.</span></li></ol>
 <h2>Частые вопросы</h2>
 <!--faq-->''',[('Можно ли продвинуть трек совсем без денег?','Можно найти первых слушателей: видео, питчинг и пресейв бесплатны. Платить придётся временем и регулярностью, а результат никто не гарантирует.'),('Когда стоит платить за рекламу?','Когда уже есть видео, которое хорошо сработало само. Реклама усиливает то, что цепляет, и редко спасает то, что не цепляет.'),('Нужен ли музыкальный менеджер начинающему артисту?','Обычно ещё нет. На старте менеджер помог бы с планом и дисциплиной, а это можно вести самому, в таблице или в приложении.')],'Приложение берёт на себя работу, которую на старте делал бы менеджер: составляет план, каждый день говорит, что сделать, помогает собрать видео и напоминает в Telegram.')]
-def nav(cur):return '<nav class="top"><a href="./">← Приложение</a><a href="o-prilozhenii.html">О приложении</a>'+''.join('<a href="%s"%s>%s</a>'%(f,' class="on"' if f==cur else '',n) for f,n in NAV)+'</nav>'
-NAV=[('plan-reliza-treka.html','План релиза'),('idei-video-dlya-muzykanta.html','Идеи видео'),('kak-vybrat-otryvok-dlya-tiktok.html','Выбор отрывка'),('prodvizhenie-treka-bez-byudzheta.html','Без бюджета')]
 plain=lambda t:html.unescape(re.sub('<[^>]+>','',t))
+HEAD='''<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0b10">
+<title>%(t)s</title>
+<meta name="description" content="%(d)s">
+<link rel="canonical" href="%(u)s">
+<meta property="og:type" content="%(k)s"><meta property="og:site_name" content="ТММ — Твой музыкальный менеджер"><meta property="og:title" content="%(t)s"><meta property="og:description" content="%(d)s"><meta property="og:url" content="%(u)s"><meta property="og:image" content="https://tvoymuzmanager.ru/og.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="stranicy.css?v=1">
+<script type="application/ld+json">%(ld)s</script></head><body>
+<header class="w%(w)s top"><a class="logo" href="o-prilozhenii.html"><img src="icon-192.png" width="192" height="192" alt="">ТММ</a><a class="open" href="./">Открыть приложение</a></header>
+'''
+qa=lambda q:'\n'.join('<details><summary><h3>%s</h3></summary><p>%s</p></details>'%x for x in q)
+nxt=lambda f:'<ul class="next">'+''.join('<li><a href="%s">%s</a></li>'%(x[0],x[1]) for x in P if x[0]!=f)+'</ul>'
 def faqld(q):return {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":a,"acceptedAnswer":{"@type":"Answer","text":plain(b)}} for a,b in q]}
 for f,t,d,b,q,c in P:
     ld={"@context":"https://schema.org","@graph":[{"@type":"Article","headline":t,"description":d,"inLanguage":"ru","datePublished":DAY,"dateModified":DAY,"mainEntityOfPage":U+f,"image":U+"og.jpg?v=2","author":{"@type":"Organization","name":"Твой музыкальный менеджер","url":U},"publisher":{"@type":"Organization","name":"Твой музыкальный менеджер","url":U}},faqld(q)]}
-    b=b.replace('<!--faq-->','\n'.join('<h3>%s</h3>\n<p>%s</p>'%x for x in q))
-    more='<h2>Читай дальше</h2>\n<ul>'+''.join('<li><a href="%s">%s</a></li>'%(x[0],x[1]) for x in P if x[0]!=f)+'</ul>'
-    s='''<!doctype html>
-<html lang="ru"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0a0b10">
-<title>%s — ТММ</title>
-<meta name="description" content="%s">
-<link rel="canonical" href="%s">
-<meta property="og:type" content="article"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%sog.jpg?v=2"><meta property="og:locale" content="ru_RU">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<script type="application/ld+json">%s</script>
-%s</head><body><div class="w">
-%s
-<h1>%s</h1>
-<p class="sub">ТММ · обновлено %s</p>
-%s
-%s
-%s
-%s
-%s
-</div></body></html>
-'''%(t,d,U+f,t,d,U+f,U,json.dumps(ld,ensure_ascii=False),style.replace('</style>','h3{font-size:16px;line-height:1.35;margin:18px 0 4px;font-weight:700}\nnav.top a,ul a,ol a{overflow-wrap:anywhere}\n</style>'),nav(f),t,DAYT,b.strip(),CTA%c,more,META if 'Reels' in t+b else '',foot)
+    b=re.sub('<!--say:(.*?)-->',lambda m:say(m[1]),b.replace('<!--faq-->',qa(q)))
+    s=HEAD%dict(t=t,d=d,u=U+f,k='article',w='',ld=json.dumps(ld,ensure_ascii=False))+'<main class="w">\n<h1>%s</h1>\n<p class="sub">Обновлено %s</p>\n%s\n%s\n<h2>Читай дальше</h2>\n%s\n</main>\n<div class="w">%s</div>\n</body></html>\n'%(t,DAYT,b.strip(),CTA%c,nxt(f),foot%(META if 'Reels' in t+b else ''))
     open(os.path.join(R,f),'w',encoding='utf-8').write(s)
+exec(open(os.path.join(R,'tools','page_about.py'),encoding='utf-8').read())
 L=[('','1.0',DAY),('o-prilozhenii.html','0.9',DAY)]+[(x[0],'0.8',DAY) for x in P]+[('tarify.html','0.7','2026-12-23'),('oferta.html','0.3','2026-12-23'),('privacy.html','0.3','2026-12-24'),('soglasie.html','0.3','2026-10-23')]
 open(os.path.join(R,'sitemap.xml'),'w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('  <url><loc>%s%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n'%(U,a,m,p) for a,p,m in L)+'</urlset>\n')
-print('страниц:',len(P))
+print('страниц:',len(P)+1)

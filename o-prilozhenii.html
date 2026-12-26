@@ -1,110 +1,51 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0b10">
 <meta name="yandex-verification" content="dd6ca4f633511999">
 <meta name="google-site-verification" content="S24aPsb23Dqu9aSX_y_4lkWc5HjtEv0zkG6eLAQuId4">
-<title>ТММ — приложение для артистов: план релиза, видео и продвижение трека</title>
+<title>ТММ — приложение для артистов: план релиза и видео под трек</title>
 <meta name="description" content="ТММ — личный менеджер для артиста: план релиза, задачи на каждый день, студия видео и проверка, какой отрывок трека цепляет. Идёт бета — оставь заявку.">
 <link rel="canonical" href="https://tvoymuzmanager.ru/o-prilozhenii.html">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Что такое ТММ?", "acceptedAnswer": {"@type": "Answer", "text": "ТММ, «Твой музыкальный менеджер», — веб-приложение для независимых артистов. Оно составляет план релиза, каждый день даёт понятные задачи и помогает делать видео под трек."}}, {"@type": "Question", "name": "Это живой менеджер или приложение?", "acceptedAnswer": {"@type": "Answer", "text": "Приложение. Оно берёт на себя план, напоминания и подсказки. Договариваться о концертах и подписывать контракты оно не умеет."}}, {"@type": "Question", "name": "Нужно ли устанавливать его из App Store или Google Play?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. ТММ открывается в браузере, а на телефоне его можно добавить на экран «Домой»."}}, {"@type": "Question", "name": "Подойдёт ли, если я ещё ничего не выпускал?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Можно начать с первого релиза или сначала проверить отрывки демо в лаборатории хуков."}}, {"@type": "Question", "name": "Гарантирует ли ТММ, что трек станет популярным?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, и никто не может это гарантировать. Приложение помогает регулярно делать нужные шаги и замечать, что сработало."}}]}</script>
-<style>
-:root{--bg:#0a0b10;--card:#161729;--line:#2a2c47;--ink:#f4f4fb;--mut:#a3a7cc;--y:#f5c842;--p:#9b6bff;color-scheme:dark}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.w{max-width:760px;margin:0 auto;padding:20px 16px 56px}
-nav.top{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-bottom:24px}
-nav.top a{color:var(--mut);text-decoration:none}
-nav.top a:hover,nav.top a.on{color:var(--y)}
-h1{font-size:clamp(24px,6vw,32px);line-height:1.2;margin:0 0 6px;font-weight:800}
-h2{font-size:19px;line-height:1.3;margin:30px 0 8px;font-weight:700}
-p,li{margin:0 0 10px}
-ul{padding-left:20px;margin:0 0 12px}
-a{color:var(--y)}
-.sub{color:var(--mut);font-size:14px;margin:0 0 20px}
-.lead{font-size:17px;color:var(--ink)}
-table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:15px}
-th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
-th{background:var(--card);font-weight:700}
-.tw{overflow-x:auto}
-.cards{display:grid;gap:12px;margin:12px 0 18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.card b{display:block;font-size:15px;color:var(--mut);font-weight:600;margin-bottom:2px}
-.card .pr{font-size:26px;font-weight:800;color:var(--y);line-height:1.2}
-.card p{margin:6px 0 0;color:var(--mut);font-size:14px}
-.btn{display:inline-block;background:var(--y);color:#17161d;font-weight:700;padding:12px 20px;border-radius:12px;text-decoration:none;margin:6px 0}
-footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
-footer a{color:var(--mut)}
-@media(min-width:620px){.cards{grid-template-columns:repeat(3,1fr)}}
-h3{font-size:16px;line-height:1.35;margin:18px 0 4px;font-weight:700}
-</style></head><body><div class="w">
-<nav class="top"><a href="./">← Приложение</a><a href="o-prilozhenii.html" class="on">О приложении</a><a href="tarify.html">Тарифы и контакты</a><a href="oferta.html">Оферта</a><a href="privacy.html">Политика конфиденциальности</a><a href="soglasie.html">Согласие на обработку данных</a></nav>
-
-<h1>Твой музыкальный менеджер — личный менеджер для артиста</h1>
-<p class="sub">План релиза, контент-план и задачи на каждый день — в одном приложении</p>
-<p class="lead">ТММ помогает независимому артисту выпускать музыку регулярно и не бросать продвижение на полпути. Ты добавляешь релиз — приложение строит план: что снять, что выложить и что сделать до выхода трека, в день релиза и после. Каждый день ты видишь только свои задачи на сегодня.</p>
+<meta property="og:type" content="website"><meta property="og:site_name" content="ТММ — Твой музыкальный менеджер"><meta property="og:title" content="ТММ — приложение для артистов: план релиза и видео под трек"><meta property="og:description" content="ТММ — личный менеджер для артиста: план релиза, задачи на каждый день, студия видео и проверка, какой отрывок трека цепляет. Идёт бета — оставь заявку."><meta property="og:url" content="https://tvoymuzmanager.ru/o-prilozhenii.html"><meta property="og:image" content="https://tvoymuzmanager.ru/og.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="stranicy.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Что такое ТММ?", "acceptedAnswer": {"@type": "Answer", "text": "ТММ, «Твой музыкальный менеджер», — веб-приложение для независимых артистов. Оно составляет план релиза, каждый день даёт понятные задачи и помогает делать видео под трек."}}, {"@type": "Question", "name": "Это живой менеджер или приложение?", "acceptedAnswer": {"@type": "Answer", "text": "Приложение. Оно берёт на себя план, напоминания и подсказки. Договариваться о концертах и подписывать контракты оно не умеет."}}, {"@type": "Question", "name": "Нужно ли устанавливать его из App Store или Google Play?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. ТММ открывается в браузере на телефоне и компьютере. На телефоне его можно добавить на экран «Домой», и он будет открываться как обычное приложение."}}, {"@type": "Question", "name": "Подойдёт ли, если я ещё ничего не выпускал?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Можно начать с первого релиза или сначала проверить отрывки демо в лаборатории хуков."}}, {"@type": "Question", "name": "Гарантирует ли ТММ, что трек станет популярным?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, и никто не может это гарантировать. Приложение помогает регулярно делать нужные шаги и замечать, что сработало."}}]}</script></head><body>
+<header class="w wide top"><a class="logo" href="o-prilozhenii.html"><img src="icon-192.png" width="192" height="192" alt="">ТММ</a><a class="open" href="./">Открыть приложение</a></header>
+<main class="w wide">
+<section class="hero"><div>
+<h1>ТММ — менеджер в телефоне для артиста без лейбла</h1>
+<p class="lead">Вносишь дату релиза и получаешь план: что снять, куда подать трек и что выложить. Каждый день видишь только то, что нужно сделать сегодня.</p>
 <p><a class="btn" href="./">Оставить заявку в бету через Telegram</a></p>
 <p class="sub">Сейчас идёт закрытый бета-тест. Нажми кнопку, затем «Войти через Telegram» и «Старт» в боте — заявка уйдёт сама. Как только тебя пустят, бот напишет, а приложение откроется. Уже есть приглашение? Открой его ссылку. Пока идёт бета, всё бесплатно, а после запуска участники беты получают цену основателя — 290 ₽ в месяц навсегда.</p>
-
-<h2>Что умеет ТММ</h2>
+</div><div><figure class="shot" style="max-width:390px"><img src="img/segodnya.webp" width="780" height="915" alt="Главный экран ТММ: менеджер в наушниках, задача дня и ещё одно дело на сегодня"></figure><p class="note">Экраны настоящие, артист и цифры для примера.</p></div></section>
+<section class="row"><div><h2>Видео собираются прямо в приложении</h2><p>Загружаешь отрывок, вписываешь строки, выбираешь вид. Студия сама ставит слова в такт. Скачиваешь ролик и выкладываешь.</p><p class="sub">Есть лирик-видео, POV, эдит, текст как в учебнике и другие форматы.</p></div><figure class="shot"><img src="img/studiya.webp" width="780" height="1400" alt="Студия видео ТММ: ролик с ночной улицей, вкладки «Вид», «Фон», «Шрифт» и готовые сцены" loading="lazy"></figure></section>
+<section class="row alt"><div><h2>Три ролика на неделю уже придуманы</h2><p>«Готовая неделя» берёт твой трек и предлагает три видео с разным настроением и подписями. Не нравится вид, меняешь одной кнопкой.</p></div><figure class="shot"><img src="img/nedelya.webp" width="700" height="598" alt="Карточка «Готовая неделя» с тремя роликами под один трек" loading="lazy"></figure></section>
+<section class="row"><div><h2>Видно, какой отрывок цепляет</h2><p>Выкладываешь короткие тесты с разными отрывками. Через сутки бот спрашивает просмотры, а лаборатория хуков сравнивает отрывки и форматы.</p><p class="sub">Так проще решить, какой трек готовить к релизу.</p></div><figure class="shot"><img src="img/laboratoriya.webp" width="700" height="811" alt="Лаборатория хуков: поля для просмотров и лайков и выбор площадки" loading="lazy"></figure></section>
+</main><div class="w">
+<h2>Что ещё внутри</h2>
 <ul>
-<li><b>План релиза.</b> Предрелизная, релизная и пострелизная недели: тизеры, сниппеты, пресейв, питчинг, релизный пост и видео после выхода — с пошаговыми инструкциями и объяснением, зачем каждая задача.</li>
-<li><b>Студия видео.</b> Лирик-видео, POV, эдит, видео как в учебнике и другие форматы. Загружаешь отрывок, выбираешь вид и скачиваешь готовый ролик, без монтажных программ.</li>
-<li><b>Лаборатория хуков.</b> Помогает понять, какой отрывок трека цепляет. Ты выкладываешь короткие тесты, вносишь просмотры и лайки, а приложение сравнивает отрывки и форматы.</li>
-<li><b>Готовая неделя.</b> Приложение предлагает сразу несколько видео под твой трек, остаётся собрать их и выложить.</li>
-<li><b>Напоминания в Telegram.</b> Бот пишет, что сделать сегодня, и спрашивает просмотры.</li>
-<li><b>Контент-план под твои площадки.</b> TikTok, Instagram, VK, YouTube Shorts, Telegram — форматы и названия родные для каждой площадки. Без платных блогеров, дизайнеров и закупа рекламы: план рассчитан на артиста без команды и бюджета.</li>
-<li><b>Стратегия артиста.</b> Короткий бриф и тест на архетипы — из них собирается твоё позиционирование и рубрики контента: трек, процесс, личность, слушатели.</li>
-<li><b>Релизная сетка на год.</b> Планируй релизы вперёд. Идеальный темп для начинающего артиста — релиз раз в месяц, приложение подскажет, если пауза затягивается.</li>
-<li><b>Задачи на сегодня и календарь.</b> Пост или видео засчитывается по ссылке на публикацию — так видно, что сделано на самом деле.</li>
-<li><b>Опыт, уровни и достижения.</b> Дисциплина превращается в игру: опыт за выполненные задачи, серии дней, награды.</li>
-<li><b>Данные на всех устройствах.</b> Вход через Telegram, всё сохраняется на сервере — открывай с телефона и с компьютера.</li>
-<li><b>Скоро:</b> вход через почту, Яндекс ID и VK ID.</li>
+<li><b>План релиза</b> до и после выхода: отгрузка, питчинг, пресейв, видео. К каждой задаче есть пошаговая инструкция.</li>
+<li><b>Стратегия артиста.</b> Короткие вопросы помогают понять, о чём рассказывать и чем ты отличаешься.</li>
+<li><b>Релизная сетка</b> на год вперёд.</li>
+<li><b>Напоминания в Telegram.</b> Бот пишет, что сделать сегодня.</li>
+<li><b>Один аккаунт</b> на телефоне и компьютере. Вход через Telegram.</li>
 </ul>
-
 <h2>Для кого</h2>
-<p>Для начинающих и независимых артистов, у которых нет менеджера, лейбла с продвижением и денег на рекламу: вокалистов, рэперов, битмейкеров, инструменталистов, электронных музыкантов. Если ты пишешь музыку, но не понимаешь, что делать с релизом после загрузки на дистрибуцию, — ТММ для тебя.</p>
-
-<h2>Как это работает</h2>
-<ol>
-<li>Заходишь через Telegram и создаёшь артиста: жанр, площадки, где ты сейчас.</li>
-<li>Проходишь короткий бриф и тест на архетипы — получаешь стратегию.</li>
-<li>Добавляешь релиз с датой выхода — приложение строит контент-план.</li>
-<li>Каждый день выполняешь задачи, прикладываешь ссылки на публикации и получаешь опыт.</li>
-</ol>
-<p>Важно: регулярный контент — это дисциплина, а не гарантия успеха. Приложение помогает делать нужные шаги вовремя, а хит пишешь ты.</p>
-
-<h2>Где работает</h2>
-<p>В браузере на телефоне и компьютере. На iPhone и Android приложение можно добавить на экран «Домой» — оно откроется как обычное приложение.</p>
-
+<p>Для вокалистов, рэперов, битмейкеров и музыкантов, которые всё делают сами. План рассчитан на артиста без команды и рекламного бюджета: хватит телефона.</p>
+<div class="say"><img src="img/menedzher.svg" width="212" height="266" alt=""><p>Хит пишешь ты. Моя работа в том, чтобы его не забыли показать людям.</p></div>
 <h2>Частые вопросы</h2>
-<h3>Что такое ТММ?</h3>
-<p>ТММ, «Твой музыкальный менеджер», — веб-приложение для независимых артистов. Оно составляет план релиза, каждый день даёт понятные задачи и помогает делать видео под трек.</p>
-<h3>Это живой менеджер или приложение?</h3>
-<p>Приложение. Оно берёт на себя план, напоминания и подсказки. Договариваться о концертах и подписывать контракты оно не умеет.</p>
-<h3>Нужно ли устанавливать его из App Store или Google Play?</h3>
-<p>Нет. ТММ открывается в браузере, а на телефоне его можно добавить на экран «Домой».</p>
-<h3>Подойдёт ли, если я ещё ничего не выпускал?</h3>
-<p>Да. Можно начать с первого релиза или сначала проверить отрывки демо в лаборатории хуков.</p>
-<h3>Гарантирует ли ТММ, что трек станет популярным?</h3>
-<p>Нет, и никто не может это гарантировать. Приложение помогает регулярно делать нужные шаги и замечать, что сработало.</p>
-
+<details><summary><h3>Что такое ТММ?</h3></summary><p>ТММ, «Твой музыкальный менеджер», — веб-приложение для независимых артистов. Оно составляет план релиза, каждый день даёт понятные задачи и помогает делать видео под трек.</p></details>
+<details><summary><h3>Это живой менеджер или приложение?</h3></summary><p>Приложение. Оно берёт на себя план, напоминания и подсказки. Договариваться о концертах и подписывать контракты оно не умеет.</p></details>
+<details><summary><h3>Нужно ли устанавливать его из App Store или Google Play?</h3></summary><p>Нет. ТММ открывается в браузере на телефоне и компьютере. На телефоне его можно добавить на экран «Домой», и он будет открываться как обычное приложение.</p></details>
+<details><summary><h3>Подойдёт ли, если я ещё ничего не выпускал?</h3></summary><p>Да. Можно начать с первого релиза или сначала проверить отрывки демо в лаборатории хуков.</p></details>
+<details><summary><h3>Гарантирует ли ТММ, что трек станет популярным?</h3></summary><p>Нет, и никто не может это гарантировать. Приложение помогает регулярно делать нужные шаги и замечать, что сработало.</p></details>
 <h2>Сколько стоит</h2>
-<p>Во время бета-теста — бесплатно. После запуска: подписка 490 ₽ в месяц или 3 990 ₽ в год, релиз-пасс 790 ₽, пробный период 7 дней. <b>Участники беты получают цену основателя навсегда: 290 ₽ в месяц или 2 390 ₽ в год.</b> Подробнее — на странице <a href="tarify.html">тарифов</a>.</p>
-
+<p>Во время бета-теста — бесплатно. После запуска: подписка 490 ₽ в месяц или 3 990 ₽ в год, релиз-пасс 790 ₽, пробный период 7 дней. <b>Участники беты получают цену основателя навсегда: 290 ₽ в месяц или 2 390 ₽ в год.</b> Подробнее — на странице <a href="tarify.html">тарифов</a>.</p>
 <p><a class="btn" href="./">Оставить заявку в бету через Telegram</a></p>
-
 <h2>Полезное артисту</h2>
-<ul>
-<li><a href="plan-reliza-treka.html">План релиза трека: что делать по неделям</a></li>
-<li><a href="idei-video-dlya-muzykanta.html">Идеи видео для музыканта: 12 форматов под трек</a></li>
-<li><a href="kak-vybrat-otryvok-dlya-tiktok.html">Как выбрать отрывок трека для TikTok и Reels</a></li>
-<li><a href="prodvizhenie-treka-bez-byudzheta.html">Как продвигать трек без бюджета</a></li>
-</ul>
-<p class="sub">Instagram принадлежит Meta, её деятельность признана экстремистской и запрещена в России.</p>
-
-<footer>Самозанятый Чалов Степан Андреевич, ИНН 616516662178 · <a href="mailto:tvoymuzmanager@gmail.com">tvoymuzmanager@gmail.com</a> · Telegram <a href="https://t.me/tvoymuzmanager_bot">@tvoymuzmanager_bot</a><br>© Твой музыкальный менеджер · tvoymuzmanager.ru</footer>
-</div></body></html>
+<ul class="next"><li><a href="plan-reliza-treka.html">План релиза трека: что делать по неделям</a></li><li><a href="idei-video-dlya-muzykanta.html">Идеи видео для музыканта: 12 форматов под трек</a></li><li><a href="kak-vybrat-otryvok-dlya-tiktok.html">Как выбрать отрывок трека для TikTok и Reels</a></li><li><a href="prodvizhenie-treka-bez-byudzheta.html">Как продвигать трек без бюджета</a></li></ul>
+<footer><nav aria-label="Документы"><a href="o-prilozhenii.html">О приложении</a><a href="tarify.html">Тарифы и контакты</a><a href="oferta.html">Оферта</a><a href="privacy.html">Политика конфиденциальности</a><a href="soglasie.html">Согласие на обработку данных</a></nav>Instagram принадлежит Meta, её деятельность признана экстремистской и запрещена в России.<br>Самозанятый Чалов Степан Андреевич, ИНН 616516662178 · <a href="mailto:tvoymuzmanager@gmail.com">tvoymuzmanager@gmail.com</a> · Telegram <a href="https://t.me/tvoymuzmanager_bot">@tvoymuzmanager_bot</a><br>© Твой музыкальный менеджер · tvoymuzmanager.ru</footer></div>
+</body></html>
