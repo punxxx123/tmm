@@ -32,7 +32,7 @@
 <meta name="twitter:description" content="Личный менеджер для артиста: план релиза, контент-план и задачи на каждый день. Помогает выпускать музыку регулярно и расти.">
 <meta name="twitter:image" content="https://tvoymuzmanager.ru/og.jpg?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Твой музыкальный менеджер","alternateName":"ТММ","url":"https://tvoymuzmanager.ru/","applicationCategory":"BusinessApplication","operatingSystem":"Web, iOS, Android","inLanguage":"ru","description":"Личный менеджер для артиста: план релиза, контент-план и задачи на каждый день. Помогает выпускать музыку регулярно и расти.","offers":{"@type":"Offer","price":"0","priceCurrency":"RUB","description":"Бесплатно во время бета-теста"}}</script>
-<meta name="claude:search" content="Приложение ТММ для независимых артистов: контент-план релиза по дням, задачи, релизная сетка и статистика публикаций. Тёмное мобильное веб-приложение с маскотом-помощником.">
+<meta name="claude:search" content="Приложение ТММ для артистов без менеджера: контент-план релиза по дням, задачи, релизная сетка и статистика публикаций. Тёмное мобильное веб-приложение с маскотом-помощником.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#0a0b10;--bg2:#100b20;--card:#161729;--card2:#1d1f36;--line:#2a2c47;--ink:#f4f4fb;--mut:#8b8fb5;--y:#f5c842;--p:#9b6bff;--o:#ff9a2e;--g:#4ade80;--bad:#ff6b81;color-scheme:dark;box-sizing:border-box}
@@ -622,7 +622,7 @@ const KPH=[['v','Вертикальный портрет'],['h','Горизон�
 const kitOld=p=>!p.kit||!p.kit.upd||(new Date(today())-new Date(p.kit.upd))/864e5>90;
 const kitRel=p=>{const rs=(p.releases||[]).filter(r=>r.date).sort((a,b)=>a.date<b.date?-1:1),up=rs.filter(r=>r.date>=today());return up[0]||rs[rs.length-1]||null};
 function kitDraft(p,k){const d=p.brief||{},A=((p.pos&&p.pos.arch)||[]).map(x=>A12[x]).filter(Boolean),lc=t=>t?t[0].toLowerCase()+t.slice(1):'',dot=t=>t?(/[.!?…]$/.test(t.trim())?t.trim():t.trim()+'.'):'',g=p.genre?' в жанре '+p.genre:'',idea=(p.pos&&p.pos.idea)||d.idea||'',emo=(d.emo||[]).join(', '),n=(p.releases||[]).filter(r=>r.date&&r.date<=today()).length,r=kitRel(p);
- const s1=`${p.name} — независимый артист${g}${d.city?' ('+d.city.trim()+')':''}.`,s2=idea?' '+dot('Музыка — '+lc(idea)):'',s3=emo?` Слушатели находят в треках ${emo}.`:'';
+ const s1=`${p.name} — артист${g}${d.city?' ('+d.city.trim()+')':''}.`,s2=idea?' '+dot('Музыка — '+lc(idea)):'',s3=emo?` Слушатели находят в треках ${emo}.`:'';
  if(k==='bio')return s1+s2+s3;
  if(k==='lng'){let t=s1+s2+s3;if(A.length)t+=` В образе — ${A.map(a=>lc(a.d.replace(/\.$/,''))).join('; ')}.`;if(d.insp)t+=' '+dot('Вдохновляется: '+d.insp);if(d.hob)t+=' '+dot('Кроме музыки: '+d.hob);if(n)t+=` На счету ${n} ${n%10===1&&n%100!==11?'релиз':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'релиза':'релизов'}.`;if(r)t+=` ${r.date>=today()?'Ближайший':'Последний'} релиз — ${(r.type||'сингл').toLowerCase()} «${r.name}» (${nice(r.date)}).`;return t}
  if(k==='pr'){if(!r)return `${p.name} готовит новый релиз.\n\n[О чём трек: история создания, главная строчка, настроение — 2–3 предложения]\n\n${s1+s2}\n\nСлушать: [ссылка]\nКонтакты: [почта или Telegram]`;return `${p.name} представляет ${(r.type||'сингл').toLowerCase()} «${r.name}». Релиз ${r.date>=today()?'выходит':'вышел'} ${nice(r.date)} на всех площадках.\n\n[О чём трек: история создания, главная строчка, настроение — 2–3 предложения]\n\n${s1+s2+s3}\n\nСлушать: [ссылка на трек или пресейв]\nКонтакты: [почта или Telegram]`}return ''}
@@ -4025,7 +4025,7 @@ function vkSearchTT(g,t,D,o){const W=1080,r=vkRel(),p=P(),im=vkCov();g.save();g.
 /*TMM-W349*/
 /*TMM-W351*/
 // номер сборки видеоредактора на экране — чтобы было видно, что телефон уже на новой версии
-const VKVER='475';
+const VKVER='476';
 {const _v351=vkV;vkV=function(){let h=_v351.apply(this,arguments);try{h=h.replace(/(сниппет|лирик-видео)<\/p>/,'$1 · <span>версия '+VKVER+'</span></p>')}catch(e){}return h}}
 
 /*TMM-W352*/
@@ -8480,6 +8480,20 @@ try{const st=document.createElement('style');st.textContent=`
 /*TMM-W475 — чужая «резервная копия» не может выполнить код: в восстановленных данных кавычки и знаки разметки заменяются на обычные печатные, адреса принимаются только http(s)*/
 function cl475(o,n){n=n||0;if(typeof o==='string')return/^data:image\/[a-z+.-]+;base64,[A-Za-z0-9+\/=]*$/i.test(o)?o:o.replace(/^[\s\u0000-\u001f]*(?:java|vb)script\s*:/i,'').replace(/^\s*data:.*$/is,'').replace(/</g,'‹').replace(/>/g,'›').replace(/"/g,'”').replace(/['`]/g,'’').replace(/\\/g,'/').replace(/&(?=#|(?:lt|gt|quot|apos|amp|lpar|rpar|grave|bsol|colon|tab|newline)\b)/gi,'＆');
  if(!o||typeof o!=='object')return o;if(n>60)return null;if(Array.isArray(o))return o.map(x=>cl475(x,n+1));const r={};for(const k of Object.keys(o)){if(k==='__proto__')continue;r[cl475(k,n+1)]=cl475(o[k],n+1)}return r}
+/*TMM-W476: озвучка называет саму задачу, Esc закрывает подтверждение, отрывок двигается стрелками, ровные заголовки*/
+function lb476(){const q=e=>(e?e.textContent:'').replace(/\s+/g,' ').trim().slice(0,90);
+ document.querySelectorAll('#app .ck').forEach(e=>{const c=e.closest('.tc,.t'),t=c&&q(c.querySelector('.ti'));if(t)e.setAttribute('aria-label',(e.textContent.trim()||c.classList.contains('done')?'Выполнено: ':'Выполнить: ')+t)});
+ document.querySelectorAll('#app .ti2[data-k424]').forEach(e=>{const c=e.closest('.tc'),t=c&&q(c.querySelector('.ti'));if(t)e.setAttribute('aria-label','Открыть задачу: '+t)})}
+function wv476(){const e=document.getElementById('vkwave');if(!e||!VK||!VK.buf)return;const D=Math.min(VK.D||15,VK.buf.duration),mx=Math.max(0,VK.buf.duration-D),o=VK.off||0;
+ e.tabIndex=0;e.setAttribute('role','slider');e.setAttribute('aria-label','Начало отрывка');e.setAttribute('aria-valuemin','0');e.setAttribute('aria-valuemax',mx.toFixed(1));e.setAttribute('aria-valuenow',o.toFixed(1));e.setAttribute('aria-valuetext','Отрывок '+vkMM(o)+'–'+vkMM(o+D));
+ if(e.k476)return;e.k476=1;e.addEventListener('pointerup',()=>setTimeout(wv476,0));
+ e.addEventListener('keydown',v=>{const s={ArrowLeft:-.5,ArrowDown:-.5,ArrowRight:.5,ArrowUp:.5,PageDown:-5,PageUp:5}[v.key];if(s===undefined&&v.key!=='Home'&&v.key!=='End'||!VK||!VK.buf)return;v.preventDefault();
+  const m=Math.max(0,VK.buf.duration-Math.min(VK.D||15,VK.buf.duration)),n=v.key==='Home'?0:v.key==='End'?m:Math.max(0,Math.min(m,(VK.off||0)+s)),r=Math.round(n*10)/10;if(r===VK.off)return;VK.off=r;VK.times=null;vkWaveDraw();wv476();try{vkSaveSoon()}catch(x){}try{const b=document.getElementById('vksync');if(b)b.innerHTML=vkSyncH()}catch(x){}})}
+{const _r=render;render=function(){const o=_r.apply(this,arguments);try{lb476();wv476()}catch(e){}return o}}
+var FB476=null;
+{const _c=cfm;cfm=function(){const a=document.activeElement,o=_c.apply(this,arguments);try{if(!o&&a&&a!==document.body&&!a.closest('#cfmx'))FB476=a}catch(e){}return o}}
+try{document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const n=document.querySelector('#cfmx #cfn');if(!n)return;e.preventDefault();e.stopImmediatePropagation();n.click();const f=FB476;FB476=null;if(f&&f.isConnected)f.focus({preventScroll:true})},true);
+const s=document.createElement('style');s.textContent='h1,h2{text-wrap:balance}#vkwave:focus-visible{outline:2px solid var(--y);outline-offset:3px;border-radius:12px}';document.head.appendChild(s)}catch(e){}
 /*TMM-W416 — первый показ был до подключения обновлений ниже по файлу: рисуем ещё раз, когда готово всё*/
 try{render()}catch(e){}
-</script><!--QA309b--><script>/*TMM-SITE-UPD*/(function(){var V='475';function chk(){try{if(!navigator.onLine)return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V)return;try{if(localStorage.getItem('tmm_upd')===t)return}catch(e){}try{if((typeof mod!=='undefined'&&mod)||(typeof sb!=='undefined'&&sb))return}catch(e){}var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;try{localStorage.setItem('tmm_upd',t)}catch(e){}var go=function(){location.reload()};try{navigator.serviceWorker.getRegistration().then(function(g){return g&&g.update()}).then(go,go)}catch(e){go()}}).catch(function(){})}catch(e){}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',function(){setTimeout(chk,1500)})})();</script></body></html>
+</script><!--QA309b--><script>/*TMM-SITE-UPD*/(function(){var V='476';function chk(){try{if(!navigator.onLine)return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V)return;try{if(localStorage.getItem('tmm_upd')===t)return}catch(e){}try{if((typeof mod!=='undefined'&&mod)||(typeof sb!=='undefined'&&sb))return}catch(e){}var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;try{localStorage.setItem('tmm_upd',t)}catch(e){}var go=function(){location.reload()};try{navigator.serviceWorker.getRegistration().then(function(g){return g&&g.update()}).then(go,go)}catch(e){go()}}).catch(function(){})}catch(e){}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',function(){setTimeout(chk,1500)})})();</script></body></html>
