@@ -4027,7 +4027,7 @@ function vkSearchTT(g,t,D,o){const W=1080,r=vkRel(),p=P(),im=vkCov();g.save();g.
 /*TMM-W349*/
 /*TMM-W351*/
 // номер сборки видеоредактора на экране — чтобы было видно, что телефон уже на новой версии
-const VKVER='481';
+const VKVER='482';
 {const _v351=vkV;vkV=function(){let h=_v351.apply(this,arguments);try{h=h.replace(/(сниппет|лирик-видео)<\/p>/,'$1 · <span>версия '+VKVER+'</span></p>')}catch(e){}return h}}
 
 /*TMM-W352*/
@@ -5473,7 +5473,7 @@ try{const st=document.createElement('style');st.textContent='@media(max-width:35
 
 /*TMM-W403 — автоперенос невыполненных (владелец 23.12). Важное не двигаем: дедлайны, день релиза, свои и изменённые задачи, задачи с временем и привязанные к дате.*/
 function D403(t){return t.od0&&!t.ed?t.od0:t.date}
-const IMP403=/^(Отгрузка|Питчинг|Создай пресейв|Финальная проверка|Объяви дату|Сведение и мастер|Доделай трек|Напиши песню вокруг|Ролик к дате|Годовщина|Итоги года|Замри на дропе)|отсч[её]т/i;
+const IMP403=/^(Отгрузка|Питчинг|Создай пресейв|Финальная проверка|Объяви дату|Сведение и мастер|Доделай трек|Напиши песню вокруг|Спроси дистрибьютора|Ролик к дате|Годовщина|Итоги года|Замри на дропе)|отсч[её]т/i;
 const CH403=[/^Выбери (?:отрывок|кусок)/,/^Съёмочный день/,/^Монтаж/,/^Сниппет/];
 function mv403(p,x,t){if(!x||x.done||!vd(x.date)||x.date>=t||x.cu||x.ed||x.hd||x.fx||x.tm||x.vf==='labt'||x.ph==='rel'||IMP403.test(x.title||''))return false;const r=x.rid&&(p.releases||[]).find(q=>q.id===x.rid);if(r&&vd(r.date)&&(x.date===r.date||(r.date<=t&&x.ph!=='post')))return false;return true}
 /* последний допустимый день: до релиза, внутри своего окна и не позже следующего шага цепочки */
@@ -5894,7 +5894,7 @@ const PRC409=['Одно ограничение','До и после одного
 function key409(t){const T=String(t&&t.title||'');if(/^Рубрика: /.test(T))return 'r:'+T.slice(9).replace(/ после выхода$| · \d+$/,'');return t.vf?'v:'+t.vf:'t:'+T.replace(/^Эксперимент: /,'').replace(/ · \d+$| после выхода$/,'')}
 /* разовые форматы: шутка или приём работают один раз */
 const ONE409=['shy','fail','vote','strg','chords','bok','sndt','split','reveal','why','trans','spd','plist','guess','never','nost','frz','ride','lph','nmz','soft','skit','react','cover','ser','mood','day','slip','nch','ovm','back','busk','req','stems','lip','dance','live','pov','duet'];
-const CORE409=/^(Проверь и поправь|Отгрузка|Создай пресейв|Выбери (?:отрывок|кусок)|Питчинг редакторам|Съёмочный день|Монтаж|Финальная проверка|Анонс: скоро|Пресейв: последний|Релизная ночь|Релизный пост|Релизное видео|Проверь релиз|Комментарии: отвечай|Итоги через|Сведение и мастер|Доделай трек|Напиши песню вокруг|Мягкий запуск|Первые слушатели|Ролик к дате|Годовщина|Итоги года|Собери стратегию|Объяви дату)/;
+const CORE409=/^(Проверь и поправь|Отгрузка|Создай пресейв|Выбери (?:отрывок|кусок)|Питчинг редакторам|Съёмочный день|Монтаж|Финальная проверка|Анонс: скоро|Пресейв: последний|Релизная ночь|Релизный пост|Релизное видео|Проверь релиз|Комментарии: отвечай|Итоги через|Сведение и мастер|Доделай трек|Напиши песню вокруг|Спроси дистрибьютора|Мягкий запуск|Первые слушатели|Ролик к дате|Годовщина|Итоги года|Собери стратегию|Объяви дату)/;
 function arch409(p){const A=p&&p.pos&&Array.isArray(p.pos.arch)?p.pos.arch.filter(k=>SER409[k]).slice(0,2):[];return A}
 function ins409(p){return !!p&&/^(ins|el)$/.test(p.role||'')}
 /* своё для архетипа: его рубрики и серии */
@@ -8588,6 +8588,40 @@ WH480.ready='Один удачный ролик бывает случайнос�
 WH480.drop='Лучше узнать это по трём роликам, чем после целой песни, сведения и обложки.';
 {const _a=add443;add443=function(){const r=_a.apply(this,arguments);try{if(typeof mod==='string'&&mod.includes('id="labN"')&&!mod.includes('id="how481"')){mod=mod.replace('<h2 style="margin-top:0">Какой отрывок проверим?</h2>','<h2 style="margin-top:0">Что проверим?</h2>').replace('placeholder="Например: Ночной город, припев" aria-label="Название отрывка"','placeholder="Строчка или название" aria-label="Строчка или название отрывка"').replace('<button class="btn" onclick="labAdd()">','<p class="mut" id="how481" style="font-size:15px;line-height:1.45;margin:0 0 14px">'+HOW481+'</p><button class="btn" onclick="labAdd()">');render()}}catch(e){}return r}}
 {const _t=labTask;labTask=function(){const t=_t.apply(this,arguments);try{t.hint=t.hint.replace('Звук: этот отрывок, 10–15 секунд, самое цепкое место с первой секунды.','Звук: этот отрывок, 10–15 секунд, самое цепкое место с первой секунды. Песни ещё нет? Напой на телефон, можно под гитару или бит.')}catch(e){}return t}}
+/*TMM-W482 — быстрый выпуск из лаборатории (владелец 26–27.12: «делаем, иногда вообще насрать на питчинг»).
+  Две недели без питчинга: песня и сведение первыми, отгрузка после них, ролики держат интерес. Обычные 6 недель остаются по умолчанию.*/
+function qk482(f){return !!(f&&f.hk&&f.q482&&f.date&&dl482(f.date)<=21)}
+function dl482(d){return Math.round((new Date(d+'T12:00:00')-new Date(today()+'T12:00:00'))/864e5)}
+/* к какому дню отгрузить: песня готова — завтра, нет — на пятый день, но с запасом в неделю до релиза, если он есть */
+function sh482(D,rdy){const n=dl482(D);return add(today(),rdy?Math.min(1,Math.max(0,n-1)):Math.max(0,Math.min(5,Math.max(n-8,Math.min(3,n-1)))))}
+function qs482(on){syncF();if(!flow||flow===1)return;flow.q482=on?1:0;flow.date=on?add(today(),14):nFri(add(today(),42));flow.pitch=!on;const y=window.scrollY;render();window.scrollTo(0,y)}
+{const _n=relFormNew;relFormNew=function(p){let h=_n.apply(this,arguments);try{const f=flow;if(f&&f!==1&&f.hk){const on=qk482(f),st=hkPow384(p,f.lab)==='strong';
+ const tx=on?'Сначала песня и сведение, потом сразу отгрузка. Питчинга нет, в редакционные плейлисты заявку не подаём. Успеет ли трек к дате, решает дистрибьютор: первым делом спроси его о сроке.':'Около 3 недель на песню, сведение и мастер, ещё 3 на отгрузку, питчинг и пресейв. Успеваешь раньше, сдвинь дату.';
+ h=h.replace(/(🔥 Из лаборатории хуков<\/b>)<p[^>]*>[^<]*<\/p>/,(m,a)=>a+`<p class="mut" style="font-size:15px;line-height:1.45;margin:6px 0 12px">${st?'Интерес к отрывку растёт сейчас, и лучше успеть, пока он не остыл.':'Отрывок проверен на людях. Осталось написать вокруг него песню.'}</p><div id="q482"><button class="chip ${on?'':'on'}" aria-pressed="${!on}" onclick="qs482(0)">6 недель, с питчингом</button><button class="chip ${on?'on':''}" aria-pressed="${on}" onclick="qs482(1)">2 недели, без питчинга</button></div><p id="qt482" class="mut">${tx}</p>`);
+ const hid=id=>{h=h.replace(new RegExp('<label class="k471">(?=<input type="checkbox" id="'+id+'")'),'<label class="k471" style="display:none">')};hid('rht');if(on)hid('rp')}}catch(e){}return h}}
+{const _m=mkTasks;mkTasks=function(f){let out=_m.apply(this,arguments);try{const F=f&&f.hk?f:Q482;if(!f||!F||!Array.isArray(out)||!qk482(Object.assign({},F,{date:f.date})))return out;
+ const D=f.date,t0=today(),rdy=!(F.rd&&F.rd.trk===0),sh=sh482(D,rdy),n=dl482(D),it=lab381(P()).items.find(x=>x.id===F.lab),nm=it?' («'+it.name+'»)':'',
+  DROP=/^(Проверь и поправь контент-план|Выбери отрывок для сниппетов|Съёмочный день|Монтаж заготовок|Видеошот|Анонс: скоро|Пресейв: видео с призывом|Выбери название трека|Тизер|Отгрузка: проверь мастер|Первые слушатели|Рубрика|Доделай трек|Напиши песню вокруг)/;
+ const af=(d,k)=>{const x=add(D,-k);return x>d?x:d},mx=add(sh,-1)>t0?add(sh,-1):t0,pre=af(add(sh,1),6);
+ out=out.filter(t=>!(t&&t.date<D&&DROP.test(t.title||'')));
+ out.forEach(t=>{if(!t||t.date>=D)return;const T=t.title||'';
+  if(/^Отгрузка дистрибьютору/.test(T)){t.date=sh;t.hint='Цель: отдать релиз дистрибьютору '+nice(sh)+', чтобы он успел к '+nice(D)+'.\nЧто нужно: мастер, простая обложка 3000 на 3000 пикселей, название, авторы, текст.\nКак сделать: загрузи релиз в кабинет, поставь дату '+nice(D)+' и напиши в поддержку, что релиз срочный.\nМодерация и доставка занимают от пары дней до двух недель, у всех по-разному. Не успевают — сдвинь дату, а ролики продолжай.'}
+  else if(/^Сведение и мастер/.test(T))t.date=mx;
+  else if(/^Создай пресейв/.test(T))t.date=pre<D?pre:add(D,-1);
+  else if(/^Объяви дату/.test(T))t.date=af(pre,5)<D?af(pre,5):add(D,-1);
+  else if(t.vf==='hpush'&&typeof t.hint==='string'&&t.date<=pre)t.hint=t.hint.replace(/Подпись: «Выйдет [^»]*»\.?/,'Подпись: «Пишу из этого песню. Выпускать?»')});
+ if(rdy)out=out.filter(t=>!(t&&t.date<D&&/^Сведение и мастер/.test(t.title||'')));
+ const mk=(title,date,vf,hint)=>({id:uid(),rid:f.rid,title,date,type:'prep',ph:'prep',vf,pl:[],xp:40,done:false,hint});
+ out.push(mk('Спроси дистрибьютора о сроке',t0,'ask482','Цель: узнать, успеет ли трек выйти '+nice(D)+'.\nНапиши в поддержку: «Хочу выпустить сингл '+nice(D)+', отдам материалы '+nice(sh)+'. Успеете? Есть ли срочная отгрузка и сколько она стоит?»\nВ праздники отвечают и проверяют дольше.\nЕсли не успеют, сдвинь дату релиза сейчас. Дистрибьютора ещё нет — выбери того, кто назовёт срок письменно.'));
+ if(!rdy)out.push(mk('Напиши песню вокруг хука',add(sh,-3)>t0?add(sh,-3):t0,'fin383','Цель: за пару дней сделать короткую песню вокруг отрывка'+nm+'.\nКак сделать: отрывок — это припев. Добавь к нему один-два куплета о той же эмоции. Хватит полутора-двух минут.\nСам отрывок не меняй: темп, тональность и подача как в ролике, который зацепил.\nЗапиши голос сразу начисто: сведение '+nice(mx)+', отгрузка '+nice(sh)+'.'));
+ }catch(e){}return out}}
+var Q482=null;
+{const _r=mkRel;mkRel=function(){const f=flow&&flow!==1?flow:null,q=qk482(f),n0=(P().releases||[]).length;Q482=q?f:null;let r;try{r=_r.apply(this,arguments)}finally{Q482=null}try{const p=P();if(q&&p.releases.length>n0){const x=p.releases[p.releases.length-1];x.q482=1;x.note='Быстрый выпуск, без питчинга. Отгрузи '+nice(sh482(x.date,!(x.rd&&x.rd.trk===0)))+'. Дистрибьютор не успевает — сдвинь дату.';save();render()}}catch(e){}return r}}
+try{VFT.ask482='Спроси дистрибьютора о сроке';VFN.ask482='📨 срок отгрузки'}catch(e){}
+{const _c=csRank;csRank=function(t){if(t&&t.vf==='ask482')return 3;return _c.apply(this,arguments)}}
+try{const st=document.createElement('style');st.textContent=`#q482{display:flex;flex-wrap:wrap;gap:8px}#app #q482 .chip{margin:0;min-height:46px}#qt482{font-size:15px;line-height:1.45;margin:12px 0 0}`;document.head.appendChild(st)}catch(e){}
+try{GD.vf_ask482={t:'Как спросить о сроке',s:['Открой чат поддержки в личном кабинете дистрибьютора, а если чата нет, напиши на почту.','Скопируй вопрос из задачи: дата выхода, день, когда отдашь материалы, и просьба о срочной отгрузке.','Уточни отдельно про Яндекс Музыку и VK Музыку: у площадок разные сроки.','Срок подходит — оставь дату. Не подходит — открой релиз и сдвинь её.']};
+GD.vf_fin383={t:'Как написать песню вокруг отрывка',s:['Послушай ролик, который зацепил, и выпиши комментарии: какие слова повторяют люди, та эмоция и нужна.','Поставь отрывок припевом. Мелодию, темп и тональность не меняй.','Первый куплет: что случилось до припева. Одна сцена, без общих слов.','Второй куплет: что изменилось после. Не идёт — оставь один куплет и повтори припев.','Наговори или напой всё целиком на телефон и послушай на следующий день. Где скучно, сократи.','Запиши начисто: куплеты, припев, подпевки.']}}catch(e){}
 /*TMM-W416 — первый показ был до подключения обновлений ниже по файлу: рисуем ещё раз, когда готово всё*/
 try{render()}catch(e){}
-</script><!--QA309b--><script>/*TMM-SITE-UPD*/(function(){var V='481';function chk(){try{if(!navigator.onLine)return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V)return;try{if(localStorage.getItem('tmm_upd')===t)return}catch(e){}try{if((typeof mod!=='undefined'&&mod)||(typeof sb!=='undefined'&&sb))return}catch(e){}var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;try{localStorage.setItem('tmm_upd',t)}catch(e){}var go=function(){location.reload()};try{navigator.serviceWorker.getRegistration().then(function(g){return g&&g.update()}).then(go,go)}catch(e){go()}}).catch(function(){})}catch(e){}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',function(){setTimeout(chk,1500)})})();</script></body></html>
+</script><!--QA309b--><script>/*TMM-SITE-UPD*/(function(){var V='482';function chk(){try{if(!navigator.onLine)return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!t||t===V)return;try{if(localStorage.getItem('tmm_upd')===t)return}catch(e){}try{if((typeof mod!=='undefined'&&mod)||(typeof sb!=='undefined'&&sb))return}catch(e){}var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;try{localStorage.setItem('tmm_upd',t)}catch(e){}var go=function(){location.reload()};try{navigator.serviceWorker.getRegistration().then(function(g){return g&&g.update()}).then(go,go)}catch(e){go()}}).catch(function(){})}catch(e){}}document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',function(){setTimeout(chk,1500)})})();</script></body></html>
