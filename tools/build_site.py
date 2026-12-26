@@ -37,7 +37,7 @@ for a, b in FIXES:
         s = s.replace(a, b)
 # Превью ссылки в мессенджерах и соцсетях (Open Graph) и описание для поисковиков — только для сайта
 SITE = 'https://tvoymuzmanager.ru/'
-OG_DESC = 'Личный менеджер для артиста: план релиза, контент-план и задачи на каждый день. Помогает выпускать музыку регулярно и расти.'
+OG_DESC = 'Приложение для независимых артистов: план релиза, задачи на каждый день, студия видео и проверка, какой отрывок трека цепляет.'
 OG = (
     '<meta name="yandex-verification" content="dd6ca4f633511999">\n'
     '<meta name="google-site-verification" content="S24aPsb23Dqu9aSX_y_4lkWc5HjtEv0zkG6eLAQuId4">\n'
@@ -60,13 +60,22 @@ OG = (
     '<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Твой музыкальный менеджер","alternateName":"ТММ","url":"%s","applicationCategory":"BusinessApplication","operatingSystem":"Web, iOS, Android","inLanguage":"ru","description":"%s","offers":{"@type":"Offer","price":"0","priceCurrency":"RUB","description":"Бесплатно во время бета-теста"}}</script>\n'
 ) % (OG_DESC, SITE, OG_DESC, SITE, SITE, OG_DESC, SITE, SITE, OG_DESC)
 if 'og:title' not in s and '</title>' in s:
+    s = s.replace('<title>Твой музыкальный менеджер</title>', '<title>ТММ — Твой музыкальный менеджер: приложение для артистов</title>', 1)
     s = s.replace('</title>', '</title>\n' + OG.rstrip('\n'), 1)
 # Ссылки на юридические страницы под приложением (нужны сайту: тарифы, оферта, политика, согласие, контакты)
 LINKS = ('<nav id="sitelinks" style="max-width:640px;margin:0 auto;padding:6px 16px calc(110px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1.9 Onest,Inter,system-ui,sans-serif;color:#8b8fb5">'
          '<a href="o-prilozhenii.html" style="color:#8b8fb5">О приложении</a> · <a href="tarify.html" style="color:#8b8fb5">Тарифы и контакты</a> · <a href="oferta.html" style="color:#8b8fb5">Оферта</a> · '
          '<a href="privacy.html" style="color:#8b8fb5">Политика</a> · <a href="soglasie.html" style="color:#8b8fb5">Согласие</a></nav>')
+# Описание для поисковиков и нейросетей, которые не запускают скрипты. В обычном браузере не показывается.
+NOJS = ('<noscript><div style="max-width:640px;margin:0 auto;padding:24px 16px;line-height:1.6"><h1>ТММ — «Твой музыкальный менеджер», приложение для независимых артистов</h1>'
+        '<p>ТММ составляет план релиза трека, каждый день говорит, что сделать, и помогает собрать видео под трек. Для вокалистов, рэперов, битмейкеров и музыкантов без лейбла и бюджета.</p>'
+        '<ul><li>План релиза: отгрузка, питчинг, пресейв, видео до и после выхода.</li><li>Студия видео: лирик-видео, POV, эдит и другие форматы.</li>'
+        '<li>Лаборатория хуков: какой отрывок трека цепляет.</li><li>Напоминания в Telegram.</li></ul>'
+        '<p>Чтобы открыть приложение, включи JavaScript в браузере. <a href="o-prilozhenii.html">Подробнее о приложении</a></p>'
+        '<ul><li><a href="plan-reliza-treka.html">План релиза трека по неделям</a></li><li><a href="idei-video-dlya-muzykanta.html">Идеи видео для музыканта</a></li>'
+        '<li><a href="kak-vybrat-otryvok-dlya-tiktok.html">Как выбрать отрывок для TikTok</a></li><li><a href="prodvizhenie-treka-bez-byudzheta.html">Как продвигать трек без бюджета</a></li></ul></div></noscript>')
 if 'id="sitelinks"' not in s:
-    s = s.replace('<div id="app"></div>', '<div id="app"></div>' + LINKS, 1)
+    s = s.replace('<div id="app"></div>', '<div id="app"></div>' + NOJS + LINKS, 1)
 # Автообновление открытого приложения: при возврате в приложение сверяем version.txt и перезагружаем,
 # если вышла новая версия (iPhone не перезагружает веб-приложение с экрана «Домой» сам). Не чаще раза на версию,
 # и не во время открытого окна или анкеты.
