@@ -120,7 +120,7 @@ HEAD='''<!doctype html>
 <meta property="og:type" content="%(k)s"><meta property="og:site_name" content="ТММ — Твой музыкальный менеджер"><meta property="og:title" content="%(t)s"><meta property="og:description" content="%(d)s"><meta property="og:url" content="%(u)s"><meta property="og:image" content="https://tvoymuzmanager.ru/og.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ru_RU">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="fonts/ui.css" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="stranicy.css?v=1">
 <script type="application/ld+json">%(ld)s</script></head><body>
 <header class="w%(w)s top"><a class="logo" href="o-prilozhenii.html"><img src="icon-192.png" width="192" height="192" alt="">ТММ</a><a class="open" href="./">Открыть приложение</a></header>

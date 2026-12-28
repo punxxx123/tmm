@@ -20,11 +20,16 @@ if 'function mkTasks' not in s or len(s) < 100000:
 if '/*TMM-MOBILE v2*/' not in s:
     sys.exit('В версии нет мобильного патча (маркер /*TMM-MOBILE v2*/) — сначала накатить claude/web/patch_mobile.py')
 s = s.replace('href="icons/', 'href="')
-# 06.12: шрифт Google не должен держать страницу — при медленной сети или недоступном fonts.googleapis.com
-# браузер не рисовал ничего (пустой экран). Грузим шрифт фоном, до загрузки — системный.
+# 28.12: шрифты лежат у нас в fonts/ (открытая лицензия OFL), к серверам Google страница не обращается.
+# Грузим фоном, чтобы медленная сеть не держала пустой экран.
 import re as _re
-s = _re.sub(r'<link href="(https://fonts\.googleapis\.com/[^"]+)" rel="stylesheet">',
-            lambda m: '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="' + m.group(1) + '" rel="stylesheet" media="print" onload="this.media=\'all\'">', s, count=1)
+s, _n = _re.subn(r'(?:<link rel="preconnect" href="https://fonts\.gstatic\.com" crossorigin>)?<link href="https://fonts\.googleapis\.com/css2\?family=Onest[^"]*"[^>]*>',
+                 '<link href="fonts/ui.css" rel="stylesheet" media="print" onload="this.media=\'all\'">', s)
+s = _re.sub(r"https://fonts\.googleapis\.com/css2\?family=Unbounded[^']*", 'fonts/video1.css', s)
+s = _re.sub(r"https://fonts\.googleapis\.com/css2\?family=Sofia[^']*", 'fonts/video2.css', s)
+s = s.replace(" 'unsafe-inline' https://fonts.googleapis.com;", " 'unsafe-inline';").replace(" data: https://fonts.gstatic.com;", " data:;")
+if _n != 1 or 'fonts.googleapis' in s or 'fonts.gstatic' in s:
+    sys.exit('Шрифты Google остались в сборке — проверь правила замены')
 # Правки для сайта, которые ещё не попали в артефакт (старый текст → новый).
 # Если старого текста нет — правка уже в артефакте или код поменялся, сборку это не останавливает.
 FIXES = [
@@ -65,7 +70,7 @@ if 'og:title' not in s and '</title>' in s:
 # Ссылки на юридические страницы под приложением (нужны сайту: тарифы, оферта, политика, согласие, контакты)
 LINKS = ('<nav id="sitelinks" style="max-width:640px;margin:0 auto;padding:6px 16px calc(110px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1.9 Onest,Inter,system-ui,sans-serif;color:#8b8fb5">'
          '<a href="o-prilozhenii.html" style="color:#8b8fb5">О приложении</a> · <a href="tarify.html" style="color:#8b8fb5">Тарифы и контакты</a> · <a href="oferta.html" style="color:#8b8fb5">Оферта</a> · '
-         '<a href="privacy.html" style="color:#8b8fb5">Политика</a> · <a href="soglasie.html" style="color:#8b8fb5">Согласие</a></nav>')
+         '<a href="privacy.html" style="color:#8b8fb5">Политика</a> · <a href="soglasie.html" style="color:#8b8fb5">Согласие</a><br>Instagram и Reels принадлежат Meta, её деятельность признана экстремистской и запрещена в России.</nav>')
 # Описание для поисковиков и нейросетей, которые не запускают скрипты. В обычном браузере не показывается.
 NOJS = ('<noscript><div style="max-width:640px;margin:0 auto;padding:24px 16px;line-height:1.6"><h1>ТММ — «Твой музыкальный менеджер», приложение для артистов</h1>'
         '<p>ТММ составляет план релиза трека, каждый день говорит, что сделать, и помогает собрать видео под трек. Для вокалистов, рэперов, битмейкеров и музыкантов, у которых нет менеджера.</p>'

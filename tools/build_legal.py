@@ -12,7 +12,7 @@ CSS = """
 :root{--bg:#0a0b10;--card:#161729;--line:#2a2c47;--ink:#f4f4fb;--mut:#a3a7cc;--y:#f5c842;--p:#9b6bff;color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Onest,Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .w{max-width:760px;margin:0 auto;padding:20px 16px 56px}
 nav.top{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-bottom:24px}
 nav.top a{color:var(--mut);text-decoration:none}
@@ -48,7 +48,7 @@ def page(fname, title, desc, body):
       '<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="theme-color" content="#0a0b10">\n<meta name="yandex-verification" content="dd6ca4f633511999">\n<meta name="google-site-verification" content="S24aPsb23Dqu9aSX_y_4lkWc5HjtEv0zkG6eLAQuId4">\n'
       '<title>%s — ТММ</title>\n<meta name="description" content="%s">\n'
       '<link rel="canonical" href="https://tvoymuzmanager.ru/%s">\n<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">\n'
-      '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">\n'
+      '<link href="fonts/ui.css" rel="stylesheet">\n'
       '<style>%s</style></head><body><div class="w">\n<nav class="top"><a href="./">← Приложение</a>%s</nav>\n%s\n%s\n</div></body></html>\n'
       ) % (E(title), E(desc), fname, CSS, nav, body, foot)
     open(os.path.join(root, fname), 'w', encoding='utf-8').write(out)
@@ -94,7 +94,7 @@ tarify = """
 </ul>
 
 <h2>Контакты и реквизиты</h2>
-<div class="tw"><table>
+<div class="tw" tabindex="0" role="region" aria-label="Таблица"><table>
 <tr><th>Оператор</th><td>самозанятый %s</td></tr>
 <tr><th>ИНН</th><td>%s</td></tr>
 <tr><th>Статус</th><td>плательщик налога на профессиональный доход</td></tr>
@@ -138,7 +138,7 @@ oferta = """
 </ul>
 
 <h2>4. Тарифы, оплата и пробный период</h2>
-<div class="tw"><table>
+<div class="tw" tabindex="0" role="region" aria-label="Таблица"><table>
 <tr><th>Тариф</th><th>Цена</th><th>Что даёт</th></tr>
 <tr><td>Подписка на месяц</td><td>490 ₽</td><td>Полный доступ на 1 месяц</td></tr>
 <tr><td>Подписка на год</td><td>3 990 ₽</td><td>Полный доступ на 12 месяцев</td></tr>
@@ -199,7 +199,7 @@ oferta = """
 <p>Применяется право Российской Федерации. Сначала спор решаем переговорами: напишите претензию на <a href="mailto:%(mail)s">%(mail)s</a>, ответим в течение 30 дней, а по возврату денег в течение 10 дней. Если договориться не вышло, спор рассматривает суд по правилам подсудности, установленным законом; потребитель вправе обратиться в суд по месту своего жительства.</p>
 
 <h2>11. Реквизиты Оператора</h2>
-<div class="tw"><table>
+<div class="tw" tabindex="0" role="region" aria-label="Таблица"><table>
 <tr><th>Оператор</th><td>самозанятый %(fio)s</td></tr>
 <tr><th>ИНН</th><td>%(inn)s</td></tr>
 <tr><th>Статус</th><td>плательщик налога на профессиональный доход</td></tr>
@@ -226,7 +226,7 @@ privacy = """
 
 <h2>2. Какие данные мы собираем</h2>
 <p>Мы собираем только то, что нужно для работы сервиса.</p>
-<div class="tw"><table>
+<div class="tw" tabindex="0" role="region" aria-label="Таблица"><table>
 <tr><th>Категория</th><th>Что именно</th><th>Откуда</th></tr>
 <tr><td>Вход и аккаунт</td><td>Telegram ID, имя и имя пользователя в Telegram, код приглашения в бету; позже — адрес почты, идентификаторы Яндекс ID и VK ID</td><td>Передаются при входе</td></tr>
 <tr><td>Данные приложения</td><td>Профили артистов, релизы, контент-план, задачи, ссылки на ваши публикации, заметки, опыт и достижения</td><td>Вы вводите сами</td></tr>
@@ -240,7 +240,7 @@ privacy = """
 
 <h2>3. Зачем мы обрабатываем данные</h2>
 <p>Мы используем данные только для целей ниже и не продаём их.</p>
-<div class="tw"><table>
+<div class="tw" tabindex="0" role="region" aria-label="Таблица"><table>
 <tr><th>Цель</th><th>Основание</th></tr>
 <tr><td>Создать аккаунт и пустить вас в сервис</td><td>Договор с вами (оферта)</td></tr>
 <tr><td>Хранить ваши релизы и задачи и синхронизировать их между устройствами</td><td>Договор с вами</td></tr>
@@ -268,7 +268,7 @@ privacy = """
 
 <h2>5. Кому мы передаём данные</h2>
 <p>Мы не продаём данные и не передаём их рекламным сетям. Данные получают только сервисы, без которых ТММ не работает.</p>
-<div class="tw"><table>
+<div class="tw" tabindex="0" role="region" aria-label="Таблица"><table>
 <tr><th>Кто</th><th>Зачем</th><th>Что получает</th></tr>
 <tr><td>Telegram</td><td>Вход через бота и напоминания о задачах</td><td>Ваши сообщения боту; мы получаем от Telegram ваш ID, имя и имя пользователя</td></tr>
 <tr><td>ЮKassa (сервис НКО «ЮМани»)</td><td>Приём платежей</td><td>Сумма, назначение платежа и идентификатор аккаунта; карту вы вводите на странице ЮKassa</td></tr>
@@ -312,7 +312,7 @@ privacy = """
 
 <h2>10. Изменения политики и контакты</h2>
 <p>Мы можем менять политику. Новая версия публикуется на этой странице с датой, о существенных изменениях сообщим в боте. Дата вступления в силу: 14 октября 2026 года, изменения в разделе 6 — 24 декабря 2026 года.</p>
-<div class="tw"><table>
+<div class="tw" tabindex="0" role="region" aria-label="Таблица"><table>
 <tr><th>Оператор</th><td>самозанятый %(fio)s, ИНН %(inn)s</td></tr>
 <tr><th>Почта для обращений</th><td><a href="mailto:%(mail)s">%(mail)s</a></td></tr>
 <tr><th>Telegram</th><td>@tvoymuzmanager_bot</td></tr>
