@@ -1,5 +1,5 @@
 /* ТММ: сервис-воркер. Работа без сети + заготовка под пуш-напоминания. */
-const CACHE = 'tmm-490';
+const CACHE = 'tmm-491';
 const SHELL = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -26,8 +26,8 @@ self.addEventListener('fetch', e => {
     }));
     return;
   }
-  // Свои файлы и шрифты: из кэша, в фоне обновляем.
-  if (u.origin === location.origin || /fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) {
+  // Свои файлы, в том числе шрифты: из кэша, в фоне обновляем.
+  if (u.origin === location.origin) {
     e.respondWith(caches.match(r).then(m => {
       const net = fetch(r).then(res => { if (res && (res.ok || res.type === 'opaque')) { const c = res.clone(); caches.open(CACHE).then(x => x.put(r, c)); } return res; }).catch(() => m);
       return m || net;
