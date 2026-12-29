@@ -1,29 +1,46 @@
 /* ТММ: сервис-воркер. Работа без сети + заготовка под пуш-напоминания. */
-const CACHE = 'tmm-499';
+const CACHE = 'tmm-499b';
 const SHELL = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
+const EXTRA = SHELL.slice(1);
+const byKey = k => caches.open(CACHE).then(c => c.match(k)).then(m => m || caches.match(k));
+
+// Новая версия ставится, только если её страница скачалась целиком. Не скачалась — берём прежнюю копию, без копии не остаёмся.
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL).catch(() => {})).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c =>
+    c.add(new Request('./', { cache: 'no-cache' })).catch(() => caches.match('./').then(m => m && c.put('./', m)))
+      .then(() => Promise.all(EXTRA.map(u => c.add(u).catch(() => caches.match(u).then(m => m && c.put(u, m)).catch(() => {})))))
+  ).catch(() => {}).then(() => self.skipWaiting()));
 });
 
+// Прежние копии удаляем, только когда новая точно лежит на устройстве.
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.open(CACHE).then(c => c.match('./')).then(m => m && caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))).catch(() => {}).then(() => self.clients.claim()));
 });
+
+// Сеть молчит, а копии нет: вместо чёрного экрана говорим, что происходит, и пробуем снова.
+const waitPage = () => new Response('<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a0b10"><title>ТММ</title><body style="margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;box-sizing:border-box;padding:24px;background:#0a0b10;color:#fff;font:17px/1.45 -apple-system,system-ui,sans-serif;text-align:center"><b style="font-size:20px">Плохая связь</b><span style="max-width:320px">Пробую открыть ТММ ещё раз. Твои данные на месте.</span><button onclick="location.reload()" style="min-height:50px;padding:0 24px;border:0;border-radius:14px;background:#f5c842;color:#111;font:inherit;font-weight:700">Попробовать сейчас</button><script>setTimeout(function(){location.reload()},6000)</scr' + 'ipt></body></html>', { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
 
 self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET') return;
   const u = new URL(r.url);
-  // Страница: сначала сеть (свежая версия). Нет ответа 3 секунды или нет сети — открываем копию, свежая докачается в фоне.
+  // Страница: сначала сеть (свежая версия). Не скачалась за 3 секунды — открываем копию, свежая докачается в фоне.
   if (r.mode === 'navigate') {
     const own = u.origin === location.origin && /^\/(index\.html)?$/.test(u.pathname), key = own ? './' : r;
-    const net = fetch(r, { cache: 'no-cache' }).then(res => { if (!res.ok) return res; const c = res.clone(); return caches.open(CACHE).then(x => x.put(key, c)).catch(() => {}).then(() => res); });
-    const copy = () => caches.match(key).then(m => m || (own ? undefined : caches.match('./')));
-    e.waitUntil(net.catch(() => {}));
-    e.respondWith(new Promise((ok, no) => {
-      const t = setTimeout(() => copy().then(m => { if (m) ok(m); }), 3000);
-      net.then(res => { clearTimeout(t); ok(res); }, err => { clearTimeout(t); copy().then(m => (m ? ok(m) : no(err))); });
-    }));
+    const stop = new AbortController(), kill = setTimeout(() => stop.abort(), 60000);
+    let saved = Promise.resolve();
+    const net = fetch(r, { cache: 'no-cache', signal: stop.signal }).then(res => {
+      if (res.ok) { const c = res.clone(); saved = caches.open(CACHE).then(x => x.put(key, c)).catch(() => {}); }
+      return res;
+    });
+    const copy = () => byKey(key).then(m => m || (own ? undefined : byKey('./'))).catch(() => undefined);
+    e.waitUntil(net.then(() => saved).catch(() => {}).then(() => clearTimeout(kill)));
+    e.respondWith(copy().then(old => new Promise(ok => {
+      // копия есть — ждём свежую целиком, но не дольше 3 секунд; копии нет — отдаём сеть сразу, как ответит
+      const t = setTimeout(() => ok(old || waitPage()), old ? 3000 : 12000);
+      net.then(res => (old && res.ok ? saved : Promise.resolve()).then(() => { clearTimeout(t); ok(res.ok || !old || res.status < 500 ? res : old); }), () => { clearTimeout(t); ok(old || waitPage()); });
+    })));
     return;
   }
   // Свои файлы, в том числе шрифты: из кэша, в фоне обновляем.
