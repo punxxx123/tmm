@@ -81,19 +81,21 @@ NOJS = ('<noscript><div style="max-width:640px;margin:0 auto;padding:24px 16px;l
         '<li><a href="kak-vybrat-otryvok-dlya-tiktok.html">Как выбрать отрывок для TikTok</a></li><li><a href="prodvizhenie-treka-bez-byudzheta.html">Как продвигать трек без бюджета</a></li></ul></div></noscript>')
 if 'id="sitelinks"' not in s:
     s = s.replace('<div id="app"></div>', '<div id="app"></div>' + NOJS + LINKS, 1)
-# Автообновление открытого приложения: при возврате в приложение сверяем version.txt и перезагружаем,
-# если вышла новая версия (iPhone не перезагружает веб-приложение с экрана «Домой» сам). Не чаще раза на версию,
-# и не во время открытого окна или анкеты.
-UPD = ("<script>/*TMM-SITE-UPD*/(function(){var V='%s';function chk(){try{if(!navigator.onLine)return;"
-       "fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();"
-       "if(!t||t===V)return;try{if(localStorage.getItem('tmm_upd')===t)return}catch(e){}"
-       "try{if((typeof mod!=='undefined'&&mod)||(typeof sb!=='undefined'&&sb))return}catch(e){}"
-       "var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;"
-       "try{localStorage.setItem('tmm_upd',t)}catch(e){}"
-       "var go=function(){location.reload()};try{navigator.serviceWorker.getRegistration().then(function(g){return g&&g.update()}).then(go,go)}catch(e){go()}"
-       "}).catch(function(){})}catch(e){}}"
-       "document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});"
-       "window.addEventListener('pageshow',function(){setTimeout(chk,1500)})})();</script>") % re.sub(r'[^A-Za-z0-9.-]', '', ver)
+# Автообновление открытого приложения: при возврате в приложение сверяем version.txt и открываем свежую страницу
+# (адрес с ?u=версия, чтобы сеть не отдала старую копию). Сами пробуем два раза на версию. Если не вышло, открыта студия,
+# окно или поле ввода — показываем полоску с кнопкой «Обновить», чтобы никто не остался на старой версии молча (v499).
+UPD = r"""<script>/*TMM-SITE-UPD*/(function(){var V='@V@',K='tmm_upd',N='';
+try{if(/[?&]u=/.test(location.search))history.replaceState(null,'',location.pathname+location.search.replace(/([?&])u=[^&]*&?/,'$1').replace(/[?&]$/,'')+location.hash)}catch(e){}
+function busy(){try{if(typeof VK!=='undefined'&&VK&&VK.busy)return 2}catch(e){}try{if((typeof mod!=='undefined'&&mod)||(typeof sb!=='undefined'&&sb)||(typeof pgr!=='undefined'&&/^(vmk|vst)$/.test(pgr)))return 1}catch(e){}var a=document.activeElement;return a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)?1:0}
+function tries(t){try{var a=(localStorage.getItem(K)||'').split('|');return a[0]===t?+a[1]||1:0}catch(e){return 9}}
+function go(t){try{if(typeof pgr!=='undefined'&&pgr==='vmk'&&typeof pjSave406==='function')pjSave406();if(typeof save==='function')save()}catch(e){}
+var d=0,f=function(){if(d)return;d=1;location.replace(location.pathname+(location.search?location.search+'&':'?')+'u='+t+location.hash)};setTimeout(f,2500);
+try{navigator.serviceWorker.getRegistration().then(function(g){return g&&g.update()}).then(f,f)}catch(e){f()}}
+function bar(t){var e=document.getElementById('upd499');if(e||!document.body)return;e=document.createElement('div');e.id='upd499';e.setAttribute('role','status');e.style.cssText='display:flex;align-items:center;gap:12px;box-sizing:border-box;max-width:560px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;font-size:15px;line-height:1.35;color:var(--text,#fff)';
+e.innerHTML='<span style="flex:1">Вышла новая версия ТММ</span><button type="button" style="min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#f5c842;color:#111;font:inherit;font-weight:700">Обновить</button>';
+e.lastChild.onclick=function(){if(busy()===2){e.firstChild.textContent='Ролик ещё собирается. Обнови, когда будет готов';return}this.textContent='Обновляю';go(N)};document.body.insertBefore(e,document.body.firstChild)}
+function chk(soft){try{if(!navigator.onLine)return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=(t||'').trim();if(!/^[\w.-]{1,12}$/.test(t)||t===V)return;N=t;var n=tries(t);if(soft||busy()||n>=2){bar(t);return}try{localStorage.setItem(K,t+'|'+(n+1))}catch(e){}go(t)}).catch(function(){})}catch(e){}}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',function(){setTimeout(chk,1500)});setInterval(function(){if(document.visibilityState==='visible')chk(1)},300000);window.updChk=chk})();</script>""".replace('@V@', re.sub(r'[^A-Za-z0-9.-]', '', ver))
 if 'TMM-SITE-UPD' not in s:
     s = s.replace('</body>', UPD + '</body>', 1) if '</body>' in s else s + UPD
 open(os.path.join(root, 'index.html'), 'w', encoding='utf-8').write(s)
