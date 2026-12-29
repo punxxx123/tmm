@@ -1,5 +1,5 @@
 /* ТММ: сервис-воркер. Работа без сети + заготовка под пуш-напоминания. */
-const CACHE = 'tmm-499b';
+const CACHE = 'tmm-500';
 const SHELL = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 const EXTRA = SHELL.slice(1);
@@ -25,21 +25,34 @@ self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET') return;
   const u = new URL(r.url);
-  // Страница: сначала сеть (свежая версия). Не скачалась за 3 секунды — открываем копию, свежая докачается в фоне.
+  const own = u.origin === location.origin && /^\/(index\.html)?$/.test(u.pathname), ask = own && (/[?&]u=([\w.-]+)/.exec(u.search) || [])[1];
+  const isVer = (res, v) => res.clone().text().then(t => t.includes("var V='" + v + "'"));
+  // Страница. Есть копия — открываем её сразу (v500: раньше ждали сеть 3 секунды). Новую версию скачивает установка этого файла
+  // и само приложение запросом с ?u=версия; если она уже на устройстве, отдаём её, иначе ждём сеть до 12 секунд, потом копия.
   if (r.mode === 'navigate') {
-    const own = u.origin === location.origin && /^\/(index\.html)?$/.test(u.pathname), key = own ? './' : r;
-    const stop = new AbortController(), kill = setTimeout(() => stop.abort(), 60000);
-    let saved = Promise.resolve();
-    const net = fetch(r, { cache: 'no-cache', signal: stop.signal }).then(res => {
+    const key = own ? './' : r, stop = new AbortController();
+    const copy = () => byKey(key).then(m => m || (own ? undefined : byKey('./'))).catch(() => undefined);
+    let saved = Promise.resolve(), done;
+    e.waitUntil(new Promise(x => { done = x; }));
+    const net = () => fetch(r, { cache: 'no-cache', signal: stop.signal }).then(res => {
       if (res.ok) { const c = res.clone(); saved = caches.open(CACHE).then(x => x.put(key, c)).catch(() => {}); }
       return res;
     });
-    const copy = () => byKey(key).then(m => m || (own ? undefined : byKey('./'))).catch(() => undefined);
-    e.waitUntil(net.then(() => saved).catch(() => {}).then(() => clearTimeout(kill)));
-    e.respondWith(copy().then(old => new Promise(ok => {
-      // копия есть — ждём свежую целиком, но не дольше 3 секунд; копии нет — отдаём сеть сразу, как ответит
-      const t = setTimeout(() => ok(old || waitPage()), old ? 3000 : 12000);
-      net.then(res => (old && res.ok ? saved : Promise.resolve()).then(() => { clearTimeout(t); ok(res.ok || !old || res.status < 500 ? res : old); }), () => { clearTimeout(t); ok(old || waitPage()); });
+    e.respondWith(copy().then(old => (own && old ? (ask ? isVer(old, ask) : true) : false)).then(ready => copy().then(old => {
+      if (ready) { done(); return old; }
+      return new Promise(ok => {
+        const kill = setTimeout(() => stop.abort(), 60000), t = setTimeout(() => ok(old || waitPage()), own || !old ? 12000 : 3000);
+        net().then(res => { clearTimeout(t); ok(res.status < 500 || !old ? res : old); return saved; }, () => { clearTimeout(t); ok(old || waitPage()); }).then(() => { clearTimeout(kill); done(); });
+      });
+    })));
+    return;
+  }
+  // Приложение тихо докачивает новую версию: отвечаем, только когда она целиком сохранена на устройстве.
+  if (ask) {
+    e.respondWith(byKey('./').then(m => m && isVer(m, ask).then(y => y && m)).catch(() => 0).then(m => m || fetch(r, { cache: 'no-cache' }).then(res => {
+      if (!res.ok) return res;
+      const c = res.clone();
+      return isVer(res, ask).then(y => y && caches.open(CACHE).then(x => x.put('./', c))).catch(() => {}).then(() => res);
     })));
     return;
   }
