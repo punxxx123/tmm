@@ -121,8 +121,8 @@ HEAD='''<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link href="fonts/ui.css" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="stranicy.css?v=1">
-<script type="application/ld+json">%(ld)s</script></head><body>
+<link rel="stylesheet" href="stranicy.css?v=2">
+<script type="application/ld+json">%(ld)s</script></head><body ontouchstart="">
 <header class="w%(w)s top"><a class="logo" href="o-prilozhenii.html"><img src="icon-192.png" width="192" height="192" alt="">ТММ</a><a class="open" href="./">Открыть приложение</a></header>
 '''
 qa=lambda q:'\n'.join('<details><summary><h3>%s</h3></summary><p>%s</p></details>'%x for x in q)

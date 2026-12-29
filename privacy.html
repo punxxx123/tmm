@@ -14,10 +14,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Onest,Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.w{max-width:760px;margin:0 auto;padding:20px 16px 56px}
-nav.top{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-bottom:24px}
-nav.top a{color:var(--mut);text-decoration:none}
-nav.top a:hover,nav.top a.on{color:var(--y)}
+.w{max-width:680px;margin:0 auto;padding:20px 16px 56px}
 h1{font-size:clamp(24px,6vw,32px);line-height:1.2;margin:0 0 6px;font-weight:800}
 h2{font-size:19px;line-height:1.3;margin:30px 0 8px;font-weight:700}
 p,li{margin:0 0 10px}
@@ -38,8 +35,21 @@ th{background:var(--card);font-weight:700}
 footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
 footer a{color:var(--mut)}
 @media(min-width:620px){.cards{grid-template-columns:repeat(3,1fr)}}
-</style></head><body><div class="w">
-<nav class="top"><a href="./">← Приложение</a><a href="o-prilozhenii.html">О приложении</a><a href="tarify.html">Тарифы и контакты</a><a href="oferta.html">Оферта</a><a href="privacy.html" class="on">Политика конфиденциальности</a><a href="soglasie.html">Согласие на обработку данных</a></nav>
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-6px 0 18px}
+.hd a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:700}
+.logo{gap:10px;color:var(--ink);font-size:17px}
+.logo img{width:32px;height:32px;border-radius:9px}
+.open{padding:0 18px;border-radius:22px;background:#2a2415;font-size:16px}
+.btn{display:block;text-align:center;padding:15px 12px;border-radius:18px;margin:14px 0}
+.btn,.open{transition:transform .14s cubic-bezier(.23,1,.32,1)}
+.btn:active,.open:active{transform:scale(.97)}
+footer nav{display:flex;flex-wrap:wrap;gap:0 18px;margin-bottom:10px;font-size:14px}
+footer nav a{display:inline-flex;align-items:center;min-height:44px}
+footer nav a.on{color:var(--y)}
+@media(min-width:620px){.btn{display:inline-block;padding:15px 26px}}
+@media(prefers-reduced-motion:reduce){.btn:active,.open:active{transform:none}}
+</style></head><body ontouchstart=""><div class="w">
+<header class="hd"><a class="logo" href="o-prilozhenii.html"><img src="icon-192.png" width="192" height="192" alt="">ТММ</a><a class="open" href="./">Открыть приложение</a></header>
 
 <h1>Политика конфиденциальности</h1>
 <p class="sub">Сервис «Твой Музыкальный Менеджер» · действует с 14 октября 2026 года · дополнена 21 октября 2026 года (анкета записи в закрытую бету)</p>
@@ -151,5 +161,5 @@ footer a{color:var(--mut)}
 </table></div>
 <p>Согласие на обработку персональных данных оформлено отдельным документом: <a href="soglasie.html">читать согласие</a>.</p>
 
-<footer>Самозанятый Чалов Степан Андреевич, ИНН 616516662178 · <a href="mailto:tvoymuzmanager@gmail.com">tvoymuzmanager@gmail.com</a> · Telegram <a href="https://t.me/tvoymuzmanager_bot">@tvoymuzmanager_bot</a><br>© Твой Музыкальный Менеджер · tvoymuzmanager.ru</footer>
+<footer><nav aria-label="Документы"><a href="o-prilozhenii.html">О приложении</a><a href="tarify.html">Тарифы и контакты</a><a href="oferta.html">Оферта</a><a href="privacy.html" class="on" aria-current="page">Политика конфиденциальности</a><a href="soglasie.html">Согласие на обработку данных</a></nav>Самозанятый Чалов Степан Андреевич, ИНН 616516662178 · <a href="mailto:tvoymuzmanager@gmail.com">tvoymuzmanager@gmail.com</a> · Telegram <a href="https://t.me/tvoymuzmanager_bot">@tvoymuzmanager_bot</a><br>© Твой Музыкальный Менеджер · tvoymuzmanager.ru</footer>
 </div></body></html>
