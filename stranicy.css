@@ -33,6 +33,7 @@ img{display:block;max-width:100%;height:auto}
 .say p{position:relative;max-width:420px;margin:0 0 26px;background:#fff;color:#17161d;border-radius:18px;padding:14px 16px;font-weight:600;font-size:16px;line-height:1.4}
 .say p::before{content:'';position:absolute;left:-8px;bottom:18px;border:8px solid transparent;border-left:0;border-right-color:#fff}
 /* живые кадры приложения */
+.shot video{display:block;width:100%;height:auto}
 .shot{margin:0;border-radius:24px;overflow:hidden;background:var(--bg);box-shadow:0 0 0 1px var(--line)}
 .note{color:var(--mut);font-size:14px;margin:10px 0 0}
 .hero{display:grid;gap:28px}

@@ -5,7 +5,7 @@ import os,re,json,html
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));U='https://tvoymuzmanager.ru/';DAY='2026-12-26';DAYT='26 декабря 2026'
 foot=('<footer><nav aria-label="Документы"><a href="o-prilozhenii.html">О приложении</a><a href="tarify.html">Тарифы и контакты</a><a href="oferta.html">Оферта</a><a href="privacy.html">Конфиденциальность</a><a href="soglasie.html">Согласие на данные</a></nav>%s'
  'Самозанятый Чалов Степан Андреевич, ИНН 616516662178 · <a href="mailto:tvoymuzmanager@gmail.com">tvoymuzmanager@gmail.com</a> · Telegram <a href="https://t.me/tvoymuzmanager_bot">@tvoymuzmanager_bot</a><br>© Твой музыкальный менеджер · tvoymuzmanager.ru</footer>')
-def say(t):return '<div class="say"><img src="img/menedzher.svg" width="212" height="266" alt=""><p>'+t+'</p></div>'
+def say(t):return '<div class="say"><img src="img/menedzher.webp" width="212" height="266" alt=""><p>'+t+'</p></div>'
 CTA='<section class="end"><h2>Как это делает ТММ</h2>\n<p>%s</p>\n<p><a class="btn" href="./">Оставить заявку в бету через Telegram</a></p>\n<p class="sub">Сейчас идёт закрытый бета-тест, он бесплатный. <a href="o-prilozhenii.html">Подробнее о приложении</a></p></section>'
 META='* Reels — часть Instagram. Он принадлежит Meta, её деятельность признана экстремистской и запрещена в России.<br>'
 P=[('plan-reliza-treka.html','План релиза трека: что делать по неделям','План релиза трека по неделям: когда отгрузить дистрибьютору, подать на питчинг, сделать пресейв, показать отрывки и что делать после выхода.','''
@@ -41,12 +41,12 @@ P=[('plan-reliza-treka.html','План релиза трека: что дела�
 <li><div class="k pap" aria-hidden="true"><span>Выучи наизусть<br><br>Ночной рейс,<br>пустой вагон,<br>я еду туда,<br>где не спит<br>мой район</span></div><div><h3>Текст как в учебнике</h3><p>Припев оформлен как стихотворение, которое задали выучить.</p></div></li>
 <li><div class="k" aria-hidden="true"><img src="img/sneg.webp" alt="" loading="lazy"></div><div><h3>Фото с подписью</h3><p>Несколько снимков и одна строка из трека.</p></div></li></ol>
 <h2>С тобой в кадре</h2>
-<ol class="fm"><li><div class="k men" aria-hidden="true"><img src="img/menedzher.svg" alt="" loading="lazy"></div><div><h3>Живое исполнение</h3><p>Телефон на штативе, самый цепкий отрывок, поёшь с первой секунды.</p></div></li>
-<li><div class="k men" aria-hidden="true"><img src="img/menedzher.svg" alt="" loading="lazy"><span>Это про тех, кто не перезвонил</span></div><div><h3>Пою и фраза сверху</h3><p>Ты поёшь, а сверху написано, про кого или про что эта строка.</p></div></li>
+<ol class="fm"><li><div class="k men" aria-hidden="true"><img src="img/menedzher.webp" alt="" loading="lazy"></div><div><h3>Живое исполнение</h3><p>Телефон на штативе, самый цепкий отрывок, поёшь с первой секунды.</p></div></li>
+<li><div class="k men" aria-hidden="true"><img src="img/menedzher.webp" alt="" loading="lazy"><span>Это про тех, кто не перезвонил</span></div><div><h3>Пою и фраза сверху</h3><p>Ты поёшь, а сверху написано, про кого или про что эта строка.</p></div></li>
 <li><div class="k" aria-hidden="true"><span>Эту строку я написал в пустом вагоне</span></div><div><h3>Как появилась песня</h3><p>Одна история: где пришла строка и что тогда случилось.</p></div></li>
 <li><div class="k" aria-hidden="true"><div><span>демо</span><div class="wv"><s style="height:8px"></s><s style="height:14px"></s><s style="height:9px"></s><s style="height:16px"></s><s style="height:7px"></s></div><span>трек</span><div class="wv"><s style="height:26px"></s><s style="height:42px"></s><s style="height:30px"></s><s style="height:44px"></s><s style="height:22px"></s></div></div></div><div><h3>Демо и готовый трек</h3><p>Сначала голосовая заметка, потом то же место в готовом виде.</p></div></li></ol>
 <h2>Вместе с людьми</h2>
-<ol class="fm"><li><div class="k men" aria-hidden="true"><img src="img/menedzher.svg" alt="" loading="lazy"><i style="align-self:start;margin-top:12px;grid-area:1/1">Когда выйдет?</i></div><div><h3>Ответ на комментарий</h3><p>Закрепи вопрос на экране и ответь видео.</p></div></li>
+<ol class="fm"><li><div class="k men" aria-hidden="true"><img src="img/menedzher.webp" alt="" loading="lazy"><i style="align-self:start;margin-top:12px;grid-area:1/1">Когда выйдет?</i></div><div><h3>Ответ на комментарий</h3><p>Закрепи вопрос на экране и ответь видео.</p></div></li>
 <li><div class="k" aria-hidden="true"><i>Подожди, это ты поёшь?</i></div><div><h3>Реакция друга</h3><p>Человек слышит трек впервые. Не подсказывай ему, что говорить.</p></div></li>
 <li><div class="k" aria-hidden="true"><div><u>Припев 1</u><u style="margin-top:8px">Припев 2</u></div></div><div><h3>Выбор за зрителем</h3><p>Покажи два варианта припева и спроси, какой оставить.</p></div></li></ol>
 <h2>Правила, которые подходят всем форматам</h2>
@@ -121,7 +121,7 @@ HEAD='''<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link href="fonts/ui.css" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="stranicy.css?v=3">
+<link rel="stylesheet" href="stranicy.css?v=4">
 <script type="application/ld+json">%(ld)s</script></head><body ontouchstart="">
 <header class="w%(w)s top"><a class="logo" href="o-prilozhenii.html"><img src="icon-192.png" width="192" height="192" alt="">ТММ</a><a class="open" href="./">Открыть приложение</a></header>
 '''
