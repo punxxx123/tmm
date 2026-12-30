@@ -14,6 +14,7 @@ CSS = """
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Onest,Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .w{max-width:760px;margin:0 auto;padding:20px 16px 56px}
+@media (display-mode:standalone) and (max-width:1023px){.w{padding-top:calc(36px + env(safe-area-inset-top,0px))}}
 nav.top{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-bottom:24px}
 nav.top a{color:var(--mut);text-decoration:none}
 nav.top a:hover,nav.top a.on{color:var(--y)}

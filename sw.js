@@ -3,7 +3,7 @@ const CACHE = 'tmm-512';
 const SHELL = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 // Страницы сайта из подвала лежат на устройстве: открываются и при плохой связи (v508: раньше через 3 секунды вместо них снова открывалось приложение).
-const PAGES = ['oferta.html', 'privacy.html', 'soglasie.html', 'tarify.html', 'o-prilozhenii.html', 'stranicy.css?v=4'];
+const PAGES = ['oferta.html', 'privacy.html', 'soglasie.html', 'tarify.html', 'o-prilozhenii.html', 'stranicy.css?v=5'];
 const EXTRA = SHELL.slice(1).concat(PAGES);
 // Зависшее соединение не держим вечно (v509: из-за него новая версия могла не ставиться).
 const slow = (req, ms, o) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 20000); setTimeout(() => c.abort(), ms); return fetch(req, Object.assign({ signal: c.signal }, o)).finally(() => clearTimeout(t)); };

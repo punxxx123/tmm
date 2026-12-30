@@ -102,3 +102,5 @@ footer a{color:var(--mut)}
 footer nav{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin-bottom:10px;font-size:15px}
 footer nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--ink)}
 @media(min-width:620px){footer nav{display:flex;flex-wrap:wrap;gap:0 20px;font-size:14px}}
+/* Открыто с иконки: iOS размывает полосу под часами, шапку опускаем ниже неё */
+@media (display-mode:standalone) and (max-width:1023px){.top{padding-top:calc(36px + env(safe-area-inset-top,0px))}}

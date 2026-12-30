@@ -121,7 +121,7 @@ HEAD='''<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link href="fonts/ui.css" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="stranicy.css?v=4">
+<link rel="stylesheet" href="stranicy.css?v=5">
 <script type="application/ld+json">%(ld)s</script></head><body ontouchstart="">
 <header class="w%(w)s top"><a class="logo" href="o-prilozhenii.html"><img src="icon-192.png" width="192" height="192" alt="">ТММ</a><a class="open" href="./">Открыть приложение</a></header>
 '''
