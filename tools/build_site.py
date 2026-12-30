@@ -68,9 +68,11 @@ if 'og:title' not in s and '</title>' in s:
     s = s.replace('<title>Твой музыкальный менеджер</title>', '<title>ТММ — Твой музыкальный менеджер: приложение для артистов</title>', 1)
     s = s.replace('</title>', '</title>\n' + OG.rstrip('\n'), 1)
 # Ссылки на юридические страницы под приложением (нужны сайту: тарифы, оферта, политика, согласие, контакты)
-LINKS = ('<nav id="sitelinks" style="max-width:640px;margin:0 auto;padding:6px 16px calc(110px + env(safe-area-inset-bottom,0px));text-align:center;font:12px/1.9 Onest,Inter,system-ui,sans-serif;color:#8b8fb5">'
-         '<a href="o-prilozhenii.html" style="color:#8b8fb5">О приложении</a> · <a href="tarify.html" style="color:#8b8fb5">Тарифы и контакты</a> · <a href="oferta.html" style="color:#8b8fb5">Оферта</a> · '
-         '<a href="privacy.html" style="color:#8b8fb5">Политика</a> · <a href="soglasie.html" style="color:#8b8fb5">Согласие</a><br>Instagram и Reels принадлежат Meta, её деятельность признана экстремистской и запрещена в России.</nav>')
+LINKS = ('<style>#sitelinks{max-width:640px;margin:0 auto;padding:6px 16px calc(110px + env(safe-area-inset-bottom,0px));text-align:center;font:13px/1.5 Onest,Inter,system-ui,sans-serif;color:#8b8fb5}'
+         '#sitelinks div{display:flex;flex-wrap:wrap;justify-content:center}#sitelinks a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:#a3a7cc;text-decoration:underline;text-underline-offset:3px;-webkit-tap-highlight-color:rgba(245,200,66,.25)}'
+         '#sitelinks a:active{color:#f5c842}#sitelinks p{margin:6px 0 0;font-size:12px}#ver499{display:none}</style><nav id="sitelinks"><div>'
+         '<a href="o-prilozhenii.html">О приложении</a><a href="tarify.html">Тарифы и контакты</a><a href="oferta.html">Оферта</a>'
+         '<a href="privacy.html">Политика</a><a href="soglasie.html">Согласие</a></div><p>Версия %s</p><p>Instagram и Reels принадлежат Meta, её деятельность признана экстремистской и запрещена в России.</p></nav>') % sys.argv[2]
 # Описание для поисковиков и нейросетей, которые не запускают скрипты. В обычном браузере не показывается.
 NOJS = ('<noscript><div style="max-width:640px;margin:0 auto;padding:24px 16px;line-height:1.6"><h1>ТММ — «Твой музыкальный менеджер», приложение для артистов</h1>'
         '<p>ТММ составляет план релиза трека, каждый день говорит, что сделать, и помогает собрать видео под трек. Для вокалистов, рэперов, битмейкеров и музыкантов, у которых нет менеджера.</p>'

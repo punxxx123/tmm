@@ -1,15 +1,17 @@
 /* ТММ: сервис-воркер. Работа без сети + заготовка под пуш-напоминания. */
-const CACHE = 'tmm-507';
+const CACHE = 'tmm-508';
 const SHELL = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
-const EXTRA = SHELL.slice(1);
+// Страницы сайта из подвала лежат на устройстве: открываются и при плохой связи (v508: раньше через 3 секунды вместо них снова открывалось приложение).
+const PAGES = ['oferta.html', 'privacy.html', 'soglasie.html', 'tarify.html', 'o-prilozhenii.html', 'stranicy.css?v=4'];
+const EXTRA = SHELL.slice(1).concat(PAGES);
 const byKey = k => caches.open(CACHE).then(c => c.match(k)).then(m => m || caches.match(k));
 
 // Новая версия ставится, только если её страница скачалась целиком. Не скачалась — берём прежнюю копию, без копии не остаёмся.
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c =>
     c.add(new Request('./', { cache: 'no-cache' })).catch(() => caches.match('./').then(m => m && c.put('./', m)))
-      .then(() => Promise.all(EXTRA.map(u => c.add(u).catch(() => caches.match(u).then(m => m && c.put(u, m)).catch(() => {})))))
+      .then(() => Promise.all(EXTRA.map(u => c.add(PAGES.includes(u) ? new Request(u, { cache: 'no-cache' }) : u).catch(() => caches.match(u).then(m => m && c.put(u, m)).catch(() => {})))))
   ).catch(() => {}).then(() => self.skipWaiting()));
 });
 
@@ -30,19 +32,21 @@ self.addEventListener('fetch', e => {
   // Страница. Есть копия — открываем её сразу (v500: раньше ждали сеть 3 секунды). Новую версию скачивает установка этого файла
   // и само приложение запросом с ?u=версия; если она уже на устройстве, отдаём её, иначе ждём сеть до 12 секунд, потом копия.
   if (r.mode === 'navigate') {
-    const key = own ? './' : r, stop = new AbortController();
-    const copy = () => byKey(key).then(m => m || (own ? undefined : byKey('./'))).catch(() => undefined);
+    // Остальные страницы сайта открывает сам браузер, без посредника.
+    if (!own && !(u.origin === location.origin && PAGES.includes(u.pathname.slice(1)))) return;
+    const key = own ? './' : u.origin + u.pathname, stop = new AbortController();
+    const copy = () => byKey(key).catch(() => undefined);
     let saved = Promise.resolve(), done;
     e.waitUntil(new Promise(x => { done = x; }));
-    const net = () => fetch(r, { cache: 'no-cache', signal: stop.signal }).then(res => {
+    const net = () => fetch(u.origin + u.pathname + u.search, { cache: 'no-cache', credentials: 'same-origin', signal: stop.signal }).then(res => {
       if (res.ok) { const c = res.clone(); saved = caches.open(CACHE).then(x => x.put(key, c)).catch(() => {}); }
       return res;
     });
     e.respondWith(copy().then(old => (own && old ? (ask ? isVer(old, ask) : true) : false)).then(ready => copy().then(old => {
       if (ready) { done(); return old; }
       return new Promise(ok => {
-        const kill = setTimeout(() => stop.abort(), 60000), t = setTimeout(() => ok(old || waitPage()), own || !old ? 12000 : 3000);
-        net().then(res => { clearTimeout(t); ok(res.status < 500 || !old ? res : old); return saved; }, () => { clearTimeout(t); ok(old || waitPage()); }).then(() => { clearTimeout(kill); done(); });
+        const kill = setTimeout(() => stop.abort(), 60000), t = setTimeout(() => ok(old || waitPage()), own || !old ? 12000 : 1500);
+        net().then(res => { clearTimeout(t); ok(res.ok || !old ? res : old); return saved; }, () => { clearTimeout(t); ok(old || waitPage()); }).then(() => { clearTimeout(kill); done(); });
       });
     })));
     return;
