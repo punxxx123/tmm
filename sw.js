@@ -1,16 +1,18 @@
 /* ТММ: сервис-воркер. Работа без сети + заготовка под пуш-напоминания. */
-const CACHE = 'tmm-508';
+const CACHE = 'tmm-509';
 const SHELL = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 // Страницы сайта из подвала лежат на устройстве: открываются и при плохой связи (v508: раньше через 3 секунды вместо них снова открывалось приложение).
 const PAGES = ['oferta.html', 'privacy.html', 'soglasie.html', 'tarify.html', 'o-prilozhenii.html', 'stranicy.css?v=4'];
 const EXTRA = SHELL.slice(1).concat(PAGES);
+// Зависшее соединение не держим вечно (v509: из-за него новая версия могла не ставиться).
+const slow = (req, ms, o) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 20000); setTimeout(() => c.abort(), ms); return fetch(req, Object.assign({ signal: c.signal }, o)).finally(() => clearTimeout(t)); };
 const byKey = k => caches.open(CACHE).then(c => c.match(k)).then(m => m || caches.match(k));
 
 // Новая версия ставится, только если её страница скачалась целиком. Не скачалась — берём прежнюю копию, без копии не остаёмся.
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c =>
-    c.add(new Request('./', { cache: 'no-cache' })).catch(() => caches.match('./').then(m => m && c.put('./', m)))
+    slow('./', 120000, { cache: 'no-cache' }).then(res => { if (!res.ok) throw 0; return c.put('./', res); }).catch(() => caches.match('./').then(m => m && c.put('./', m)))
       .then(() => Promise.all(EXTRA.map(u => c.add(PAGES.includes(u) ? new Request(u, { cache: 'no-cache' }) : u).catch(() => caches.match(u).then(m => m && c.put(u, m)).catch(() => {})))))
   ).catch(() => {}).then(() => self.skipWaiting()));
 });
@@ -53,7 +55,7 @@ self.addEventListener('fetch', e => {
   }
   // Приложение тихо докачивает новую версию: отвечаем, только когда она целиком сохранена на устройстве.
   if (ask) {
-    e.respondWith(byKey('./').then(m => m && isVer(m, ask).then(y => y && m)).catch(() => 0).then(m => m || fetch(r, { cache: 'no-cache' }).then(res => {
+    e.respondWith(byKey('./').then(m => m && isVer(m, ask).then(y => y && m)).catch(() => 0).then(m => m || slow(u.href, 120000, { cache: 'no-cache' }).then(res => {
       if (!res.ok) return res;
       const c = res.clone();
       return isVer(res, ask).then(y => y && caches.open(CACHE).then(x => x.put('./', c))).catch(() => {}).then(() => res);
