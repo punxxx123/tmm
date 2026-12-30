@@ -11,7 +11,8 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--y);outline-offset:
 .top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:700}
 .logo{gap:10px;color:var(--ink)}
 .logo img{width:32px;height:32px;border-radius:9px}
-.open{padding:0 18px;border-radius:22px;background:#2a2415;font-size:16px}
+.open{padding:0 18px;border-radius:22px;background:#2a2415;font-size:16px;white-space:nowrap}
+@media(max-width:350px){.open{padding:0 14px;font-size:15px}}
 h1{font-size:clamp(32px,7.4vw,52px);font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:28px 0 12px;text-wrap:balance}
 h2{font-size:clamp(24px,4.6vw,30px);font-weight:800;letter-spacing:-.01em;line-height:1.2;margin:48px 0 14px;text-wrap:balance}
 h3{font-size:18px;font-weight:700;line-height:1.35;margin:0 0 4px}
@@ -97,5 +98,6 @@ details[open] summary::after{content:'–'}
 @media(hover:hover){.next a:hover{color:var(--y)}}
 footer{margin-top:56px;padding:20px 0 max(40px,env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 footer a{color:var(--mut)}
-footer nav{display:flex;flex-wrap:wrap;gap:0 18px;margin-bottom:10px}
-footer nav a{display:inline-flex;align-items:center;min-height:44px}
+footer nav{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin-bottom:10px;font-size:15px}
+footer nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--ink)}
+@media(min-width:620px){footer nav{display:flex;flex-wrap:wrap;gap:0 20px;font-size:14px}}

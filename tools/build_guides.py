@@ -3,7 +3,7 @@
 Собирает o-prilozhenii.html и четыре страницы, стили в stranicy.css. Обновляет sitemap.xml."""
 import os,re,json,html
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));U='https://tvoymuzmanager.ru/';DAY='2026-12-26';DAYT='26 декабря 2026'
-foot=('<footer><nav aria-label="Документы"><a href="o-prilozhenii.html">О приложении</a><a href="tarify.html">Тарифы и контакты</a><a href="oferta.html">Оферта</a><a href="privacy.html">Политика конфиденциальности</a><a href="soglasie.html">Согласие на обработку данных</a></nav>%s'
+foot=('<footer><nav aria-label="Документы"><a href="o-prilozhenii.html">О приложении</a><a href="tarify.html">Тарифы и контакты</a><a href="oferta.html">Оферта</a><a href="privacy.html">Конфиденциальность</a><a href="soglasie.html">Согласие на данные</a></nav>%s'
  'Самозанятый Чалов Степан Андреевич, ИНН 616516662178 · <a href="mailto:tvoymuzmanager@gmail.com">tvoymuzmanager@gmail.com</a> · Telegram <a href="https://t.me/tvoymuzmanager_bot">@tvoymuzmanager_bot</a><br>© Твой музыкальный менеджер · tvoymuzmanager.ru</footer>')
 def say(t):return '<div class="say"><img src="img/menedzher.svg" width="212" height="266" alt=""><p>'+t+'</p></div>'
 CTA='<section class="end"><h2>Как это делает ТММ</h2>\n<p>%s</p>\n<p><a class="btn" href="./">Оставить заявку в бету через Telegram</a></p>\n<p class="sub">Сейчас идёт закрытый бета-тест, он бесплатный. <a href="o-prilozhenii.html">Подробнее о приложении</a></p></section>'
@@ -121,7 +121,7 @@ HEAD='''<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link href="fonts/ui.css" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="stranicy.css?v=2">
+<link rel="stylesheet" href="stranicy.css?v=3">
 <script type="application/ld+json">%(ld)s</script></head><body ontouchstart="">
 <header class="w%(w)s top"><a class="logo" href="o-prilozhenii.html"><img src="icon-192.png" width="192" height="192" alt="">ТММ</a><a class="open" href="./">Открыть приложение</a></header>
 '''

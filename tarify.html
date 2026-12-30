@@ -39,12 +39,14 @@ footer a{color:var(--mut)}
 .hd a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:700}
 .logo{gap:10px;color:var(--ink);font-size:17px}
 .logo img{width:32px;height:32px;border-radius:9px}
-.open{padding:0 18px;border-radius:22px;background:#2a2415;font-size:16px}
+.open{padding:0 18px;border-radius:22px;background:#2a2415;font-size:16px;white-space:nowrap}
+@media(max-width:350px){.open{padding:0 14px;font-size:15px}}
 .btn{display:block;text-align:center;padding:15px 12px;border-radius:18px;margin:14px 0}
 .btn,.open{transition:transform .14s cubic-bezier(.23,1,.32,1)}
 .btn:active,.open:active{transform:scale(.97)}
-footer nav{display:flex;flex-wrap:wrap;gap:0 18px;margin-bottom:10px;font-size:14px}
-footer nav a{display:inline-flex;align-items:center;min-height:44px}
+footer nav{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin-bottom:10px;font-size:15px}
+footer nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--ink)}
+@media(min-width:620px){footer nav{display:flex;flex-wrap:wrap;gap:0 20px;font-size:14px}}
 footer nav a.on{color:var(--y)}
 @media(min-width:620px){.btn{display:inline-block;padding:15px 26px}}
 @media(prefers-reduced-motion:reduce){.btn:active,.open:active{transform:none}}
@@ -101,5 +103,5 @@ footer nav a.on{color:var(--y)}
 </table></div>
 <p>Документы: <a href="oferta.html">публичная оферта</a>, <a href="privacy.html">политика конфиденциальности</a>, <a href="soglasie.html">согласие на обработку персональных данных</a>.</p>
 
-<footer><nav aria-label="Документы"><a href="o-prilozhenii.html">О приложении</a><a href="tarify.html" class="on" aria-current="page">Тарифы и контакты</a><a href="oferta.html">Оферта</a><a href="privacy.html">Политика конфиденциальности</a><a href="soglasie.html">Согласие на обработку данных</a></nav>Самозанятый Чалов Степан Андреевич, ИНН 616516662178 · <a href="mailto:tvoymuzmanager@gmail.com">tvoymuzmanager@gmail.com</a> · Telegram <a href="https://t.me/tvoymuzmanager_bot">@tvoymuzmanager_bot</a><br>© Твой Музыкальный Менеджер · tvoymuzmanager.ru</footer>
+<footer><nav aria-label="Документы"><a href="o-prilozhenii.html">О приложении</a><a href="tarify.html" class="on" aria-current="page">Тарифы и контакты</a><a href="oferta.html">Оферта</a><a href="privacy.html">Конфиденциальность</a><a href="soglasie.html">Согласие на данные</a></nav>Самозанятый Чалов Степан Андреевич, ИНН 616516662178 · <a href="mailto:tvoymuzmanager@gmail.com">tvoymuzmanager@gmail.com</a> · Telegram <a href="https://t.me/tvoymuzmanager_bot">@tvoymuzmanager_bot</a><br>© Твой Музыкальный Менеджер · tvoymuzmanager.ru</footer>
 </div></body></html>
