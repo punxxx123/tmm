@@ -11,7 +11,7 @@ AB='''<main class="w wide">
 <h1>ТММ — твой музыкальный менеджер в телефоне</h1>
 <p class="lead">Вносишь дату релиза и получаешь план: что снять, куда подать трек и что выложить. Каждый день видишь только то, что нужно сделать сегодня.</p>
 '''+BT+'''
-<p class="sub">Сейчас идёт закрытый бета-тест. Нажми кнопку, затем «Войти через Telegram» и «Старт» в боте — заявка уйдёт сама. Как только тебя пустят, бот напишет, а приложение откроется. Уже есть приглашение? Открой его ссылку. Пока идёт бета, всё бесплатно, а после запуска участники беты получают цену основателя: 290 ₽ в месяц, пока продлеваешь подписку.</p>
+<p class="sub">Идёт закрытая бета, в ней всё бесплатно. Войди через Telegram, и бот напишет, когда откроется доступ.</p>
 </div><div><figure class="shot" style="max-width:390px"><img src="img/segodnya.webp" width="780" height="915" alt="Главный экран ТММ: менеджер в наушниках, задача дня и ещё одно дело на сегодня"></figure><p class="note">Экраны настоящие, артист и цифры для примера.</p></div></section>
 '''+row('Видео собираются прямо в приложении','<p>Загружаешь отрывок, вписываешь строки, выбираешь вид. Строки можно отметить касаниями под музыку, чтобы они появлялись вовремя. Скачиваешь ролик и выкладываешь.</p><p class="sub">Есть лирик-видео, POV, эдит, текст как в учебнике и другие форматы.</p>','studiya',780,1400,'Студия видео ТММ: ролик с ночной улицей, вкладки «Вид», «Фон», «Шрифт» и готовые сцены')+'''
 '''+row('Три ролика на неделю уже придуманы','<p>«Готовая неделя» берёт твой трек и предлагает три видео с разным настроением и подписями. Не нравится вид, меняешь одной кнопкой.</p>','nedelya',700,598,'Карточка «Готовая неделя» с тремя роликами под один трек',' alt')+'''
@@ -23,7 +23,7 @@ AB='''<main class="w wide">
 <li><b>Стратегия артиста.</b> Короткие вопросы помогают понять, о чём рассказывать и чем ты отличаешься.</li>
 <li><b>Релизная сетка</b> на год вперёд.</li>
 <li><b>Напоминания в Telegram.</b> Бот пишет, что сделать сегодня.</li>
-<li><b>Один аккаунт</b> на телефоне и компьютере. Вход через Telegram.</li>
+<li><b>Один аккаунт</b> на телефоне и компьютере. Войти можно через VK ID, Яндекс ID, почту или Telegram.</li>
 </ul>
 <h2>Для кого</h2>
 <p>Для вокалистов, рэперов, битмейкеров и музыкантов, которые всё делают сами. План рассчитан на артиста без команды и рекламного бюджета: хватит телефона.</p>
@@ -38,7 +38,14 @@ AB='''<main class="w wide">
 '''+foot%'Instagram принадлежит Meta, её деятельность признана экстремистской и запрещена в России.<br>'+'''</div>
 </body></html>
 '''
+VID='''<video id="vst" src="img/studiya.mp4" poster="img/studiya.webp" width="540" height="970" muted loop playsinline preload="none" aria-label="Студия видео ТММ: одна строчка песни в трёх видах — «Ночная улица», «Живые буквы», «Светящееся слово»"></video>'''
+SCR='''<script>(function(){var v=document.getElementById('vst');if(!v||!window.IntersectionObserver||matchMedia('(prefers-reduced-motion: reduce)').matches)return;v.muted=true;var off=0,go=function(){var p=v.play();if(p&&p.catch)p.catch(function(){})};new IntersectionObserver(function(e){if(off)return;e[e.length-1].isIntersecting?go():v.pause()},{threshold:.3}).observe(v);v.onclick=function(){off=!v.paused;off?v.pause():go()}})()</script>'''
+# кто делает ТММ и сколько он стоит — для поиска и нейросетей
+OF=lambda n,p,d:{"@type":"Offer","name":n,"price":p,"priceCurrency":"RUB","description":d,"url":U+"tarify.html"}
+APP={"@type":"WebApplication","@id":U+"#app","name":"Твой музыкальный менеджер","alternateName":"ТММ","url":U,"applicationCategory":"BusinessApplication","operatingSystem":"Web, iOS, Android","inLanguage":"ru","description":"Веб-приложение для артистов без менеджера: план релиза, задачи на каждый день, студия видео под трек и проверка, какой отрывок цепляет.","featureList":["План релиза до и после выхода","Задачи на каждый день","Студия видео под трек","Проверка отрывков по просмотрам","Напоминания в Telegram"],"publisher":{"@id":U+"#org"},"offers":[OF("Подписка на месяц","490","Полный доступ на месяц после запуска продаж"),OF("Подписка на год","3990","Полный доступ на год после запуска продаж"),OF("Релиз-пасс","790","Разовая покупка на один релиз после запуска продаж")]}
 AD='ТММ — личный менеджер для артиста: план релиза, задачи на каждый день, студия видео и проверка, какой отрывок трека цепляет. Идёт бета — оставь заявку.'
 VER='<meta name="yandex-verification" content="dd6ca4f633511999">\n<meta name="google-site-verification" content="S24aPsb23Dqu9aSX_y_4lkWc5HjtEv0zkG6eLAQuId4">\n'
-s=(HEAD%dict(t='ТММ — приложение для артистов: план релиза и видео под трек',d=AD,u=U+'o-prilozhenii.html',k='website',w=' wide',ld=json.dumps({"@context":"https://schema.org",**faqld(AQ)},ensure_ascii=False))).replace('<title>',VER+'<title>',1)+AB
+s=(HEAD%dict(t='ТММ — приложение для артистов: план релиза и видео под трек',d=AD,u=U+'o-prilozhenii.html',k='website',w=' wide',ld=json.dumps({"@context":"https://schema.org","@graph":[ORG,APP,faqld(AQ)]},ensure_ascii=False))).replace('<title>',VER+'<title>',1)+AB
+s,n=re.subn(r'<img src="img/studiya.webp"[^>]*>',lambda m:VID,s);assert n==1
+s=s.replace('</body>',SCR+'</body>')
 open(os.path.join(R,'o-prilozhenii.html'),'w',encoding='utf-8').write(s)
